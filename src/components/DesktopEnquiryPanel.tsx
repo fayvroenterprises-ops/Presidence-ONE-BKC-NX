@@ -1,0 +1,266 @@
+import { FormEvent, useState } from 'react';
+import {
+  AlertCircle,
+  Calendar,
+  CheckCircle2,
+  Loader2,
+} from 'lucide-react';
+import { PROJECT_DATA } from '../data/projectData';
+import {
+  LeadSubmissionResult,
+  submitLead,
+} from '../services/leadSubmission';
+import {
+  EnquiryType,
+  validateFullName,
+  validateIndianMobile,
+  validateOptionalEmail,
+} from '../utils/validation';
+
+interface DesktopEnquiryPanelProps {
+  onOpenEnquiry: (enquiryType: EnquiryType, source: string) => void;
+}
+
+export function DesktopEnquiryPanel({
+  onOpenEnquiry,
+}: DesktopEnquiryPanelProps) {
+  const [fullName, setFullName] = useState('');
+  const [mobile, setMobile] = useState('');
+  const [email, setEmail] = useState('');
+  const [errors, setErrors] = useState<{
+    fullName?: string;
+    mobile?: string;
+    email?: string;
+  }>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [result, setResult] = useState<LeadSubmissionResult | null>(null);
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (isSubmitting) return;
+
+    const nameError = validateFullName(fullName);
+    const mobileCheck = validateIndianMobile(mobile);
+    const emailError = validateOptionalEmail(email);
+
+    if (nameError || !mobileCheck.valid || emailError) {
+      setErrors({
+        fullName: nameError,
+        mobile: mobileCheck.error,
+        email: emailError,
+      });
+      return;
+    }
+
+    setErrors({});
+    setIsSubmitting(true);
+
+    const submission = await submitLead({
+      name: fullName,
+      mobile: mobileCheck.normalized,
+      email,
+      enquiryType: 'Price Details',
+      source: 'Right Enquiry Panel',
+    });
+
+    setIsSubmitting(false);
+    setResult(submission);
+  };
+
+  const isSaved = result?.status === 'confirmed' || result?.status === 'duplicate';
+
+  const handleResetSuccess = () => {
+    setFullName('');
+    setMobile('');
+    setEmail('');
+    setResult(null);
+  };
+
+  return (
+    <>
+      {/* Fixed Right-Side Desktop Enquiry Dock */}
+      <aside
+        aria-label="Quick Property Enquiry Panel"
+        className="hidden xl:flex flex-col justify-between fixed top-0 right-0 bottom-0 w-[320px] z-30 bg-[#07172B] text-[#FAF8F3] border-l border-[#D9B66E]/25 px-6 py-7 overflow-y-auto"
+      >
+        <div>
+          <div className="pb-5 border-b border-white/10">
+            <p className="text-[11px] tracking-[0.18em] uppercase text-[#D9B66E] font-semibold">
+              {PROJECT_DATA.projectName}
+            </p>
+            <h2 className="font-display text-3xl font-medium text-[#FAF8F3] mt-1.5 leading-tight">
+              ENQUIRE NOW
+            </h2>
+            <p className="mt-2 text-xs text-[#CBD5E1] tabular-nums">
+              2 BHK Residence · 630 Sq. Ft.
+            </p>
+            <p className="mt-1 text-base font-display font-bold text-[#D9B66E] tabular-nums">
+              ₹1.63 CR++{' '}
+              <span className="text-[10px] font-sans tracking-[0.12em] uppercase font-semibold text-[#FAF8F3]">
+                Negotiable Onwards
+              </span>
+            </p>
+          </div>
+
+          {result ? (
+            isSaved ? (
+              <div className="mt-6 p-5 bg-[#0C213D] border border-[#D9B66E]/55 text-center space-y-3.5">
+                <div className="mx-auto w-10 h-10 rounded-full bg-[#07172B] flex items-center justify-center border border-[#D9B66E]">
+                  <CheckCircle2 className="w-5 h-5 text-[#D9B66E]" />
+                </div>
+                <div>
+                  <p className="font-display text-2xl font-semibold text-[#FAF8F3]">
+                    Thank You!
+                  </p>
+                  <p className="mt-1 text-xs font-semibold text-[#D9B66E]">
+                    Our team will contact you shortly.
+                  </p>
+                  <p className="mt-1.5 text-xs text-[#CBD5E1] leading-relaxed">
+                    Your enquiry has been received successfully.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleResetSuccess}
+                  className="w-full py-2.5 px-4 text-xs font-bold tracking-[0.1em] uppercase text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] transition-colors cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+            ) : (
+              <div className="mt-6 p-4 bg-[#0C213D] border border-red-400/35 space-y-3.5">
+                <div className="flex items-start gap-2.5">
+                  <AlertCircle className="w-4 h-4 text-[#E6C98A] shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#FAF8F3]">
+                      Unable to Save Enquiry
+                    </p>
+                    <p className="mt-1 text-xs text-[#CBD5E1] leading-relaxed">
+                      {result.message}
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setResult(null)}
+                  className="w-full py-2.5 px-4 text-xs font-bold tracking-[0.1em] uppercase text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] transition-colors cursor-pointer"
+                >
+                  Try Again
+                </button>
+              </div>
+            )
+          ) : (
+            <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+              <div>
+                <label
+                  htmlFor="dock-fullname"
+                  className="block text-[11px] tracking-[0.12em] uppercase text-[#CBD5E1] font-medium mb-1.5"
+                >
+                  Full Name *
+                </label>
+                <input
+                  id="dock-fullname"
+                  type="text"
+                  required
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="Enter your name"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#0C213D] border border-white/15 text-[#FAF8F3] placeholder:text-[#CBD5E1]/45 focus:outline-none focus:border-[#D9B66E]"
+                />
+                {errors.fullName && (
+                  <p className="mt-1 text-xs text-[#E6C98A]">{errors.fullName}</p>
+                )}
+              </div>
+
+              <div>
+                <label
+                  htmlFor="dock-mobile"
+                  className="block text-[11px] tracking-[0.12em] uppercase text-[#CBD5E1] font-medium mb-1.5"
+                >
+                  Mobile Number *
+                </label>
+                <div className="flex items-stretch">
+                  <span className="inline-flex items-center px-2.5 text-xs font-semibold text-[#D9B66E] bg-[#091B33] border border-r-0 border-white/15 tabular-nums">
+                    +91
+                  </span>
+                  <input
+                    id="dock-mobile"
+                    type="tel"
+                    required
+                    value={mobile}
+                    onChange={(e) => setMobile(e.target.value)}
+                    placeholder="10-digit mobile"
+                    className="w-full px-3 py-2.5 text-sm bg-[#0C213D] border border-white/15 text-[#FAF8F3] placeholder:text-[#CBD5E1]/45 tabular-nums focus:outline-none focus:border-[#D9B66E]"
+                  />
+                </div>
+                {errors.mobile && (
+                  <p className="mt-1 text-xs text-[#E6C98A]">{errors.mobile}</p>
+                )}
+              </div>
+
+              <div>
+                <label
+                  htmlFor="dock-email"
+                  className="block text-[11px] tracking-[0.12em] uppercase text-[#CBD5E1] font-medium mb-1.5"
+                >
+                  Email (Optional)
+                </label>
+                <input
+                  id="dock-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@example.com"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#0C213D] border border-white/15 text-[#FAF8F3] placeholder:text-[#CBD5E1]/45 focus:outline-none focus:border-[#D9B66E]"
+                />
+                {errors.email && (
+                  <p className="mt-1 text-xs text-[#E6C98A]">{errors.email}</p>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 text-xs font-bold tracking-[0.12em] uppercase text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] disabled:opacity-65 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Submitting...</span>
+                  </>
+                ) : (
+                  <span>Enquire Now</span>
+                )}
+              </button>
+            </form>
+          )}
+        </div>
+
+        <div className="pt-5 mt-6 border-t border-white/10 space-y-3">
+          <button
+            type="button"
+            onClick={() => onOpenEnquiry('Site Visit', 'Right Panel Book Site Visit')}
+            className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 text-xs font-semibold tracking-[0.1em] uppercase text-[#FAF8F3] border border-[#D9B66E]/50 hover:border-[#D9B66E] hover:bg-[#0C213D] transition-colors cursor-pointer"
+          >
+            <Calendar className="w-4 h-4 text-[#D9B66E]" />
+            <span>Book Site Visit</span>
+          </button>
+          <p className="text-[11px] text-[#CBD5E1]/70 text-center">
+            Latest Pricing · Floor Plans · Project Info
+          </p>
+        </div>
+      </aside>
+
+      {/* Compact Mobile & Tablet Trigger */}
+      <button
+        type="button"
+        onClick={() => onOpenEnquiry('Price Details', 'Mobile Compact Enquire Now')}
+        className="xl:hidden fixed bottom-5 right-5 z-40 inline-flex items-center justify-center h-12 px-5 text-xs font-bold tracking-[0.1em] uppercase text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] border border-[#07172B]/20 shadow-lg transition-colors cursor-pointer whitespace-nowrap"
+      >
+        Enquire Now
+      </button>
+    </>
+  );
+}
