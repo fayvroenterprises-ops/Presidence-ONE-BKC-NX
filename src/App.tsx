@@ -13,7 +13,6 @@ import { LegalDocumentType, LegalModal } from './components/LegalModal';
 import { initializeTracking } from './utils/analytics';
 import { EnquiryType } from './utils/validation';
 
-const AUTO_POPUP_STORAGE_KEY = 'presidence_one_auto_popup_shown';
 const AUTO_POPUP_DELAY_MS = 2000;
 
 export default function App() {
@@ -22,34 +21,31 @@ export default function App() {
   const [enquirySource, setEnquirySource] = useState<string>('Auto Enquiry Popup');
   const [legalDocument, setLegalDocument] = useState<LegalDocumentType>(null);
   const userTriggeredRef = useRef(false);
+  const hasAutoOpenedRef = useRef(false);
 
   useEffect(() => {
     initializeTracking();
   }, []);
 
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem(AUTO_POPUP_STORAGE_KEY) === 'true') {
-        return;
-      }
-    } catch {
-      // Ignore sessionStorage restrictions
+    if (hasAutoOpenedRef.current || userTriggeredRef.current) {
+      return;
     }
 
     let timerId: number | undefined;
 
     const schedulePopup = () => {
-      if (timerId !== undefined || userTriggeredRef.current) return;
+      if (
+        timerId !== undefined ||
+        hasAutoOpenedRef.current ||
+        userTriggeredRef.current
+      ) {
+        return;
+      }
+
       timerId = window.setTimeout(() => {
-        if (userTriggeredRef.current) return;
-        try {
-          if (sessionStorage.getItem(AUTO_POPUP_STORAGE_KEY) === 'true') {
-            return;
-          }
-          sessionStorage.setItem(AUTO_POPUP_STORAGE_KEY, 'true');
-        } catch {
-          // Ignore storage errors
-        }
+        if (hasAutoOpenedRef.current || userTriggeredRef.current) return;
+        hasAutoOpenedRef.current = true;
         setEnquiryType('Price Details');
         setEnquirySource('Auto Enquiry Popup');
         setModalOpen(true);
@@ -80,11 +76,7 @@ export default function App() {
   const handleOpenEnquiry = useCallback(
     (selectedType: EnquiryType, source: string) => {
       userTriggeredRef.current = true;
-      try {
-        sessionStorage.setItem(AUTO_POPUP_STORAGE_KEY, 'true');
-      } catch {
-        // Ignore storage errors
-      }
+      hasAutoOpenedRef.current = true;
       setEnquiryType(selectedType);
       setEnquirySource(source);
       setModalOpen(true);
