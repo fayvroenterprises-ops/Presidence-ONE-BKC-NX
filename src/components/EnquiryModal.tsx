@@ -24,6 +24,7 @@ interface EnquiryModalProps {
   initialEnquiryType: EnquiryType;
   enquirySource: string;
   onClose: () => void;
+  onLeadConfirmed?: () => void;
 }
 
 const POPUP_BENEFITS = [
@@ -37,6 +38,7 @@ export function EnquiryModal({
   initialEnquiryType,
   enquirySource,
   onClose,
+  onLeadConfirmed,
 }: EnquiryModalProps) {
   const [enquiryType, setEnquiryType] =
     useState<EnquiryType>(initialEnquiryType);
@@ -101,6 +103,10 @@ export function EnquiryModal({
 
     setIsSubmitting(false);
     setResult(submission);
+
+    if (submission.status === 'confirmed' || submission.status === 'duplicate') {
+      onLeadConfirmed?.();
+    }
   };
 
   const isSaved = result?.status === 'confirmed' || result?.status === 'duplicate';

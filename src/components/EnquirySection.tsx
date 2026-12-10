@@ -22,9 +22,13 @@ import {
 
 interface EnquirySectionProps {
   onOpenEnquiry: (enquiryType: EnquiryType, source: string) => void;
+  onLeadConfirmed?: () => void;
 }
 
-export function EnquirySection({ onOpenEnquiry }: EnquirySectionProps) {
+export function EnquirySection({
+  onOpenEnquiry,
+  onLeadConfirmed,
+}: EnquirySectionProps) {
   const { enquiry, offerHighlight, verifiedProjectRera } = PROJECT_DATA;
 
   const [fullName, setFullName] = useState('');
@@ -69,6 +73,10 @@ export function EnquirySection({ onOpenEnquiry }: EnquirySectionProps) {
 
     setIsSubmitting(false);
     setResult(submission);
+
+    if (submission.status === 'confirmed' || submission.status === 'duplicate') {
+      onLeadConfirmed?.();
+    }
   };
 
   const isSaved = result?.status === 'confirmed' || result?.status === 'duplicate';

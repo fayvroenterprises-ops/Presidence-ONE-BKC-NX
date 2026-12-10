@@ -19,10 +19,12 @@ import {
 
 interface DesktopEnquiryPanelProps {
   onOpenEnquiry: (enquiryType: EnquiryType, source: string) => void;
+  onLeadConfirmed?: () => void;
 }
 
 export function DesktopEnquiryPanel({
   onOpenEnquiry,
+  onLeadConfirmed,
 }: DesktopEnquiryPanelProps) {
   const [fullName, setFullName] = useState('');
   const [mobile, setMobile] = useState('');
@@ -65,6 +67,10 @@ export function DesktopEnquiryPanel({
 
     setIsSubmitting(false);
     setResult(submission);
+
+    if (submission.status === 'confirmed' || submission.status === 'duplicate') {
+      onLeadConfirmed?.();
+    }
   };
 
   const isSaved = result?.status === 'confirmed' || result?.status === 'duplicate';

@@ -22,9 +22,18 @@ export interface LeadSubmissionResult {
 }
 
 const RECENT_SUBMIT_KEY = 'presidence_one_recent_submissions';
+export const ENQUIRY_SUBMITTED_SESSION_KEY = 'presidence_one_enquiry_submitted';
 const CLIENT_DUPLICATE_WINDOW_MS = 2 * 60 * 1000;
 let isRequestInFlight = false;
 let inFlightFingerprint: string | null = null;
+
+export function hasConfirmedEnquiryInSession(): boolean {
+  try {
+    return sessionStorage.getItem(ENQUIRY_SUBMITTED_SESSION_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
 
 function isClientDuplicate(fingerprint: string): boolean {
   try {
@@ -45,6 +54,7 @@ function recordClientSubmission(fingerprint: string): void {
     const records: Record<string, number> = raw ? JSON.parse(raw) : {};
     records[fingerprint] = Date.now();
     sessionStorage.setItem(RECENT_SUBMIT_KEY, JSON.stringify(records));
+    sessionStorage.setItem(ENQUIRY_SUBMITTED_SESSION_KEY, 'true');
   } catch {
     // Ignore storage errors
   }
