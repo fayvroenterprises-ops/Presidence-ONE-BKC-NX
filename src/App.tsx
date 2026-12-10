@@ -1,88 +1,46 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ProjectOverview } from './components/ProjectOverview';
 import { AmenitiesSection } from './components/AmenitiesSection';
 import { PriceHighlight } from './components/PriceHighlight';
-import { LocationSection } from './components/LocationSection';
 import { EnquirySection } from './components/EnquirySection';
 import { EnquiryModal } from './components/EnquiryModal';
 import { DesktopEnquiryPanel } from './components/DesktopEnquiryPanel';
+import { EntryGateForm } from './components/EntryGateForm';
 import { Footer } from './components/Footer';
 import { LegalDocumentType, LegalModal } from './components/LegalModal';
 import { initializeTracking } from './utils/analytics';
 import { EnquiryType } from './utils/validation';
 
-const AUTO_POPUP_DELAY_MS = 2000;
-
 export default function App() {
+  const [isWebsiteUnlocked, setIsWebsiteUnlocked] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [enquiryType, setEnquiryType] = useState<EnquiryType>('Price Details');
-  const [enquirySource, setEnquirySource] = useState<string>('Auto Enquiry Popup');
+  const [enquirySource, setEnquirySource] = useState<string>('Get Best Offer');
   const [legalDocument, setLegalDocument] = useState<LegalDocumentType>(null);
-  const userTriggeredRef = useRef(false);
-  const hasAutoOpenedRef = useRef(false);
 
   useEffect(() => {
     initializeTracking();
   }, []);
 
-  useEffect(() => {
-    if (hasAutoOpenedRef.current || userTriggeredRef.current) {
-      return;
-    }
-
-    let timerId: number | undefined;
-
-    const schedulePopup = () => {
-      if (
-        timerId !== undefined ||
-        hasAutoOpenedRef.current ||
-        userTriggeredRef.current
-      ) {
-        return;
-      }
-
-      timerId = window.setTimeout(() => {
-        if (hasAutoOpenedRef.current || userTriggeredRef.current) return;
-        hasAutoOpenedRef.current = true;
-        setEnquiryType('Price Details');
-        setEnquirySource('Auto Enquiry Popup');
-        setModalOpen(true);
-      }, AUTO_POPUP_DELAY_MS);
-    };
-
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === 'visible') {
-        schedulePopup();
-        document.removeEventListener('visibilitychange', handleVisibilityChange);
-      }
-    };
-
-    if (document.visibilityState === 'visible') {
-      schedulePopup();
-    } else {
-      document.addEventListener('visibilitychange', handleVisibilityChange);
-    }
-
-    return () => {
-      if (timerId !== undefined) {
-        window.clearTimeout(timerId);
-      }
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-    };
+  const handleUnlockWebsite = useCallback(() => {
+    setIsWebsiteUnlocked(true);
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
   const handleOpenEnquiry = useCallback(
     (selectedType: EnquiryType, source: string) => {
-      userTriggeredRef.current = true;
-      hasAutoOpenedRef.current = true;
       setEnquiryType(selectedType);
       setEnquirySource(source);
       setModalOpen(true);
     },
     []
   );
+
+  if (!isWebsiteUnlocked) {
+    return <EntryGateForm onUnlock={handleUnlockWebsite} />;
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF8F3] text-[#07172B] xl:pr-[320px]">
@@ -93,7 +51,6 @@ export default function App() {
         <ProjectOverview onOpenEnquiry={handleOpenEnquiry} />
         <AmenitiesSection />
         <PriceHighlight onOpenEnquiry={handleOpenEnquiry} />
-        <LocationSection />
         <EnquirySection onOpenEnquiry={handleOpenEnquiry} />
       </main>
 

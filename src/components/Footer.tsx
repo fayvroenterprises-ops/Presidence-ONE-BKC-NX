@@ -8,19 +8,22 @@ interface FooterProps {
 
 export function Footer({ onOpenLegal }: FooterProps) {
   const currentYear = new Date().getFullYear();
-  const { footerConsultant, projectName, fullAddress, offerHighlight, verifiedProjectRera } =
+  const { footerConsultant, projectName, offerHighlight, verifiedProjectRera } =
     PROJECT_DATA;
 
   return (
     <footer className="bg-[#07172B] text-[#FAF8F3] border-t border-white/10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
-          {/* Left Column: Project Identity, Full Address & Project MahaRERA */}
+          {/* Left Column: Project Identity & Project MahaRERA (No Address) */}
           <div className="md:col-span-5">
             <p className="font-display text-2xl sm:text-3xl font-medium tracking-wide text-[#FAF8F3]">
               {projectName}
             </p>
-            <p className="mt-3 text-sm text-[#CBD5E1] leading-relaxed max-w-md">{fullAddress}</p>
+            <p className="mt-3 text-sm text-[#CBD5E1] leading-relaxed max-w-md">
+              {offerHighlight.configuration} · {offerHighlight.carpetArea} ·{' '}
+              {offerHighlight.price} {offerHighlight.priceQualifier}
+            </p>
 
             {verifiedProjectRera && (
               <p className="mt-4 text-xs text-[#D9B66E] tabular-nums">
@@ -63,7 +66,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
             </div>
           </div>
 
-          {/* Right Column: Explore Navigation */}
+          {/* Right Column: Explore Navigation (No Location Link) */}
           <nav
             aria-label="Footer Navigation"
             className="md:col-span-3 flex flex-col gap-2.5 text-sm md:items-end"
@@ -79,9 +82,6 @@ export function Footer({ onOpenLegal }: FooterProps) {
             </a>
             <a href="#pricing" className="text-[#CBD5E1] hover:text-[#D9B66E] transition-colors">
               Pricing
-            </a>
-            <a href="#location" className="text-[#CBD5E1] hover:text-[#D9B66E] transition-colors">
-              Location
             </a>
             <a href="#enquire" className="text-[#CBD5E1] hover:text-[#D9B66E] transition-colors">
               Enquire

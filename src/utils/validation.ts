@@ -3,7 +3,7 @@ export type EnquiryType =
   | 'Floor Plan'
   | 'Site Visit'
   | 'Request Call Back'
-  | 'Brochure'
+  | 'Project Details'
   | 'General Enquiry';
 
 export const ENQUIRY_TYPE_OPTIONS: EnquiryType[] = [
@@ -11,7 +11,7 @@ export const ENQUIRY_TYPE_OPTIONS: EnquiryType[] = [
   'Floor Plan',
   'Site Visit',
   'Request Call Back',
-  'Brochure',
+  'Project Details',
   'General Enquiry',
 ];
 

@@ -61,8 +61,8 @@ export function LegalModal({ documentType, onClose }: LegalModalProps) {
             <>
               <p>
                 This website is an independent property marketing and enquiry website for{' '}
-                <strong className="text-[#07172B]">{PROJECT_DATA.projectName}</strong>,{' '}
-                {PROJECT_DATA.location}. It is not the official developer website.
+                <strong className="text-[#07172B]">{PROJECT_DATA.projectName}</strong>. It is not
+                the official developer website.
               </p>
               <div>
                 <h4 className="font-semibold text-[#07172B] mb-1">1. Information We Collect</h4>
@@ -122,7 +122,7 @@ export function LegalModal({ documentType, onClose }: LegalModalProps) {
                   3. Visuals &amp; Representations
                 </h4>
                 <p>
-                  Brochure renders and lifestyle impressions displayed on this website are for
+                  Architectural renders and lifestyle impressions displayed on this website are for
                   representational and informational purposes. Prospective buyers should verify all
                   allotment terms directly against official developer documents prior to purchase.
                 </p>

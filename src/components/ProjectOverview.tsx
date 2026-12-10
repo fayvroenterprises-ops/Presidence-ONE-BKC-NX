@@ -1,21 +1,15 @@
 import { motion } from 'motion/react';
-import { Download, MapPin } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { PROJECT_DATA } from '../data/projectData';
 import { SafeImage } from './SafeImage';
 import { EnquiryType } from '../utils/validation';
-import { trackBrochureEnquiry } from '../utils/analytics';
 
 interface ProjectOverviewProps {
   onOpenEnquiry: (enquiryType: EnquiryType, source: string) => void;
 }
 
 export function ProjectOverview({ onOpenEnquiry }: ProjectOverviewProps) {
-  const { overview, fullAddress, verifiedProjectRera, brochureAvailable } = PROJECT_DATA;
-
-  const handleBrochureClick = () => {
-    trackBrochureEnquiry('Project Overview', 'opened');
-    onOpenEnquiry('Brochure', 'Overview Download Brochure');
-  };
+  const { overview, verifiedProjectRera } = PROJECT_DATA;
 
   return (
     <section id="overview" className="py-20 md:py-28 bg-[#FAF8F3] text-[#07172B]">
@@ -36,11 +30,7 @@ export function ProjectOverview({ onOpenEnquiry }: ProjectOverviewProps) {
 
           <div className="lg:col-span-5">
             <p className="text-base text-[#3D4C5E] leading-relaxed">{overview.lead}</p>
-            <div className="mt-4 flex items-start gap-2.5 text-sm font-medium text-[#07172B]">
-              <MapPin className="w-4 h-4 text-[#B8934A] mt-0.5 shrink-0" />
-              <span>{fullAddress}</span>
-            </div>
-            <p className="mt-2 text-xs text-[#3D4C5E] tabular-nums">
+            <p className="mt-4 text-xs text-[#3D4C5E] tabular-nums">
               Project MahaRERA Registration:{' '}
               <span className="font-semibold text-[#07172B]">{verifiedProjectRera}</span>
             </p>
@@ -48,12 +38,11 @@ export function ProjectOverview({ onOpenEnquiry }: ProjectOverviewProps) {
             <div className="mt-6 flex flex-wrap gap-3">
               <button
                 type="button"
-                disabled={!brochureAvailable}
-                onClick={handleBrochureClick}
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#FAF8F3] bg-[#07172B] hover:bg-[#0C213D] disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                onClick={() => onOpenEnquiry('Project Details', 'Overview Request Project Details')}
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#FAF8F3] bg-[#07172B] hover:bg-[#0C213D] transition-colors cursor-pointer"
               >
-                <Download className="w-4 h-4 text-[#D9B66E]" />
-                <span>DOWNLOAD BROCHURE</span>
+                <span>REQUEST PROJECT DETAILS</span>
+                <ArrowRight className="w-4 h-4 text-[#D9B66E]" />
               </button>
 
               <button
@@ -67,7 +56,7 @@ export function ProjectOverview({ onOpenEnquiry }: ProjectOverviewProps) {
           </div>
         </div>
 
-        {/* 7 Official Brochure Project Highlights Matrix */}
+        {/* 7 Project Highlights Matrix */}
         <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 border border-[#07172B]/12 bg-[#FFFFFF] divide-y sm:divide-y-0 sm:divide-x divide-[#07172B]/10">
           {overview.highlights.map((stat, idx) => (
             <motion.div

@@ -3,9 +3,8 @@ import {
   AlertCircle,
   CheckCircle2,
   Clock,
-  Download,
+  FileText,
   Loader2,
-  MapPin,
   ShieldCheck,
 } from 'lucide-react';
 import { PROJECT_DATA } from '../data/projectData';
@@ -26,8 +25,7 @@ interface EnquirySectionProps {
 }
 
 export function EnquirySection({ onOpenEnquiry }: EnquirySectionProps) {
-  const { enquiry, offerHighlight, fullAddress, verifiedProjectRera, brochureAvailable } =
-    PROJECT_DATA;
+  const { enquiry, offerHighlight, verifiedProjectRera } = PROJECT_DATA;
 
   const [fullName, setFullName] = useState('');
   const [mobile, setMobile] = useState('');
@@ -89,7 +87,7 @@ export function EnquirySection({ onOpenEnquiry }: EnquirySectionProps) {
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left Column: Project Details Only (Zero Consultant Branding) */}
+          {/* Left Column: Project Details Only (No Location/Address, No Consultant Branding) */}
           <div className="lg:col-span-5">
             <p className="text-xs tracking-[0.18em] uppercase text-[#B8934A] font-semibold mb-4">
               {PROJECT_DATA.projectName}
@@ -103,16 +101,6 @@ export function EnquirySection({ onOpenEnquiry }: EnquirySectionProps) {
             <p className="mt-5 text-base text-[#3D4C5E] leading-relaxed">{enquiry.subheading}</p>
 
             <div className="mt-9 pt-8 border-t border-[#07172B]/10 space-y-5">
-              <div className="flex items-start gap-3.5">
-                <MapPin className="w-5 h-5 text-[#B8934A] mt-0.5 shrink-0" />
-                <div>
-                  <p className="text-xs tracking-[0.12em] uppercase text-[#3D4C5E]">
-                    Site Location
-                  </p>
-                  <p className="text-sm font-medium text-[#07172B] mt-0.5">{fullAddress}</p>
-                </div>
-              </div>
-
               <div className="flex items-start gap-3.5">
                 <Clock className="w-5 h-5 text-[#B8934A] mt-0.5 shrink-0" />
                 <div>
@@ -144,7 +132,7 @@ export function EnquirySection({ onOpenEnquiry }: EnquirySectionProps) {
                 <span className="text-sm font-semibold text-[#07172B] tabular-nums">
                   {offerHighlight.carpetArea}
                 </span>
-                <span className="font-display text-2xl sm:text-3xl font-bold text-[#07172B] tabular-nums">
+                <span className="font-display text-2xl sm:text-3xl font-semibold text-[#07172B] tabular-nums">
                   {offerHighlight.price}
                 </span>
               </div>
@@ -155,12 +143,13 @@ export function EnquirySection({ onOpenEnquiry }: EnquirySectionProps) {
               <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   type="button"
-                  disabled={!brochureAvailable}
-                  onClick={() => onOpenEnquiry('Brochure', 'Enquiry Section Download Brochure')}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3.5 text-xs font-semibold tracking-[0.08em] uppercase text-[#FAF8F3] bg-[#07172B] hover:bg-[#0C213D] disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                  onClick={() =>
+                    onOpenEnquiry('Floor Plan', 'Enquiry Section Request Floor Plan')
+                  }
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3.5 text-xs font-semibold tracking-[0.08em] uppercase text-[#FAF8F3] bg-[#07172B] hover:bg-[#0C213D] transition-colors cursor-pointer"
                 >
-                  <Download className="w-4 h-4 text-[#D9B66E]" />
-                  <span>DOWNLOAD BROCHURE</span>
+                  <FileText className="w-4 h-4 text-[#D9B66E]" />
+                  <span>REQUEST FLOOR PLAN</span>
                 </button>
                 <button
                   type="button"
@@ -186,7 +175,7 @@ export function EnquirySection({ onOpenEnquiry }: EnquirySectionProps) {
                     </div>
                     <div>
                       <h3 className="font-display text-3xl font-semibold text-[#07172B]">
-                        Thank You!
+                        Thank you!
                       </h3>
                       <p className="mt-1 text-sm sm:text-base font-semibold text-[#B8934A]">
                         Our team will contact you shortly.
@@ -197,26 +186,13 @@ export function EnquirySection({ onOpenEnquiry }: EnquirySectionProps) {
                     </div>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-2">
-                    {brochureAvailable && (
-                      <a
-                        href={PROJECT_DATA.brochurePdfPath}
-                        download="Presidence_One_BKC_NEX_Brochure.pdf"
-                        className="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-xs sm:text-sm font-bold tracking-[0.1em] uppercase text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] transition-colors"
-                      >
-                        <Download className="w-4 h-4" />
-                        <span>DOWNLOAD BROCHURE (PDF)</span>
-                      </a>
-                    )}
-
-                    <button
-                      type="button"
-                      onClick={handleResetSuccess}
-                      className="px-6 py-4 text-xs sm:text-sm font-semibold tracking-[0.1em] uppercase text-[#FAF8F3] bg-[#07172B] hover:bg-[#0C213D] transition-colors cursor-pointer"
-                    >
-                      Close
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={handleResetSuccess}
+                    className="px-6 py-4 text-xs sm:text-sm font-semibold tracking-[0.1em] uppercase text-[#FAF8F3] bg-[#07172B] hover:bg-[#0C213D] transition-colors cursor-pointer"
+                  >
+                    Close
+                  </button>
                 </div>
               ) : (
                 <div className="py-4 space-y-5">

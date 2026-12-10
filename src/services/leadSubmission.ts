@@ -1,5 +1,5 @@
 import { GOOGLE_APPS_SCRIPT_URL } from '../config/leadConfig';
-import { trackBrochureEnquiry, trackLeadConversion } from '../utils/analytics';
+import { trackLeadConversion } from '../utils/analytics';
 import { EnquiryType } from '../utils/validation';
 
 export interface LeadSubmissionPayload {
@@ -128,9 +128,6 @@ export async function submitLead(
         enquiryType: payload.enquiryType,
         source: payload.source,
       });
-      if (payload.enquiryType === 'Brochure') {
-        trackBrochureEnquiry(payload.source, 'confirmed');
-      }
 
       return {
         status: isDuplicate ? 'duplicate' : 'confirmed',

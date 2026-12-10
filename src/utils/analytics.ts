@@ -100,11 +100,3 @@ export function trackPhoneClick(phone: string, source: string): void {
     project_name: 'Presidence One BKC NEX',
   });
 }
-
-export function trackBrochureEnquiry(source: string, stage: 'opened' | 'confirmed'): void {
-  pushEvent('brochure_enquiry', {
-    enquiry_stage: stage,
-    click_source: source,
-    project_name: 'Presidence One BKC NEX',
-  });
-}

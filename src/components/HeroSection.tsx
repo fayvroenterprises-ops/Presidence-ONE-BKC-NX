@@ -9,7 +9,7 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
-  const { hero, projectTitleCase, location } = PROJECT_DATA;
+  const { hero, projectTitleCase } = PROJECT_DATA;
 
   return (
     <section
@@ -43,14 +43,10 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-3xl"
         >
-          {/* Project Identity & Location */}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm tracking-[0.2em] uppercase text-[#FAF8F3] font-semibold">
-            <span>{hero.projectLabel}</span>
-            <span aria-hidden="true" className="text-[#D9B66E]">
-              ·
-            </span>
-            <span className="text-[#CBD5E1] font-medium tracking-[0.12em]">{location}</span>
-          </div>
+          {/* Project Identity */}
+          <p className="text-xs sm:text-sm tracking-[0.22em] uppercase text-[#D9B66E] font-semibold">
+            {hero.projectLabel}
+          </p>
 
           {/* Dominant Configuration & Carpet Area */}
           <h1
@@ -64,15 +60,18 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
             {hero.carpetArea}
           </p>
 
-          {/* Hero Striking Champagne-Gold Price Focal Anchor */}
-          <div className="mt-5 sm:mt-7 pb-5 sm:pb-7 border-b border-white/15 max-w-2xl">
+          {/* Hero Luxury Serif Champagne-Gold Price Focal Anchor */}
+          <div className="mt-6 sm:mt-7 pb-6 sm:pb-7 border-b border-white/15 max-w-xl">
             <p
-              className="font-display font-bold text-[#D9B66E] leading-[0.96] tracking-tight tabular-nums"
-              style={{ fontSize: 'clamp(3.1rem, 7vw, 5.5rem)' }}
+              className="font-display font-semibold text-[#D9B66E] leading-[1.1] tracking-[0.02em] tabular-nums"
+              style={{
+                fontFamily: '"Cormorant Garamond", Georgia, serif',
+                fontSize: 'clamp(2.25rem, 4.1vw, 3.45rem)',
+              }}
             >
               {hero.price}
             </p>
-            <p className="mt-2 text-lg sm:text-2xl md:text-[26px] tracking-[0.2em] uppercase text-[#E6C98A] font-semibold">
+            <p className="mt-2 text-sm sm:text-base tracking-[0.22em] uppercase text-[#E6C98A] font-medium">
               {hero.priceSubtext}
             </p>
             <p className="mt-2 text-xs text-[#CBD5E1]/80">
@@ -136,7 +135,7 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
               <p className="text-[11px] tracking-[0.14em] uppercase text-[#D9B66E]">
                 Special Offer
               </p>
-              <p className="mt-1 font-display text-xl sm:text-3xl text-[#D9B66E] font-bold tabular-nums">
+              <p className="mt-1 font-display text-xl sm:text-3xl text-[#D9B66E] font-semibold tabular-nums">
                 ₹1.63 Cr++
               </p>
             </div>

@@ -1,21 +1,15 @@
 import { motion } from 'motion/react';
-import { ArrowRight, Calendar, Check, Download, FileText, Info } from 'lucide-react';
+import { ArrowRight, Calendar, Check, FileText, Info } from 'lucide-react';
 import { PROJECT_DATA } from '../data/projectData';
 import { SafeImage } from './SafeImage';
 import { EnquiryType } from '../utils/validation';
-import { trackBrochureEnquiry } from '../utils/analytics';
 
 interface PriceHighlightProps {
   onOpenEnquiry: (enquiryType: EnquiryType, source: string) => void;
 }
 
 export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
-  const { offerHighlight, projectTitleCase, brochureAvailable } = PROJECT_DATA;
-
-  const handleBrochureClick = () => {
-    trackBrochureEnquiry('Pricing Section', 'opened');
-    onOpenEnquiry('Brochure', 'Pricing Download Brochure');
-  };
+  const { offerHighlight, projectTitleCase } = PROJECT_DATA;
 
   return (
     <section
@@ -58,10 +52,10 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
                   <p className="text-xs tracking-[0.16em] uppercase text-[#D9B66E] font-semibold">
                     SPECIAL OFFER
                   </p>
-                  <p className="font-display text-4xl sm:text-5xl font-bold text-[#D9B66E] tabular-nums mt-1">
+                  <p className="font-display text-3xl sm:text-4xl font-semibold text-[#D9B66E] tabular-nums mt-1">
                     {offerHighlight.price}
                   </p>
-                  <p className="text-xs tracking-[0.16em] uppercase text-[#E6C98A] font-semibold mt-1">
+                  <p className="text-xs tracking-[0.16em] uppercase text-[#E6C98A] font-medium mt-1">
                     {offerHighlight.priceQualifier}
                   </p>
                 </div>
@@ -136,12 +130,11 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
 
                 <button
                   type="button"
-                  disabled={!brochureAvailable}
-                  onClick={handleBrochureClick}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-xs sm:text-sm font-semibold tracking-[0.1em] uppercase text-[#D9B66E] bg-[#0C213D] border border-[#D9B66E]/35 hover:border-[#D9B66E] disabled:opacity-50 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
+                  onClick={() => onOpenEnquiry('Project Details', 'Pricing Request Project Details')}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-xs sm:text-sm font-semibold tracking-[0.1em] uppercase text-[#D9B66E] bg-[#0C213D] border border-[#D9B66E]/35 hover:border-[#D9B66E] transition-colors whitespace-nowrap cursor-pointer"
                 >
-                  <Download className="w-4 h-4" />
-                  <span>DOWNLOAD BROCHURE</span>
+                  <span>REQUEST PROJECT DETAILS</span>
+                  <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </div>

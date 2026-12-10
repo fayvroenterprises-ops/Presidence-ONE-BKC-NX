@@ -27,7 +27,7 @@ export function SafeImage({
       >
         <Building2 className="w-8 h-8 text-[#D9B66E] mb-3" strokeWidth={1.25} />
         <p className="font-display text-lg tracking-wide text-[#FAF8F3]">{fallbackTitle}</p>
-        <p className="text-xs text-[#CBD5E1] mt-1">LBS Marg, Kurla West, Mumbai</p>
+        <p className="text-xs text-[#CBD5E1] mt-1">Presidence One BKC NEX</p>
       </div>
     );
   }

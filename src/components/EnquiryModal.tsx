@@ -3,7 +3,6 @@ import { motion } from 'motion/react';
 import {
   AlertCircle,
   CheckCircle2,
-  Download,
   Loader2,
   X,
 } from 'lucide-react';
@@ -12,7 +11,6 @@ import {
   LeadSubmissionResult,
   submitLead,
 } from '../services/leadSubmission';
-import { trackBrochureEnquiry } from '../utils/analytics';
 import {
   ENQUIRY_TYPE_OPTIONS,
   EnquiryType,
@@ -58,9 +56,6 @@ export function EnquiryModal({
     setErrors({});
     setResult(null);
     setIsSubmitting(false);
-    if (isOpen && initialEnquiryType === 'Brochure') {
-      trackBrochureEnquiry(enquirySource, 'opened');
-    }
   }, [initialEnquiryType, enquirySource, isOpen]);
 
   useEffect(() => {
@@ -150,7 +145,7 @@ export function EnquiryModal({
               {PROJECT_DATA.projectName}
             </p>
             <p className="mt-1.5 text-xs sm:text-sm text-[#CBD5E1]">
-              {PROJECT_DATA.location}
+              Exclusive 2 BHK Residence · 630 Sq. Ft.
             </p>
             <div className="mt-4 pt-4 border-t border-white/15 flex flex-wrap gap-x-4 gap-y-1 text-[11px] tracking-wider uppercase text-[#FAF8F3]/90">
               <span>2.75 Acres</span>
@@ -175,7 +170,7 @@ export function EnquiryModal({
               ENQUIRE NOW
             </h3>
             <p className="mt-1.5 text-xs sm:text-sm text-[#3D4C5E]">
-              Discover your new address at Kurla West, Mumbai.
+              Request exclusive pricing, floor plans, and complete project details.
             </p>
 
             {/* Exclusive Configuration & Offer Box */}
@@ -189,8 +184,8 @@ export function EnquiryModal({
                 </p>
               </div>
               <div className="text-left sm:text-right">
-                <p className="font-display text-2xl font-bold text-[#07172B] leading-none tabular-nums">
-                  ₹1.63 CR++
+                <p className="font-display text-2xl font-semibold text-[#07172B] leading-none tabular-nums">
+                  ₹1.63 Cr++
                 </p>
                 <p className="text-[10px] tracking-[0.12em] uppercase text-[#B8934A] font-semibold mt-0.5">
                   NEGOTIABLE ONWARDS
@@ -207,7 +202,7 @@ export function EnquiryModal({
 
                   <div>
                     <h4 className="font-display text-3xl font-semibold text-[#07172B]">
-                      Thank You!
+                      Thank you!
                     </h4>
                     <p className="mt-1.5 text-sm sm:text-base font-semibold text-[#B8934A]">
                       Our team will contact you shortly.
@@ -217,18 +212,7 @@ export function EnquiryModal({
                     </p>
                   </div>
 
-                  <div className="pt-2 flex flex-col gap-2.5">
-                    {PROJECT_DATA.brochureAvailable && (
-                      <a
-                        href={PROJECT_DATA.brochurePdfPath}
-                        download="Presidence_One_BKC_NEX_Brochure.pdf"
-                        className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 text-xs sm:text-sm font-bold tracking-[0.08em] uppercase text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] transition-colors"
-                      >
-                        <Download className="w-4 h-4" />
-                        <span>DOWNLOAD OFFICIAL BROCHURE (PDF)</span>
-                      </a>
-                    )}
-
+                  <div className="pt-2">
                     <button
                       type="button"
                       onClick={onClose}
