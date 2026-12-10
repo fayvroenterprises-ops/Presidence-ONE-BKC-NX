@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { ArrowRight, Calendar, Check, FileText, Info } from 'lucide-react';
+import { ArrowRight, Calendar, Check, FileText, Info, ShieldCheck } from 'lucide-react';
 import { PROJECT_DATA } from '../data/projectData';
 import { SafeImage } from './SafeImage';
 import { EnquiryType } from '../utils/validation';
@@ -9,7 +9,8 @@ interface PriceHighlightProps {
 }
 
 export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
-  const { offerHighlight, projectTitleCase } = PROJECT_DATA;
+  const { offerHighlight, projectTitleCase, hero, verifiedProjectRera, footerConsultant } =
+    PROJECT_DATA;
 
   return (
     <section
@@ -18,7 +19,7 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          {/* Left Column: Exclusive 2 BHK Residence Offer Card */}
+          {/* Left Column: Exclusive 2 BHK Residence Price Transparency & Buyer Trust */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -28,11 +29,15 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
           >
             <div>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tracking-[0.16em] uppercase text-[#D9B66E] font-medium">
-                <span>Pricing Highlight</span>
+                <span>Price Transparency</span>
                 <span aria-hidden="true" className="text-[#D9B66E]/50">
                   ·
                 </span>
                 <span className="text-[#CBD5E1]">{projectTitleCase}</span>
+                <span aria-hidden="true" className="text-[#D9B66E]/50">
+                  ·
+                </span>
+                <span className="text-[#CBD5E1]">{hero.microLocation}</span>
               </div>
 
               <div className="mt-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 pb-8 border-b border-white/10">
@@ -50,7 +55,7 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
 
                 <div className="sm:text-right">
                   <p className="text-xs tracking-[0.16em] uppercase text-[#D9B66E] font-semibold">
-                    SPECIAL OFFER
+                    INDICATIVE OFFER
                   </p>
                   <p className="font-price text-3xl sm:text-4xl font-semibold text-[#D9B66E] mt-1">
                     {offerHighlight.price}
@@ -61,7 +66,7 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
                 </div>
               </div>
 
-              {/* Indicative Pricing Notice */}
+              {/* Price Transparency Notice */}
               <div className="mt-6 flex items-start gap-3 p-4 bg-[#0C213D] border border-[#D9B66E]/25">
                 <Info className="w-4 h-4 text-[#D9B66E] mt-0.5 shrink-0" />
                 <p className="text-xs sm:text-sm text-[#FAF8F3]/90 leading-relaxed">
@@ -95,25 +100,36 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
                   </li>
                 ))}
               </ul>
+
+              {/* Buyer Trust & Independent Marketing Notice */}
+              <div className="mt-7 pt-6 border-t border-white/10 flex items-start gap-3">
+                <ShieldCheck className="w-4 h-4 text-[#D9B66E] mt-0.5 shrink-0" />
+                <div className="text-xs text-[#CBD5E1]/85 leading-relaxed space-y-1">
+                  <p className="font-semibold text-[#FAF8F3] tabular-nums">
+                    Project MahaRERA Registration: {verifiedProjectRera}
+                  </p>
+                  <p>{footerConsultant.disclaimer}</p>
+                </div>
+              </div>
             </div>
 
-            <div className="mt-10 pt-2 flex flex-col gap-3">
+            <div className="mt-8 pt-2 flex flex-col gap-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   type="button"
-                  onClick={() => onOpenEnquiry('Price Details', 'Pricing Get Price Details')}
-                  className="inline-flex items-center justify-center gap-2.5 px-6 py-4 text-xs sm:text-sm font-bold tracking-[0.1em] uppercase text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] transition-colors duration-200 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF8F3]"
+                  onClick={() => onOpenEnquiry('Cost Sheet', 'Pricing Request Detailed Cost Sheet')}
+                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-4 text-xs sm:text-sm font-bold tracking-[0.06em] sm:tracking-[0.1em] uppercase text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] transition-colors duration-200 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF8F3]"
                 >
-                  <span>GET PRICE DETAILS</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>REQUEST DETAILED COST SHEET</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onOpenEnquiry('Site Visit', 'Pricing Book Site Visit')}
-                  className="inline-flex items-center justify-center gap-2.5 px-6 py-4 text-xs sm:text-sm font-semibold tracking-[0.1em] uppercase text-[#FAF8F3] border border-[#D9B66E]/60 hover:border-[#D9B66E] hover:bg-[#0C213D] transition-colors duration-200 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9B66E]"
+                  className="inline-flex items-center justify-center gap-2.5 px-4 sm:px-6 py-4 text-xs sm:text-sm font-semibold tracking-[0.08em] sm:tracking-[0.1em] uppercase text-[#FAF8F3] border border-[#D9B66E]/60 hover:border-[#D9B66E] hover:bg-[#0C213D] transition-colors duration-200 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9B66E]"
                 >
-                  <Calendar className="w-4 h-4 text-[#D9B66E]" />
+                  <Calendar className="w-4 h-4 text-[#D9B66E] shrink-0" />
                   <span>BOOK SITE VISIT</span>
                 </button>
               </div>
@@ -122,19 +138,19 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
                 <button
                   type="button"
                   onClick={() => onOpenEnquiry('Floor Plan', 'Pricing Request Floor Plan')}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-xs sm:text-sm font-semibold tracking-[0.1em] uppercase text-[#FAF8F3] bg-[#0C213D] border border-white/15 hover:border-[#D9B66E] transition-colors whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3.5 text-xs sm:text-sm font-semibold tracking-[0.08em] sm:tracking-[0.1em] uppercase text-[#FAF8F3] bg-[#0C213D] border border-white/15 hover:border-[#D9B66E] transition-colors whitespace-nowrap cursor-pointer"
                 >
-                  <FileText className="w-4 h-4 text-[#D9B66E]" />
+                  <FileText className="w-4 h-4 text-[#D9B66E] shrink-0" />
                   <span>REQUEST FLOOR PLAN</span>
                 </button>
 
                 <button
                   type="button"
-                  onClick={() => onOpenEnquiry('Project Details', 'Pricing Request Project Details')}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-xs sm:text-sm font-semibold tracking-[0.1em] uppercase text-[#D9B66E] bg-[#0C213D] border border-[#D9B66E]/35 hover:border-[#D9B66E] transition-colors whitespace-nowrap cursor-pointer"
+                  onClick={() => onOpenEnquiry('Price Details', 'Pricing Get Best Offer')}
+                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3.5 text-xs sm:text-sm font-semibold tracking-[0.08em] sm:tracking-[0.1em] uppercase text-[#D9B66E] bg-[#0C213D] border border-[#D9B66E]/35 hover:border-[#D9B66E] transition-colors whitespace-nowrap cursor-pointer"
                 >
-                  <span>REQUEST PROJECT DETAILS</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>GET BEST OFFER</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
               </div>
             </div>
@@ -150,7 +166,9 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
           >
             <SafeImage
               src="/src/assets/images/master_suite_interior_1796828737175.jpg"
-              alt="2 BHK Residence interior architectural impression at Presidence One BKC NEX"
+              alt="2 BHK Residence interior architectural impression at Presidence One BKC NEX, Kurla West"
+              width={1200}
+              height={896}
               fallbackTitle="Exclusive 2 BHK Residence · 630 sq. ft."
               className="w-full h-full object-cover"
             />
@@ -160,7 +178,7 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
             />
             <div className="absolute inset-x-0 bottom-0 p-7 sm:p-8">
               <p className="text-xs tracking-[0.16em] uppercase text-[#D9B66E]">
-                630 sq. ft. Carpet Area
+                {hero.microLocation} · 630 sq. ft. Carpet Area
               </p>
               <p className="font-display text-2xl sm:text-3xl text-[#FAF8F3] mt-1.5 leading-snug">
                 Exclusive 2 BHK Residence — ₹1.63 Cr++ Negotiable Onwards.

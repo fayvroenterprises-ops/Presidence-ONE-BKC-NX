@@ -28,9 +28,9 @@ interface EnquiryModalProps {
 }
 
 const POPUP_BENEFITS = [
-  'Latest Pricing',
-  'Floor Plans',
-  'Project Information',
+  'Detailed Cost Sheet',
+  '2 BHK Floor Plans',
+  'Site Visit Slot',
 ] as const;
 
 export function EnquiryModal({
@@ -136,12 +136,14 @@ export function EnquiryModal({
         </button>
 
         {/* Left Column: Official Project Elevation Visual */}
-        <div className="md:col-span-5 relative min-h-[190px] md:min-h-full bg-[#07172B] overflow-hidden flex flex-col justify-end">
+        <div className="md:col-span-5 relative min-h-[180px] md:min-h-full bg-[#07172B] overflow-hidden flex flex-col justify-end">
           <img
             src={PROJECT_DATA.hero.imageSrc}
             alt={PROJECT_DATA.hero.imageAlt}
             loading="eager"
             decoding="async"
+            width={1360}
+            height={1081}
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#07172B] via-[#07172B]/55 to-[#07172B]/20" />
@@ -150,15 +152,18 @@ export function EnquiryModal({
             <p className="text-[11px] tracking-[0.2em] uppercase text-[#D9B66E] font-semibold">
               {PROJECT_DATA.projectName}
             </p>
+            <p className="mt-1 text-xs text-[#FAF8F3]/90">
+              {PROJECT_DATA.hero.microLocation}
+            </p>
             <p className="mt-1.5 text-xs sm:text-sm text-[#CBD5E1]">
               Exclusive 2 BHK Residence · 630 Sq. Ft.
             </p>
-            <div className="mt-4 pt-4 border-t border-white/15 flex flex-wrap gap-x-4 gap-y-1 text-[11px] tracking-wider uppercase text-[#FAF8F3]/90">
+            <div className="mt-4 pt-4 border-t border-white/15 flex flex-wrap gap-x-3 gap-y-1 text-[11px] tracking-wider uppercase text-[#FAF8F3]/90 tabular-nums">
               <span>2.75 Acres</span>
               <span>·</span>
               <span>7 Towers</span>
               <span>·</span>
-              <span>G+22 Storeys</span>
+              <span>MahaRERA {PROJECT_DATA.verifiedProjectRera}</span>
             </div>
           </div>
         </div>
@@ -166,8 +171,8 @@ export function EnquiryModal({
         {/* Right Column: White/Ivory Enquiry Form */}
         <div className="md:col-span-7 bg-[#FAF8F3] p-6 sm:p-8 flex flex-col justify-between">
           <div>
-            <p className="text-[11px] tracking-[0.18em] uppercase text-[#B8934A] font-semibold pr-10">
-              {PROJECT_DATA.projectName}
+            <p className="text-[11px] tracking-[0.16em] uppercase text-[#B8934A] font-semibold pr-10">
+              {PROJECT_DATA.projectName} · {PROJECT_DATA.hero.microLocation}
             </p>
             <h3
               id="enquiry-modal-title"
@@ -176,7 +181,7 @@ export function EnquiryModal({
               ENQUIRE NOW
             </h3>
             <p className="mt-1.5 text-xs sm:text-sm text-[#3D4C5E]">
-              Request exclusive pricing, floor plans, and complete project details.
+              Request the detailed cost sheet, 630 sq. ft. 2 BHK floor plan, and site visit slot.
             </p>
 
             {/* Exclusive Configuration & Offer Box */}
@@ -194,7 +199,7 @@ export function EnquiryModal({
                   ₹1.63 Cr++
                 </p>
                 <p className="text-[10px] tracking-[0.12em] uppercase text-[#B8934A] font-semibold mt-0.5">
-                  NEGOTIABLE ONWARDS
+                  NEGOTIABLE ONWARDS · TAXES EXTRA
                 </p>
               </div>
             </div>

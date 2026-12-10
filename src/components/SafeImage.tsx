@@ -7,6 +7,10 @@ interface SafeImageProps {
   className?: string;
   fallbackTitle?: string;
   loading?: 'eager' | 'lazy';
+  decoding?: 'async' | 'sync' | 'auto';
+  fetchPriority?: 'high' | 'low' | 'auto';
+  width?: number;
+  height?: number;
 }
 
 export function SafeImage({
@@ -15,6 +19,10 @@ export function SafeImage({
   className = '',
   fallbackTitle = 'Presidence One BKC NEX',
   loading = 'lazy',
+  decoding = 'async',
+  fetchPriority,
+  width,
+  height,
 }: SafeImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -27,7 +35,7 @@ export function SafeImage({
       >
         <Building2 className="w-8 h-8 text-[#D9B66E] mb-3" strokeWidth={1.25} />
         <p className="font-display text-lg tracking-wide text-[#FAF8F3]">{fallbackTitle}</p>
-        <p className="text-xs text-[#CBD5E1] mt-1">Presidence One BKC NEX</p>
+        <p className="text-xs text-[#CBD5E1] mt-1">LBS Marg, Kurla West, Mumbai</p>
       </div>
     );
   }
@@ -37,6 +45,10 @@ export function SafeImage({
       src={src}
       alt={alt}
       loading={loading}
+      decoding={decoding}
+      fetchPriority={fetchPriority}
+      width={width}
+      height={height}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}

@@ -95,10 +95,10 @@ export function EnquirySection({
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left Column: Project Details Only (No Location/Address, No Consultant Branding) */}
+          {/* Left Column: Project Details Only (No Consultant Branding) */}
           <div className="lg:col-span-5">
             <p className="text-xs tracking-[0.18em] uppercase text-[#B8934A] font-semibold mb-4">
-              {PROJECT_DATA.projectName}
+              {PROJECT_DATA.projectName} · {PROJECT_DATA.hero.microLocation}
             </p>
             <h2
               className="font-display font-medium text-[#07172B] leading-[1.1] text-balance"
@@ -145,28 +145,29 @@ export function EnquirySection({
                 </span>
               </div>
               <p className="text-xs text-[#3D4C5E] mt-1">
-                {offerHighlight.priceQualifier} · Indicative &amp; subject to developer confirmation
+                {offerHighlight.priceQualifier} · Taxes, floor rise &amp; other charges extra, subject
+                to developer confirmation
               </p>
 
               <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   type="button"
                   onClick={() =>
-                    onOpenEnquiry('Floor Plan', 'Enquiry Section Request Floor Plan')
+                    onOpenEnquiry('Cost Sheet', 'Enquiry Section Request Detailed Cost Sheet')
                   }
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3.5 text-xs font-semibold tracking-[0.08em] uppercase text-[#FAF8F3] bg-[#07172B] hover:bg-[#0C213D] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3.5 text-xs font-semibold tracking-[0.08em] uppercase text-[#FAF8F3] bg-[#07172B] hover:bg-[#0C213D] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <FileText className="w-4 h-4 text-[#D9B66E]" />
-                  <span>REQUEST FLOOR PLAN</span>
+                  <span>REQUEST COST SHEET</span>
                 </button>
                 <button
                   type="button"
                   onClick={() =>
-                    onOpenEnquiry('Request Call Back', 'Enquiry Section Request Call Back')
+                    onOpenEnquiry('Floor Plan', 'Enquiry Section Request Floor Plan')
                   }
-                  className="inline-flex items-center justify-center px-4 py-3.5 text-xs font-semibold tracking-[0.08em] uppercase text-[#07172B] border border-[#07172B]/25 hover:border-[#07172B] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center px-4 py-3.5 text-xs font-semibold tracking-[0.08em] uppercase text-[#07172B] border border-[#07172B]/25 hover:border-[#07172B] transition-colors whitespace-nowrap cursor-pointer"
                 >
-                  REQUEST CALL BACK
+                  REQUEST FLOOR PLAN
                 </button>
               </div>
             </div>

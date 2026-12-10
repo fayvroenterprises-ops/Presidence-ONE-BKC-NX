@@ -124,7 +124,7 @@ export default function App() {
       <main className="flex-1">
         <HeroSection onOpenEnquiry={handleOpenEnquiry} />
         <ProjectOverview onOpenEnquiry={handleOpenEnquiry} />
-        <AmenitiesSection />
+        <AmenitiesSection onOpenEnquiry={handleOpenEnquiry} />
         <PriceHighlight onOpenEnquiry={handleOpenEnquiry} />
         <EnquirySection
           onOpenEnquiry={handleOpenEnquiry}

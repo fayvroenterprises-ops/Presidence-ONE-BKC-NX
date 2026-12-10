@@ -8,17 +8,20 @@ interface FooterProps {
 
 export function Footer({ onOpenLegal }: FooterProps) {
   const currentYear = new Date().getFullYear();
-  const { footerConsultant, projectName, offerHighlight, verifiedProjectRera } =
+  const { footerConsultant, projectName, offerHighlight, verifiedProjectRera, hero } =
     PROJECT_DATA;
 
   return (
     <footer className="bg-[#07172B] text-[#FAF8F3] border-t border-white/10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
-          {/* Left Column: Project Identity & Project MahaRERA (No Address) */}
+          {/* Left Column: Project Identity, Micro-Location & Project MahaRERA */}
           <div className="md:col-span-5">
             <p className="font-display text-2xl sm:text-3xl font-medium tracking-wide text-[#FAF8F3]">
               {projectName}
+            </p>
+            <p className="mt-1.5 text-xs tracking-[0.14em] uppercase text-[#D9B66E] font-medium">
+              {hero.microLocation}
             </p>
             <p className="mt-3 text-sm text-[#CBD5E1] leading-relaxed max-w-md">
               {offerHighlight.configuration} · {offerHighlight.carpetArea} ·{' '}

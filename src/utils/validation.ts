@@ -1,18 +1,18 @@
 export type EnquiryType =
   | 'Price Details'
+  | 'Cost Sheet'
   | 'Floor Plan'
   | 'Site Visit'
   | 'Request Call Back'
-  | 'Project Details'
-  | 'General Enquiry';
+  | 'Project Details';
 
 export const ENQUIRY_TYPE_OPTIONS: EnquiryType[] = [
   'Price Details',
+  'Cost Sheet',
   'Floor Plan',
   'Site Visit',
   'Request Call Back',
   'Project Details',
-  'General Enquiry',
 ];
 
 export function validateFullName(name: string): string | undefined {

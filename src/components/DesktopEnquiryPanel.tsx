@@ -94,6 +94,9 @@ export function DesktopEnquiryPanel({
             <p className="text-[11px] tracking-[0.18em] uppercase text-[#D9B66E] font-semibold">
               {PROJECT_DATA.projectName}
             </p>
+            <p className="mt-0.5 text-[11px] text-[#CBD5E1]/85">
+              {PROJECT_DATA.hero.microLocation}
+            </p>
             <h2 className="font-display text-3xl font-medium text-[#FAF8F3] mt-1.5 leading-tight">
               ENQUIRE NOW
             </h2>
@@ -116,7 +119,7 @@ export function DesktopEnquiryPanel({
                 </div>
                 <div>
                   <p className="font-display text-2xl font-semibold text-[#FAF8F3]">
-                    Thank You!
+                    Thank you!
                   </p>
                   <p className="mt-1 text-xs font-semibold text-[#D9B66E]">
                     Our team will contact you shortly.
