@@ -132,7 +132,7 @@ export function EnquirySection({ onOpenEnquiry }: EnquirySectionProps) {
                 <span className="text-sm font-semibold text-[#07172B] tabular-nums">
                   {offerHighlight.carpetArea}
                 </span>
-                <span className="font-display text-2xl sm:text-3xl font-semibold text-[#07172B] tabular-nums">
+                <span className="font-price text-2xl sm:text-3xl font-semibold text-[#07172B]">
                   {offerHighlight.price}
                 </span>
               </div>

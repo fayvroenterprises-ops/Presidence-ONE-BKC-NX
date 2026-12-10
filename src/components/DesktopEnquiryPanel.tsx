@@ -94,8 +94,8 @@ export function DesktopEnquiryPanel({
             <p className="mt-2 text-xs text-[#CBD5E1] tabular-nums">
               2 BHK Residence · 630 Sq. Ft.
             </p>
-            <p className="mt-1 text-base font-display font-bold text-[#D9B66E] tabular-nums">
-              ₹1.63 CR++{' '}
+            <p className="mt-1 text-base font-price font-semibold text-[#D9B66E]">
+              ₹1.63 Cr++{' '}
               <span className="text-[10px] font-sans tracking-[0.12em] uppercase font-semibold text-[#FAF8F3]">
                 Negotiable Onwards
               </span>

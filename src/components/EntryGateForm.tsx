@@ -123,7 +123,7 @@ export function EntryGateForm({ onUnlock }: EntryGateFormProps) {
             </div>
 
             <div className="pt-2 border-t border-white/15">
-              <p className="font-display text-3xl sm:text-4xl font-semibold text-[#D9B66E] leading-tight tabular-nums">
+              <p className="font-price text-3xl sm:text-4xl font-semibold text-[#D9B66E] leading-tight">
                 {PROJECT_DATA.hero.price}
               </p>
               <p className="text-[11px] tracking-[0.2em] uppercase text-[#E6C98A] font-medium mt-0.5">

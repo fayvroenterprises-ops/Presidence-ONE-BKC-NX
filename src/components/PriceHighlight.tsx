@@ -52,7 +52,7 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
                   <p className="text-xs tracking-[0.16em] uppercase text-[#D9B66E] font-semibold">
                     SPECIAL OFFER
                   </p>
-                  <p className="font-display text-3xl sm:text-4xl font-semibold text-[#D9B66E] tabular-nums mt-1">
+                  <p className="font-price text-3xl sm:text-4xl font-semibold text-[#D9B66E] mt-1">
                     {offerHighlight.price}
                   </p>
                   <p className="text-xs tracking-[0.16em] uppercase text-[#E6C98A] font-medium mt-1">

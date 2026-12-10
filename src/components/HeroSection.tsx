@@ -62,16 +62,10 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
 
           {/* Hero Luxury Serif Champagne-Gold Price Focal Anchor */}
           <div className="mt-6 sm:mt-7 pb-6 sm:pb-7 border-b border-white/15 max-w-xl">
-            <p
-              className="font-display font-semibold text-[#D9B66E] leading-[1.1] tracking-[0.02em] tabular-nums"
-              style={{
-                fontFamily: '"Cormorant Garamond", Georgia, serif',
-                fontSize: 'clamp(2.25rem, 4.1vw, 3.45rem)',
-              }}
-            >
+            <p className="font-price text-4xl sm:text-5xl font-semibold text-[#D9B66E] leading-[1.12] tracking-[0.02em]">
               {hero.price}
             </p>
-            <p className="mt-2 text-sm sm:text-base tracking-[0.22em] uppercase text-[#E6C98A] font-medium">
+            <p className="mt-2.5 text-xs sm:text-sm tracking-[0.24em] uppercase text-[#E6C98A] font-medium">
               {hero.priceSubtext}
             </p>
             <p className="mt-2 text-xs text-[#CBD5E1]/80">
@@ -135,7 +129,7 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
               <p className="text-[11px] tracking-[0.14em] uppercase text-[#D9B66E]">
                 Special Offer
               </p>
-              <p className="mt-1 font-display text-xl sm:text-3xl text-[#D9B66E] font-semibold tabular-nums">
+              <p className="mt-1 font-price text-xl sm:text-2xl text-[#D9B66E] font-semibold">
                 ₹1.63 Cr++
               </p>
             </div>

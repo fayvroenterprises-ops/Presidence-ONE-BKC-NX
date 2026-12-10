@@ -12,6 +12,7 @@
   --color-ivory-100: #f3efe4;
   --color-ivory-200: #e7dfd0;
   --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-price: "Playfair Display", "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
@@ -43,6 +44,11 @@
     background-color: #d9b66e;
     color: #07172b;
   }
+}
+
+.font-price {
+  font-family: var(--font-price);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .tabular-nums {

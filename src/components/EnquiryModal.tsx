@@ -184,7 +184,7 @@ export function EnquiryModal({
                 </p>
               </div>
               <div className="text-left sm:text-right">
-                <p className="font-display text-2xl font-semibold text-[#07172B] leading-none tabular-nums">
+                <p className="font-price text-2xl font-semibold text-[#07172B] leading-none">
                   ₹1.63 Cr++
                 </p>
                 <p className="text-[10px] tracking-[0.12em] uppercase text-[#B8934A] font-semibold mt-0.5">
