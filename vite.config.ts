@@ -28,6 +28,16 @@ export default defineConfig(() => {
         },
       },
     ],
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          kurlaWest: path.resolve(__dirname, '2-bhk-flats-in-kurla-west/index.html'),
+          lbsMarg: path.resolve(__dirname, '2-bhk-flats-lbs-marg/index.html'),
+          presidenceOne: path.resolve(__dirname, 'presidence-one-bkc-nex/index.html'),
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

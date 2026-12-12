@@ -1,23 +1,27 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { PROJECT_DATA } from '../data/projectData';
+import { PageSlug } from '../data/seoPagesData';
 import { EnquiryType } from '../utils/validation';
 
 interface NavbarProps {
+  currentPage?: PageSlug;
   onOpenEnquiry: (enquiryType: EnquiryType, source: string) => void;
 }
 
 const NAV_LINKS = [
-  { label: 'Parking', href: '#parking' },
-  { label: 'Highlights', href: '#overview' },
-  { label: 'Amenities', href: '#amenities' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'Location', href: '#location' },
+  { label: 'Parking', hash: '#parking' },
+  { label: 'Highlights', hash: '#overview' },
+  { label: 'Amenities', hash: '#amenities' },
+  { label: 'Pricing', hash: '#pricing' },
+  { label: 'Location', hash: '#location' },
 ];
 
-export function Navbar({ onOpenEnquiry }: NavbarProps) {
+export function Navbar({ currentPage = 'home', onOpenEnquiry }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const isHome = currentPage === 'home';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -28,18 +32,24 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleMobileNavClick = (href: string) => {
+  const resolveHref = (hash: string) => (isHome ? hash : `/${hash}`);
+
+  const handleMobileNavClick = (hash: string) => {
     setMobileMenuOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+    if (isHome) {
+      const target = document.querySelector(hash);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
     }
+    window.location.href = `/${hash}`;
   };
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 xl:right-[320px] z-40 transition-colors duration-200 ${
-        scrolled || mobileMenuOpen
+        scrolled || mobileMenuOpen || !isHome
           ? 'bg-[#07172B]/95 backdrop-blur-md border-b border-white/10'
           : 'bg-gradient-to-b from-[#07172B]/85 to-transparent'
       }`}
@@ -47,7 +57,7 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
-          href="#top"
+          href={isHome ? '#top' : '/'}
           className="font-display text-2xl md:text-[26px] font-semibold tracking-wide text-[#FAF8F3] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D9B66E]"
         >
           {PROJECT_DATA.brandShort}
@@ -60,8 +70,8 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
         >
           {NAV_LINKS.map((link) => (
             <a
-              key={link.href}
-              href={link.href}
+              key={link.hash}
+              href={resolveHref(link.hash)}
               className="relative py-1 hover:text-[#D9B66E] transition-colors duration-200 whitespace-nowrap shrink-0 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-px after:bg-[#D9B66E] hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D9B66E]"
             >
               {link.label}
@@ -97,11 +107,15 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-4">
             {NAV_LINKS.map((link) => (
               <a
-                key={link.href}
-                href={link.href}
+                key={link.hash}
+                href={resolveHref(link.hash)}
                 onClick={(e) => {
-                  e.preventDefault();
-                  handleMobileNavClick(link.href);
+                  if (isHome) {
+                    e.preventDefault();
+                    handleMobileNavClick(link.hash);
+                  } else {
+                    setMobileMenuOpen(false);
+                  }
                 }}
                 className="py-2 text-base font-medium text-[#FAF8F3] hover:text-[#D9B66E] border-b border-white/10 transition-colors"
               >

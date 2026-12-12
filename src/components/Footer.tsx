@@ -1,4 +1,5 @@
 import { PROJECT_DATA } from '../data/projectData';
+import { PAGE_GUIDE_LINKS } from '../data/seoPagesData';
 import { trackPhoneClick } from '../utils/analytics';
 import { LegalDocumentType } from './LegalModal';
 
@@ -16,7 +17,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
           {/* Left Column: Project Identity, Micro-Location & Project MahaRERA */}
-          <div className="md:col-span-5">
+          <div className="md:col-span-4">
             <p className="font-display text-2xl sm:text-3xl font-medium tracking-wide text-[#FAF8F3]">
               {projectName}
             </p>
@@ -69,31 +70,25 @@ export function Footer({ onOpenLegal }: FooterProps) {
             </div>
           </div>
 
-          {/* Right Column: Explore Navigation */}
+          {/* Right Column: Property Guides & Page Links */}
           <nav
-            aria-label="Footer Navigation"
-            className="md:col-span-3 flex flex-col gap-2.5 text-sm md:items-end"
+            aria-label="Footer Property Guides Navigation"
+            className="md:col-span-4 flex flex-col gap-2.5 text-sm md:items-end"
           >
             <p className="text-xs tracking-[0.16em] uppercase text-[#D9B66E] font-medium mb-1">
-              EXPLORE
+              PROPERTY GUIDES
             </p>
-            <a href="#parking" className="text-[#CBD5E1] hover:text-[#D9B66E] transition-colors">
-              700 Parking Spaces
-            </a>
-            <a href="#overview" className="text-[#CBD5E1] hover:text-[#D9B66E] transition-colors">
-              Project Highlights
-            </a>
-            <a href="#amenities" className="text-[#CBD5E1] hover:text-[#D9B66E] transition-colors">
-              Amenities
-            </a>
-            <a href="#pricing" className="text-[#CBD5E1] hover:text-[#D9B66E] transition-colors">
-              2 BHK Pricing
-            </a>
-            <a href="#location" className="text-[#CBD5E1] hover:text-[#D9B66E] transition-colors">
-              Location &amp; Connectivity
-            </a>
-            <a href="#enquire" className="text-[#CBD5E1] hover:text-[#D9B66E] transition-colors">
-              Enquire
+            {PAGE_GUIDE_LINKS.map((guide) => (
+              <a
+                key={guide.slug}
+                href={guide.href}
+                className="text-[#CBD5E1] hover:text-[#D9B66E] transition-colors"
+              >
+                {guide.label}
+              </a>
+            ))}
+            <a href="/#enquire" className="text-[#D9B66E] hover:text-[#E6C98A] transition-colors">
+              Enquiry Form
             </a>
           </nav>
         </div>

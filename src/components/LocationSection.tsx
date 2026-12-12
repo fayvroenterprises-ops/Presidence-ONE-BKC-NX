@@ -4,6 +4,8 @@ import { PROJECT_DATA } from '../data/projectData';
 import { SafeImage } from './SafeImage';
 import { EnquiryType } from '../utils/validation';
 
+import { PAGE_GUIDE_LINKS } from '../data/seoPagesData';
+
 interface LocationSectionProps {
   onOpenEnquiry: (enquiryType: EnquiryType, source: string) => void;
 }
@@ -23,6 +25,7 @@ function getLocationIcon(index: number) {
 
 export function LocationSection({ onOpenEnquiry }: LocationSectionProps) {
   const { locationSection } = PROJECT_DATA;
+  const subPages = PAGE_GUIDE_LINKS.filter((item) => item.slug !== 'home');
 
   return (
     <section
@@ -138,6 +141,39 @@ export function LocationSection({ onOpenEnquiry }: LocationSectionProps) {
               </p>
             </div>
           </motion.div>
+        </div>
+
+        {/* Dedicated Kurla West & LBS Marg Buyer Guides (Internal SEO Links) */}
+        <div className="mt-14 pt-12 border-t border-[#07172B]/10">
+          <p className="text-xs tracking-[0.18em] uppercase text-[#B8934A] font-semibold">
+            Buyer Research Guides
+          </p>
+          <h3 className="mt-1.5 font-display text-2xl sm:text-3xl font-medium text-[#07172B]">
+            Explore Detailed Kurla West, LBS Marg &amp; Project Guides
+          </h3>
+
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {subPages.map((guide) => (
+              <a
+                key={guide.slug}
+                href={guide.href}
+                className="group p-6 bg-[#FFFFFF] border border-[#07172B]/12 hover:border-[#B8934A] transition-colors flex flex-col justify-between gap-4"
+              >
+                <div>
+                  <h4 className="font-display text-xl font-medium text-[#07172B] group-hover:text-[#B8934A] transition-colors">
+                    {guide.label}
+                  </h4>
+                  <p className="mt-2 text-xs sm:text-sm text-[#3D4C5E] leading-relaxed">
+                    {guide.description}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.1em] uppercase text-[#07172B] group-hover:text-[#B8934A]">
+                  <span>Read Full Guide</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>

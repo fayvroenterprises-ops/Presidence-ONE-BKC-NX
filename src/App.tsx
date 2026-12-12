@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ParkingHighlightSection } from './components/ParkingHighlightSection';
@@ -6,11 +6,14 @@ import { ProjectOverview } from './components/ProjectOverview';
 import { AmenitiesSection } from './components/AmenitiesSection';
 import { PriceHighlight } from './components/PriceHighlight';
 import { LocationSection } from './components/LocationSection';
+import { SeoLandingPage } from './components/SeoLandingPage';
 import { EnquirySection } from './components/EnquirySection';
 import { EnquiryModal } from './components/EnquiryModal';
 import { DesktopEnquiryPanel } from './components/DesktopEnquiryPanel';
 import { Footer } from './components/Footer';
 import { LegalDocumentType, LegalModal } from './components/LegalModal';
+import { GOOGLE_SITE_VERIFICATION } from './config/leadConfig';
+import { PageSlug } from './data/seoPagesData';
 import { hasConfirmedEnquiryInSession } from './services/leadSubmission';
 import { initializeTracking } from './utils/analytics';
 import { EnquiryType } from './utils/validation';
@@ -18,7 +21,27 @@ import { EnquiryType } from './utils/validation';
 const INITIAL_POPUP_DELAY_MS = 3000;
 const REOPEN_POPUP_DELAY_MS = 20000;
 
+function resolveCurrentPage(): PageSlug {
+  if (typeof window !== 'undefined') {
+    const pathname = window.location.pathname.toLowerCase();
+    if (pathname.includes('/2-bhk-flats-in-kurla-west')) return 'kurla-west';
+    if (pathname.includes('/2-bhk-flats-lbs-marg')) return 'lbs-marg';
+    if (pathname.includes('/presidence-one-bkc-nex')) return 'project';
+  }
+
+  if (typeof document !== 'undefined') {
+    const attr = document.getElementById('root')?.dataset.page;
+    if (attr === 'kurla-west' || attr === 'lbs-marg' || attr === 'project' || attr === 'home') {
+      return attr;
+    }
+  }
+
+  return 'home';
+}
+
 export default function App() {
+  const currentPage = useMemo(() => resolveCurrentPage(), []);
+
   const [modalOpen, setModalOpen] = useState(false);
   const [enquiryType, setEnquiryType] = useState<EnquiryType>('Price Details');
   const [enquirySource, setEnquirySource] = useState<string>('Auto Enquiry Popup');
@@ -65,6 +88,17 @@ export default function App() {
 
   useEffect(() => {
     initializeTracking();
+
+    if (
+      GOOGLE_SITE_VERIFICATION &&
+      typeof document !== 'undefined' &&
+      !document.querySelector('meta[name="google-site-verification"]')
+    ) {
+      const meta = document.createElement('meta');
+      meta.name = 'google-site-verification';
+      meta.content = GOOGLE_SITE_VERIFICATION;
+      document.head.appendChild(meta);
+    }
   }, []);
 
   useEffect(() => {
@@ -121,15 +155,22 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF8F3] text-[#07172B] pb-14 xl:pb-0 xl:pr-[320px]">
-      <Navbar onOpenEnquiry={handleOpenEnquiry} />
+      <Navbar currentPage={currentPage} onOpenEnquiry={handleOpenEnquiry} />
 
       <main className="flex-1">
-        <HeroSection onOpenEnquiry={handleOpenEnquiry} />
-        <ParkingHighlightSection onOpenEnquiry={handleOpenEnquiry} />
-        <ProjectOverview onOpenEnquiry={handleOpenEnquiry} />
-        <AmenitiesSection onOpenEnquiry={handleOpenEnquiry} />
-        <PriceHighlight onOpenEnquiry={handleOpenEnquiry} />
-        <LocationSection onOpenEnquiry={handleOpenEnquiry} />
+        {currentPage === 'home' ? (
+          <>
+            <HeroSection onOpenEnquiry={handleOpenEnquiry} />
+            <ParkingHighlightSection onOpenEnquiry={handleOpenEnquiry} />
+            <ProjectOverview onOpenEnquiry={handleOpenEnquiry} />
+            <AmenitiesSection onOpenEnquiry={handleOpenEnquiry} />
+            <PriceHighlight onOpenEnquiry={handleOpenEnquiry} />
+            <LocationSection onOpenEnquiry={handleOpenEnquiry} />
+          </>
+        ) : (
+          <SeoLandingPage page={currentPage} onOpenEnquiry={handleOpenEnquiry} />
+        )}
+
         <EnquirySection
           onOpenEnquiry={handleOpenEnquiry}
           onLeadConfirmed={handleLeadConfirmed}

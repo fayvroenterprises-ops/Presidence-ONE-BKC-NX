@@ -13,3 +13,6 @@ export const TRACKING_CONFIG = {
   GOOGLE_ADS_CONVERSION_LABEL:
     import.meta.env.VITE_GOOGLE_ADS_CONVERSION_LABEL?.trim() || '',
 };
+
+export const GOOGLE_SITE_VERIFICATION: string =
+  import.meta.env.VITE_GOOGLE_SITE_VERIFICATION?.trim() || '';
