@@ -183,12 +183,9 @@ export function EnquirySection({
                       <CheckCircle2 className="w-5 h-5 text-[#D9B66E]" />
                     </div>
                     <div>
-                      <h3 className="font-display text-3xl font-semibold text-[#07172B]">
-                        Thank you!
+                      <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#07172B]">
+                        Thank You! Our team will contact you shortly.
                       </h3>
-                      <p className="mt-1 text-sm sm:text-base font-semibold text-[#B8934A]">
-                        Our team will contact you shortly.
-                      </p>
                       <p className="mt-2 text-sm text-[#3D4C5E] leading-relaxed">
                         Your enquiry has been received successfully.
                       </p>
@@ -340,7 +337,7 @@ export function EnquirySection({
                         <span>SUBMITTING ENQUIRY...</span>
                       </>
                     ) : (
-                      <span>SUBMIT ENQUIRY</span>
+                      <span>GET PRICE &amp; AVAILABILITY DETAILS</span>
                     )}
                   </button>
                   <p className="mt-3 text-xs text-[#3D4C5E] leading-relaxed">

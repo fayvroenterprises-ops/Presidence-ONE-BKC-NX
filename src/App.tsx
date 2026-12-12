@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { ParkingHighlightSection } from './components/ParkingHighlightSection';
 import { ProjectOverview } from './components/ProjectOverview';
 import { AmenitiesSection } from './components/AmenitiesSection';
 import { PriceHighlight } from './components/PriceHighlight';
+import { LocationSection } from './components/LocationSection';
 import { EnquirySection } from './components/EnquirySection';
 import { EnquiryModal } from './components/EnquiryModal';
 import { DesktopEnquiryPanel } from './components/DesktopEnquiryPanel';
@@ -118,14 +120,16 @@ export default function App() {
   }, [clearAutoTimer]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F3] text-[#07172B] xl:pr-[320px]">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F3] text-[#07172B] pb-14 xl:pb-0 xl:pr-[320px]">
       <Navbar onOpenEnquiry={handleOpenEnquiry} />
 
       <main className="flex-1">
         <HeroSection onOpenEnquiry={handleOpenEnquiry} />
+        <ParkingHighlightSection onOpenEnquiry={handleOpenEnquiry} />
         <ProjectOverview onOpenEnquiry={handleOpenEnquiry} />
         <AmenitiesSection onOpenEnquiry={handleOpenEnquiry} />
         <PriceHighlight onOpenEnquiry={handleOpenEnquiry} />
+        <LocationSection onOpenEnquiry={handleOpenEnquiry} />
         <EnquirySection
           onOpenEnquiry={handleOpenEnquiry}
           onLeadConfirmed={handleLeadConfirmed}

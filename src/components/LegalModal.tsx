@@ -107,13 +107,13 @@ export function LegalModal({ documentType, onClose }: LegalModalProps) {
               </div>
               <div>
                 <h4 className="font-semibold text-[#07172B] mb-1">
-                  2. Indicative Pricing &amp; Specifications
+                  2. Indicative Pricing, Specifications &amp; Parking Allocation
                 </h4>
                 <p>
-                  The showcased Exclusive 2 BHK Residence (630 sq. ft. carpet area) starting at
-                  ₹1.63 Cr++ Negotiable Onwards is indicative. Final pricing, floor rise, taxes,
-                  stamp duty, registration charges, availability, and specifications remain subject
-                  to formal developer confirmation and official MahaRERA records (Project MahaRERA
+                  The showcased 2 BHK Residences (630 sq. ft. carpet area) starting at ₹1.63 Cr++
+                  Onwards is indicative. Final pricing, floor rise, taxes, stamp duty, registration
+                  charges, availability, specifications, and parking allocation remain subject to
+                  formal developer confirmation and official MahaRERA records (Project MahaRERA
                   Registration: {PROJECT_DATA.verifiedProjectRera}).
                 </p>
               </div>

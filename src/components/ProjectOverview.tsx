@@ -1,6 +1,17 @@
-import { motion } from 'motion/react';
-import { ArrowRight, FileText } from 'lucide-react';
-import { PROJECT_DATA } from '../data/projectData';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useInView } from 'motion/react';
+import {
+  ArrowRight,
+  Building2,
+  Car,
+  Compass,
+  FileText,
+  Home,
+  Layers,
+  LayoutGrid,
+  Trees,
+} from 'lucide-react';
+import { PROJECT_DATA, ProjectHighlightStat } from '../data/projectData';
 import { SafeImage } from './SafeImage';
 import { EnquiryType } from '../utils/validation';
 
@@ -8,8 +19,79 @@ interface ProjectOverviewProps {
   onOpenEnquiry: (enquiryType: EnquiryType, source: string) => void;
 }
 
+function getHighlightIcon(id: string) {
+  switch (id) {
+    case 'parking-spaces':
+      return Car;
+    case 'residential-flats':
+      return Home;
+    case 'towers':
+      return Building2;
+    case 'storeys':
+      return Layers;
+    case 'land-parcel':
+      return Trees;
+    case 'amenities':
+      return Compass;
+    default:
+      return LayoutGrid;
+  }
+}
+
+function AnimatedCounter({
+  stat,
+}: {
+  stat: ProjectHighlightStat;
+}) {
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const [displayNum, setDisplayNum] = useState<number>(stat.targetNumber ?? 0);
+
+  useEffect(() => {
+    if (!stat.targetNumber || !isInView) return;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      setDisplayNum(stat.targetNumber);
+      return;
+    }
+
+    const target = stat.targetNumber;
+    const duration = 700;
+    const startTime = performance.now();
+    let frameId = 0;
+
+    const tick = (now: number) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplayNum(Math.round(target * eased));
+      if (progress < 1) {
+        frameId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    setDisplayNum(0);
+    frameId = window.requestAnimationFrame(tick);
+
+    return () => {
+      if (frameId) window.cancelAnimationFrame(frameId);
+    };
+  }, [isInView, stat.targetNumber]);
+
+  return (
+    <span ref={ref}>
+      {stat.targetNumber ? `${displayNum}${stat.suffix || ''}` : `${stat.displayValue}${stat.suffix || ''}`}
+    </span>
+  );
+}
+
 export function ProjectOverview({ onOpenEnquiry }: ProjectOverviewProps) {
   const { overview, verifiedProjectRera, hero } = PROJECT_DATA;
+  const featuredStats = overview.highlights.filter((item) => item.featured);
+  const secondaryStats = overview.highlights.filter((item) => !item.featured);
 
   return (
     <section id="overview" className="py-20 md:py-28 bg-[#FAF8F3] text-[#07172B]">
@@ -45,39 +127,106 @@ export function ProjectOverview({ onOpenEnquiry }: ProjectOverviewProps) {
                 onClick={() => onOpenEnquiry('Floor Plan', 'Overview Request Floor Plan')}
                 className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#FAF8F3] bg-[#07172B] hover:bg-[#0C213D] transition-colors whitespace-nowrap cursor-pointer"
               >
-                <FileText className="w-4 h-4 text-[#D9B66E]" />
+                <FileText className="w-4 h-4 text-[#D9B66E] shrink-0" />
                 <span>REQUEST 2 BHK FLOOR PLAN</span>
               </button>
 
               <button
                 type="button"
-                onClick={() => onOpenEnquiry('Project Details', 'Overview Request Project Details')}
+                onClick={() => onOpenEnquiry('Cost Sheet', 'Overview Get Latest Cost Sheet')}
                 className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#07172B] border border-[#07172B]/25 hover:border-[#07172B] transition-colors whitespace-nowrap cursor-pointer"
               >
-                <span>PROJECT DETAILS</span>
-                <ArrowRight className="w-4 h-4 text-[#B8934A]" />
+                <span>GET COST SHEET</span>
+                <ArrowRight className="w-4 h-4 text-[#B8934A] shrink-0" />
               </button>
             </div>
           </div>
         </div>
 
-        {/* 7 Project Highlights Matrix */}
-        <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 border border-[#07172B]/12 bg-[#FFFFFF] divide-y sm:divide-y-0 sm:divide-x divide-[#07172B]/10">
-          {overview.highlights.map((stat, idx) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
-              className="p-5 sm:p-6 flex flex-col justify-between"
-            >
-              <p className="font-display text-2xl sm:text-[26px] font-semibold text-[#07172B] tabular-nums leading-tight">
-                {stat.value}
-              </p>
-              <p className="mt-2 text-xs text-[#3D4C5E] leading-snug">{stat.label}</p>
-            </motion.div>
-          ))}
+        {/* Special Visual Emphasis: 700 Parking Spaces & 600 Residential Flats */}
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {featuredStats.map((stat, idx) => {
+            const Icon = getHighlightIcon(stat.id);
+            const isParking = stat.id === 'parking-spaces';
+            return (
+              <motion.div
+                key={stat.id}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                className={`p-7 sm:p-8 border flex items-center justify-between gap-6 ${
+                  isParking
+                    ? 'bg-[#07172B] text-[#FAF8F3] border-[#D9B66E]/60'
+                    : 'bg-[#FFFFFF] text-[#07172B] border-[#07172B]/15'
+                }`}
+              >
+                <div>
+                  <p
+                    className={`font-price text-4xl sm:text-5xl font-semibold tabular-nums leading-none ${
+                      isParking ? 'text-[#D9B66E]' : 'text-[#07172B]'
+                    }`}
+                  >
+                    <AnimatedCounter stat={stat} />
+                  </p>
+                  <h3
+                    className={`mt-2.5 text-sm sm:text-base font-bold tracking-[0.08em] uppercase ${
+                      isParking ? 'text-[#FAF8F3]' : 'text-[#07172B]'
+                    }`}
+                  >
+                    {stat.label}
+                  </h3>
+                  <p
+                    className={`mt-1 text-xs sm:text-sm ${
+                      isParking ? 'text-[#CBD5E1]' : 'text-[#3D4C5E]'
+                    }`}
+                  >
+                    {stat.sublabel}
+                  </p>
+                </div>
+
+                <div
+                  className={`w-12 h-12 flex items-center justify-center shrink-0 border ${
+                    isParking
+                      ? 'bg-[#0C213D] border-[#D9B66E]/45 text-[#D9B66E]'
+                      : 'bg-[#FAF8F3] border-[#07172B]/15 text-[#B8934A]'
+                  }`}
+                >
+                  <Icon className="w-6 h-6" strokeWidth={1.6} />
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Remaining Confirmed Project Statistics */}
+        <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 border border-[#07172B]/12 bg-[#FFFFFF] divide-y sm:divide-y-0 sm:divide-x divide-[#07172B]/10">
+          {secondaryStats.map((stat, idx) => {
+            const Icon = getHighlightIcon(stat.id);
+            return (
+              <motion.div
+                key={stat.id}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                className="p-5 sm:p-6 flex flex-col justify-between gap-4"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-price text-2xl sm:text-3xl font-semibold text-[#07172B] tabular-nums leading-tight">
+                    <AnimatedCounter stat={stat} />
+                  </p>
+                  <Icon className="w-4 h-4 text-[#B8934A] shrink-0" strokeWidth={1.75} />
+                </div>
+                <div>
+                  <h3 className="text-xs sm:text-sm font-semibold text-[#07172B] leading-snug">
+                    {stat.label}
+                  </h3>
+                  <p className="mt-1 text-xs text-[#3D4C5E] leading-snug">{stat.sublabel}</p>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
 
         {/* Two-Column Balanced Architectural Showcase */}
@@ -124,7 +273,7 @@ export function ProjectOverview({ onOpenEnquiry }: ProjectOverviewProps) {
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#07172B]/90 via-[#07172B]/40 to-transparent p-6">
               <p className="text-xs tracking-[0.14em] uppercase text-[#D9B66E]">
-                Exclusive 2 BHK Residence · 630 Sq. Ft. Carpet Area
+                2 BHK Residences · 630 Sq. Ft. Carpet Area
               </p>
               <p className="font-display text-xl sm:text-2xl text-[#FAF8F3] mt-1">
                 {overview.featuredImages.arrival.caption}

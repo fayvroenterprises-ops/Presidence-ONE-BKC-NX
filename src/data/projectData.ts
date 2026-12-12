@@ -1,23 +1,37 @@
 export interface ProjectHighlightStat {
-  value: string;
+  id: string;
+  targetNumber?: number;
+  suffix?: string;
+  displayValue: string;
   label: string;
+  sublabel: string;
+  featured?: boolean;
 }
 
 export interface AmenityCategory {
   id: string;
   title: string;
   subtitle: string;
+  description: string;
   items: string[];
-  featuredImage?: {
+  featuredImage: {
     src: string;
     alt: string;
     caption: string;
+    width: number;
+    height: number;
   };
 }
 
+export interface LocationHighlight {
+  category: string;
+  title: string;
+  description: string;
+}
+
 /**
- * Central project configuration for Presidence One BKC NEX.
- * Focused exclusively on the Exclusive 2 BHK Residence (630 sq. ft. carpet area).
+ * Central verified project configuration for Presidence One BKC NEX.
+ * Focused strictly on the 2 BHK Residence (630 sq. ft. carpet area).
  * Project MahaRERA Registration (PM1180002600761) is strictly separated
  * from the Property Consultant's MahaRERA Agent Registration (A51900044329) in the footer.
  */
@@ -30,191 +44,299 @@ export const PROJECT_DATA = {
     name: 'SOHEL',
     role: 'PROPERTY CONSULTANT',
     phones: ['9773371874', '9657746202'] as const,
-    reraLabel: 'MahaRERA Agent Registration',
+    reraLabel: 'Agent MahaRERA Registration',
     reraNumber: 'A51900044329',
     disclaimer:
-      'This is an independent property marketing and enquiry website and is not the official developer website. Project details, pricing, availability and specifications are subject to confirmation with the developer and official records.',
+      'This is an independent property marketing and enquiry website and is not the official developer website. Project details, prices, availability, specifications, and parking allocation are subject to confirmation with the developer and official records.',
   },
   hero: {
-    headline: 'Premium 2 BHK Living in Kurla West',
-    microLocation: 'LBS Marg, Kurla West, Mumbai',
     projectLabel: 'PRESIDENCE ONE BKC NEX',
-    configuration: 'Exclusive 2 BHK Residence',
+    headline: 'Premium 2 BHK Residences in Kurla West, Mumbai.',
+    microLocation: 'LBS Marg, Kurla West, Mumbai',
+    configuration: '2 BHK Residences',
     carpetArea: '630 Sq. Ft. Carpet Area',
     price: '₹1.63 Cr++',
-    priceSubtext: 'Negotiable Onwards',
+    pricePrefix: 'Starting',
+    priceSubtext: 'Onwards',
     priceTransparencyNote:
-      'Applicable taxes, floor rise & other charges extra · Subject to developer confirmation',
-    primaryCta: 'GET BEST OFFER',
-    secondaryCta: 'BOOK SITE VISIT',
+      'Final pricing, taxes, availability, specifications & parking allocation subject to confirmation',
+    keyMetricsLine: [
+      '7 Towers | G+22 Storeys',
+      '40+ Lifestyle Amenities',
+      '2.75-Acre Land Parcel',
+    ] as const,
+    primaryCta: 'GET LATEST COST SHEET',
+    secondaryCta: 'BOOK A SITE VISIT',
     imageSrc: '/assets/brochure/elevation_sunset.jpg',
     imageAlt:
-      'Architectural elevation of Presidence One BKC NEX residential towers on LBS Marg, Kurla West, Mumbai',
+      'Architectural elevation of Presidence One BKC NEX residential towers offering 2 BHK flats in Kurla West, Mumbai',
+  },
+  parkingHighlight: {
+    kicker: 'Major Project Highlight',
+    headline: '700 Parking Spaces Across 600 Residential Flats.',
+    subtext:
+      'Thoughtfully planned residential parking capacity engineered across the 2.75-acre, 7-tower development to address modern Mumbai car-ownership demands in Kurla West.',
+    parkingCount: '700',
+    parkingLabel: 'PARKING SPACES',
+    flatsCount: '600',
+    flatsLabel: 'RESIDENTIAL FLATS',
+    disclaimer:
+      'Parking allocation, slot type, and availability are subject to formal developer allotment terms and confirmation.',
+    imageSrc: '/src/assets/images/luxury_podium_parking_1797066683026.jpg',
+    imageAlt:
+      'Architectural podium parking infrastructure at Presidence One BKC NEX supporting 700 parking spaces in Kurla West',
+    ctaText: 'GET COST SHEET & PARKING DETAILS',
   },
   overview: {
-    kicker: 'Project Overview',
-    title: 'A 2.75-Acre Landmark on LBS Marg, Kurla West.',
+    kicker: 'Project Highlights',
+    title: 'Presidence One BKC NEX — Scale Built for Elevated Living.',
     lead:
-      'Designed across seven G+22 storeyed towers with over 600 homes in Kurla West, Mumbai, Presidence One BKC NEX features the Exclusive 2 BHK Residence (630 sq. ft. carpet area) paired with 40+ thoughtfully planned lifestyle amenities.',
+      'Spanning a 2.75-acre land parcel on LBS Marg, Kurla West, Presidence One BKC NEX brings together seven G+22 storeyed towers, 600 residential flats, 700 parking spaces, and 40+ curated lifestyle amenities across 5 dedicated zones.',
     highlights: [
-      { value: '2.75 Acres', label: 'Approximate Development Area' },
-      { value: '7 Towers', label: 'G+22 Storeyed Towers' },
-      { value: '600+ Homes', label: 'Planned Urban Residences' },
-      { value: '630 Sq. Ft.', label: '2 BHK Carpet Area' },
-      { value: '40+ Amenities', label: 'Lifestyle & Wellness Spaces' },
-      { value: '30,000+ Sq. Ft.', label: 'Dedicated Amenity Spaces' },
-      { value: 'LBS Marg', label: 'Kurla West, Mumbai' },
+      {
+        id: 'parking-spaces',
+        targetNumber: 700,
+        displayValue: '700',
+        label: '700 Parking Spaces',
+        sublabel: 'Planned residential parking infrastructure',
+        featured: true,
+      },
+      {
+        id: 'residential-flats',
+        targetNumber: 600,
+        displayValue: '600',
+        label: '600 Residential Flats',
+        sublabel: 'Well-planned urban homes',
+        featured: true,
+      },
+      {
+        id: 'towers',
+        targetNumber: 7,
+        displayValue: '7',
+        label: '7 Towers',
+        sublabel: 'Architectural residential towers',
+      },
+      {
+        id: 'storeys',
+        displayValue: 'G+22',
+        label: 'G+22 Storeys',
+        sublabel: 'High-rise residential elevation',
+      },
+      {
+        id: 'land-parcel',
+        displayValue: '2.75',
+        suffix: ' Acres',
+        label: '2.75-Acre Land Parcel',
+        sublabel: 'Expansive residential layout',
+      },
+      {
+        id: 'amenities',
+        targetNumber: 40,
+        suffix: '+',
+        displayValue: '40+',
+        label: '40+ Lifestyle Amenities',
+        sublabel: 'Wellness, leisure & social spaces',
+      },
+      {
+        id: 'zones',
+        targetNumber: 5,
+        displayValue: '5',
+        label: '5 Lifestyle Zones',
+        sublabel: 'Organized across the community',
+      },
     ] as ProjectHighlightStat[],
     featuredImages: {
       elevation: {
         src: '/assets/brochure/elevation_sunset.jpg',
-        alt: 'Presidence One BKC NEX official architectural elevation at dusk in Kurla West',
-        caption: 'Presidence One BKC NEX · Project Elevation',
+        alt: 'Presidence One BKC NEX architectural elevation on LBS Marg, Kurla West',
+        caption: 'Presidence One BKC NEX · 7 Towers, G+22 Storeys',
       },
       arrival: {
         src: '/src/assets/images/grand_arrival_lobby_1796828737046.jpg',
-        alt: 'Double-height arrival lobby architectural impression',
-        caption: 'Grand Arrival Lobby Impression',
+        alt: 'Grand double-height residential arrival lobby impression at Presidence One BKC NEX',
+        caption: 'Grand Arrival Experience',
       },
     },
   },
   amenitiesSection: {
-    kicker: '40+ Lifestyle Amenities',
-    title: '30,000+ Sq. Ft. Organized Across Five Lifestyle Zones.',
+    kicker: '40+ Lifestyle Amenities · 5 Lifestyle Zones',
+    title: 'Curated Lifestyle Zones Supported Across the Community.',
     subtitle:
-      'Explore 40+ curated spaces spanning poolside leisure, landscaped family greens, active sports courts, wellness suites, and indoor social lounges.',
+      'Organized across five distinct lifestyle zones—water and leisure, landscaped family greens, outdoor sports, fitness wellness, and indoor social lounges.',
     categories: [
       {
         id: 'water-leisure',
         title: 'Water & Leisure',
-        subtitle: 'Resort-style poolside relaxation',
+        subtitle: 'Zone 01 · Poolside Relaxation',
+        description:
+          'Resort-inspired water and poolside leisure spaces designed for everyday unwinding.',
         items: [
           'Swimming pool',
           "Kids' pool",
-          'Poolside leisure deck',
-          'Cabana seating area',
-          'Outdoor lounge seating',
-          'Shaded pergola deck',
-          'Sun lounger terrace',
-          'Reflexology walkway',
+          'Poolside seating lounge',
+          'Cabana area',
+          'Outdoor seating',
         ],
         featuredImage: {
           src: '/assets/brochure/amenity_swimming_pool.jpg',
-          alt: 'Swimming pool lifestyle visual from Presidence One BKC NEX',
-          caption: 'Swimming Pool & Leisure Deck',
+          alt: 'Swimming pool lifestyle visual at Presidence One BKC NEX, Kurla West',
+          caption: 'Swimming Pool & Cabana Lounge',
+          width: 960,
+          height: 440,
         },
       },
       {
         id: 'family-community',
         title: 'Family & Community',
-        subtitle: 'Open-air social & green retreats',
+        subtitle: 'Zone 02 · Landscaped Social Greens',
+        description:
+          'Open landscaped lawns, children’s play pockets, and warm outdoor social gathering spaces.',
         items: [
           "Kids' play area",
-          'Sand play zone',
-          'Landscaped open lawn',
-          'Yoga & meditation lawn',
-          'Outdoor fireplace lounge',
-          'Senior citizen sit-out',
-          'Step amphitheatre seating',
-          'Toddlers’ creche garden',
-          'Paved promenade walk',
+          'Sand play area',
+          'Open lawn',
+          'Yoga area',
+          'Outdoor fireplace',
         ],
         featuredImage: {
           src: '/assets/brochure/amenity_kids_play_court.jpg',
-          alt: "Landscaped kids' play area and outdoor sports court",
-          caption: "Kids' Play Area & Outdoor Greens",
+          alt: "Kids' play area and landscaped outdoor court at Presidence One BKC NEX",
+          caption: "Kids' Play Area & Landscaped Lawns",
+          width: 960,
+          height: 440,
         },
       },
       {
         id: 'sports-movement',
         title: 'Sports & Movement',
-        subtitle: 'Active outdoor recreation',
+        subtitle: 'Zone 03 · Active Outdoor Recreation',
+        description:
+          'Dedicated outdoor turf, court, and movement zones encouraging an active daily routine.',
         items: [
-          'Multipurpose sports turf',
+          'Multipurpose turf',
           'Padel court',
-          'Dedicated jogging track',
-          'Outdoor fitness station',
-          'Half basketball court',
-          'Cricket practice net',
-          'Skating rink',
-          'Warm-up stretching deck',
+          'Jogging track',
+          'Outdoor fitness spaces',
         ],
         featuredImage: {
           src: '/assets/brochure/amenity_creche_play.jpg',
-          alt: 'Recreational play and movement zone at Presidence One BKC NEX',
-          caption: 'Active Recreation & Sports Zones',
+          alt: 'Active recreation and children’s activity space at Presidence One BKC NEX',
+          caption: 'Sports & Active Recreation',
+          width: 960,
+          height: 440,
         },
       },
       {
         id: 'fitness-wellness',
         title: 'Fitness & Wellness',
-        subtitle: 'Strength, recovery & calm',
+        subtitle: 'Zone 04 · Strength & Recovery',
+        description:
+          'Equipped indoor fitness spaces complemented by steam, sauna, and locker facilities.',
         items: [
-          'Equipped gymnasium',
-          'Indoor fitness studio',
+          'Gymnasium',
+          'Indoor fitness area',
           'Steam rooms',
           'Sauna rooms',
-          'Changing & locker rooms',
-          'Functional training bay',
-          'Mindfulness & stretch zone',
-          'Wellness recovery lounge',
+          'Changing and locker areas',
         ],
         featuredImage: {
           src: '/assets/brochure/amenity_gymnasium.jpg',
-          alt: 'Modern gymnasium visual from Presidence One BKC NEX',
-          caption: 'Equipped Gymnasium & Wellness Suite',
+          alt: 'Modern gymnasium and indoor fitness area at Presidence One BKC NEX',
+          caption: 'Gymnasium & Wellness Rooms',
+          width: 960,
+          height: 440,
         },
       },
       {
         id: 'entertainment-convenience',
         title: 'Entertainment & Convenience',
-        subtitle: 'Curated indoor lounges & hosting',
+        subtitle: 'Zone 05 · Indoor Social & Hosting',
+        description:
+          'Private screening theatre, indoor games, resident café, creche, banquet hall, and quiet library.',
         items: [
-          'Resident screening theatre',
-          'Indoor games lounge',
-          'Resident café lounge',
-          'Supervised creche room',
-          'Banquet & celebration hall',
-          'Library & reading lounge',
-          'Quiet co-working study',
-          'Multipurpose indoor hall',
-          'High-speed tower lobby',
+          'Theatre',
+          'Indoor games area',
+          'Cafe',
+          'Creche',
+          'Banquet',
+          'Library area',
         ],
         featuredImage: {
           src: '/assets/brochure/amenity_theatre.jpg',
-          alt: 'Private resident theatre from Presidence One BKC NEX',
-          caption: 'Resident Screening Theatre & Indoor Lounge',
+          alt: 'Resident screening theatre and indoor entertainment zone at Presidence One BKC NEX',
+          caption: 'Resident Theatre & Indoor Lounges',
+          width: 960,
+          height: 440,
         },
       },
     ] as AmenityCategory[],
   },
   offerHighlight: {
-    configuration: 'Exclusive 2 BHK Residence',
-    carpetArea: '630 Sq. Ft. Carpet Area',
+    configuration: '2 BHK Residences',
+    configurationShort: '2 BHK',
+    carpetArea: '630 Sq. Ft.',
+    carpetAreaLabel: '630 Sq. Ft. Carpet Area',
     price: '₹1.63 Cr++',
-    priceQualifier: 'Negotiable Onwards',
+    priceQualifier: 'Starting Onwards',
     indicativeDisclaimer:
-      'Indicative base price only. Applicable taxes (GST), stamp duty, registration, floor rise, society formation, and other charges are extra and subject to formal developer confirmation.',
+      'Final pricing, applicable taxes, floor rise, stamp duty, registration, availability, specifications, and parking allocation are subject to formal developer confirmation.',
     summary:
-      'Well-proportioned 2 BHK residence offering 630 sq. ft. of usable carpet area at Presidence One BKC NEX on LBS Marg, Kurla West, Mumbai.',
+      'Thoughtfully proportioned 2 BHK residences featuring 630 sq. ft. carpet area across a 2.75-acre gated residential development in Kurla West, Mumbai.',
     inclusions: [
-      { label: 'Configuration', value: 'Exclusive 2 BHK Residence' },
-      { label: 'Carpet Area', value: '630 sq. ft.' },
-      { label: 'Indicative Offer', value: '₹1.63 Cr++ Negotiable Onwards' },
+      { label: 'Configuration', value: '2 BHK' },
+      { label: 'Carpet Area', value: '630 Sq. Ft.' },
+      { label: 'Starting Price', value: '₹1.63 Cr++ Onwards' },
       { label: 'Micro-Location', value: 'LBS Marg, Kurla West, Mumbai' },
-      { label: 'Project Scale', value: '7 Towers · G+22 Storeys' },
-      { label: 'Project MahaRERA', value: 'PM1180002600761' },
+      { label: 'Development Scale', value: '7 Towers · G+22 Storeys · 600 Flats' },
+      { label: 'Parking Highlight', value: '700 Parking Spaces (Subject to Confirmation)' },
     ],
     benefits: [
-      'Request the unit-wise Detailed Cost Sheet with complete charge breakup',
-      'Receive official 2 BHK floor plan (630 sq. ft. carpet area) upon enquiry',
-      'Schedule a guided site visit at LBS Marg, Kurla West',
+      'Request the unit-wise cost sheet with complete pricing & tax breakup',
+      'Receive the 2 BHK (630 sq. ft. carpet area) floor plan upon enquiry',
+      'Schedule a guided site visit with parking & floor availability overview',
     ],
   },
+  locationSection: {
+    kicker: 'Location & Connectivity',
+    title: 'Strategic LBS Marg Address in Kurla West with Direct Access Toward BKC.',
+    subtitle:
+      'Positioned in Kurla West, Mumbai along Lal Bahadur Shastri Marg (LBS Marg), connecting residents to Bandra-Kurla Complex (BKC), major rail and transit corridors, the international airport, and key commercial destinations.',
+    mapImage: {
+      src: '/assets/brochure/location_map.jpg',
+      alt: 'Presidence One BKC NEX official location map showing Kurla West, LBS Marg, BKC Connector, Jio World BKC, Kurla Railway Station, Phoenix Marketcity, and International Airport',
+      caption: 'Presidence One BKC NEX · Kurla West & BKC Connectivity Map',
+    },
+    highlights: [
+      {
+        category: 'Primary Corridor',
+        title: 'Lal Bahadur Shastri Marg (LBS Marg), Kurla West',
+        description:
+          'Established Central Mumbai arterial frontage providing direct access across Kurla West and adjoining commercial corridors.',
+      },
+      {
+        category: 'Business District',
+        title: 'Connectivity Towards BKC & Jio World BKC',
+        description:
+          'Direct connectivity toward Bandra-Kurla Complex via the BKC Connector, serving professionals looking for 2 BHK flats near BKC.',
+      },
+      {
+        category: 'Rail & Metro Access',
+        title: 'Kurla Railway Station & Metro Connectivity',
+        description:
+          'Convenient regional rail access via Kurla Railway Station alongside links toward Ghatkopar and central metro transit corridors.',
+      },
+      {
+        category: 'Airport & Retail',
+        title: 'International Airport & Phoenix Marketcity',
+        description:
+          'Well positioned for domestic and international air travel via Chhatrapati Shivaji Maharaj International Airport and nearby retail hubs including Phoenix Marketcity.',
+      },
+    ] as LocationHighlight[],
+  },
   enquiry: {
-    heading: 'ENQUIRE ABOUT YOUR 2 BHK HOME',
+    heading: 'GET PRICE & AVAILABILITY DETAILS',
     subheading:
-      'Request the latest pricing, detailed cost sheet, 630 sq. ft. floor plan, and site visit schedule for Presidence One BKC NEX, Kurla West.',
+      'Submit your enquiry to receive the latest 2 BHK cost sheet, 630 sq. ft. floor plan, and site visit schedule for Presidence One BKC NEX, Kurla West.',
     deskHours: 'Site Visits · 10:00 AM – 7:30 PM Daily',
   },
 };

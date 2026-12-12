@@ -199,7 +199,7 @@ export function EnquiryModal({
                   ₹1.63 Cr++
                 </p>
                 <p className="text-[10px] tracking-[0.12em] uppercase text-[#B8934A] font-semibold mt-0.5">
-                  NEGOTIABLE ONWARDS · TAXES EXTRA
+                  STARTING ONWARDS · SUBJECT TO CONFIRMATION
                 </p>
               </div>
             </div>
@@ -213,11 +213,8 @@ export function EnquiryModal({
 
                   <div>
                     <h4 className="font-display text-3xl font-semibold text-[#07172B]">
-                      Thank you!
+                      Thank You! Our team will contact you shortly.
                     </h4>
-                    <p className="mt-1.5 text-sm sm:text-base font-semibold text-[#B8934A]">
-                      Our team will contact you shortly.
-                    </p>
                     <p className="mt-2 text-xs sm:text-sm text-[#3D4C5E] leading-relaxed">
                       Your enquiry has been received successfully.
                     </p>

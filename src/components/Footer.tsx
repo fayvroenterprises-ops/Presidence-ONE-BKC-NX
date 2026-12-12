@@ -69,7 +69,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
             </div>
           </div>
 
-          {/* Right Column: Explore Navigation (No Location Link) */}
+          {/* Right Column: Explore Navigation */}
           <nav
             aria-label="Footer Navigation"
             className="md:col-span-3 flex flex-col gap-2.5 text-sm md:items-end"
@@ -77,14 +77,20 @@ export function Footer({ onOpenLegal }: FooterProps) {
             <p className="text-xs tracking-[0.16em] uppercase text-[#D9B66E] font-medium mb-1">
               EXPLORE
             </p>
+            <a href="#parking" className="text-[#CBD5E1] hover:text-[#D9B66E] transition-colors">
+              700 Parking Spaces
+            </a>
             <a href="#overview" className="text-[#CBD5E1] hover:text-[#D9B66E] transition-colors">
-              Overview
+              Project Highlights
             </a>
             <a href="#amenities" className="text-[#CBD5E1] hover:text-[#D9B66E] transition-colors">
               Amenities
             </a>
             <a href="#pricing" className="text-[#CBD5E1] hover:text-[#D9B66E] transition-colors">
-              Pricing
+              2 BHK Pricing
+            </a>
+            <a href="#location" className="text-[#CBD5E1] hover:text-[#D9B66E] transition-colors">
+              Location &amp; Connectivity
             </a>
             <a href="#enquire" className="text-[#CBD5E1] hover:text-[#D9B66E] transition-colors">
               Enquire

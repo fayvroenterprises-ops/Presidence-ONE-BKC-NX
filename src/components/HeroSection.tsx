@@ -9,14 +9,14 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
-  const { hero, projectTitleCase, verifiedProjectRera } = PROJECT_DATA;
+  const { hero, verifiedProjectRera } = PROJECT_DATA;
 
   return (
     <section
       id="top"
       className="relative lg:min-h-screen flex flex-col justify-between bg-[#07172B] text-[#FAF8F3] overflow-hidden"
     >
-      {/* Desktop Full-Bleed Elevation Background with Measured Contrast Scrim */}
+      {/* Desktop Full-Bleed Project Elevation Background */}
       <div className="hidden lg:block absolute inset-0 z-0">
         <SafeImage
           src={hero.imageSrc}
@@ -25,12 +25,12 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
           fetchPriority="high"
           width={1360}
           height={1081}
-          fallbackTitle={projectTitleCase}
+          fallbackTitle={PROJECT_DATA.projectTitleCase}
           className="w-full h-full object-cover object-center"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#07172B]/94 via-[#07172B]/76 to-[#07172B]/28"
+          className="absolute inset-0 bg-gradient-to-r from-[#07172B]/95 via-[#07172B]/80 to-[#07172B]/30"
         />
         <div
           aria-hidden="true"
@@ -38,7 +38,7 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
         />
       </div>
 
-      {/* Mobile & Tablet Architectural Elevation Banner (Unobscured Above-the-Fold Visual) */}
+      {/* Mobile & Tablet Project Elevation Showcase */}
       <div className="lg:hidden relative w-full aspect-[16/9] sm:aspect-[16/8] mt-16 bg-[#07172B] overflow-hidden">
         <SafeImage
           src={hero.imageSrc}
@@ -47,7 +47,7 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
           fetchPriority="high"
           width={1360}
           height={1081}
-          fallbackTitle={projectTitleCase}
+          fallbackTitle={PROJECT_DATA.projectTitleCase}
           className="w-full h-full object-cover object-center"
         />
         <div
@@ -64,16 +64,12 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-3xl"
         >
-          {/* Project Identity & Kurla West Micro-Location */}
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm tracking-[0.16em] uppercase font-semibold">
-            <span className="text-[#D9B66E]">{hero.projectLabel}</span>
-            <span aria-hidden="true" className="text-[#D9B66E]/55">
-              ·
-            </span>
-            <span className="text-[#FAF8F3]/90">{hero.microLocation}</span>
-          </div>
+          {/* Project Title & Micro-Location */}
+          <p className="text-xs sm:text-sm tracking-[0.2em] uppercase text-[#D9B66E] font-semibold">
+            {hero.projectLabel} · {hero.microLocation}
+          </p>
 
-          {/* Dominant Luxury Serif Headline */}
+          {/* Dominant SEO & Buyer Headline */}
           <h1
             className="mt-3 sm:mt-4 font-display font-medium text-[#FAF8F3] leading-[1.06] text-balance"
             style={{ fontSize: 'clamp(2.15rem, 4.3vw, 3.85rem)' }}
@@ -81,8 +77,8 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
             {hero.headline}
           </h1>
 
-          {/* Exclusive Configuration & Carpet Area */}
-          <p className="mt-3 sm:mt-4 text-sm sm:text-lg md:text-xl tracking-[0.1em] uppercase text-[#FAF8F3]/95 font-semibold tabular-nums">
+          {/* Configuration & Carpet Area */}
+          <p className="mt-3 sm:mt-4 text-sm sm:text-lg md:text-xl tracking-[0.08em] uppercase text-[#FAF8F3]/95 font-semibold tabular-nums">
             <span>{hero.configuration}</span>
             <span aria-hidden="true" className="mx-2.5 text-[#D9B66E]">
               ·
@@ -90,76 +86,93 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
             <span className="text-[#E6C98A]">{hero.carpetArea}</span>
           </p>
 
-          {/* Hero Luxury Serif Champagne-Gold Price Focal Anchor */}
+          {/* Project Scale Summary Line */}
+          <p className="mt-2.5 text-xs sm:text-sm text-[#CBD5E1] flex flex-wrap items-center gap-x-2.5 gap-y-1 tabular-nums">
+            {hero.keyMetricsLine.map((metric, index) => (
+              <span key={metric} className="inline-flex items-center gap-2.5">
+                <span>{metric}</span>
+                {index < hero.keyMetricsLine.length - 1 && (
+                  <span aria-hidden="true" className="text-[#D9B66E]/60">
+                    ·
+                  </span>
+                )}
+              </span>
+            ))}
+          </p>
+
+          {/* Champagne-Gold Serif Price Anchor */}
           <div className="mt-5 sm:mt-6 pb-5 sm:pb-6 border-b border-white/15 max-w-xl">
-            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
+              <span className="text-xs sm:text-sm tracking-[0.2em] uppercase text-[#E6C98A] font-medium">
+                {hero.pricePrefix}
+              </span>
               <p className="font-price text-4xl sm:text-5xl font-semibold text-[#D9B66E] leading-[1.08] tracking-[0.02em]">
                 {hero.price}
               </p>
-              <p className="text-xs sm:text-sm tracking-[0.2em] uppercase text-[#E6C98A] font-medium">
+              <span className="text-xs sm:text-sm tracking-[0.2em] uppercase text-[#E6C98A] font-medium">
                 {hero.priceSubtext}
-              </p>
+              </span>
             </div>
             <p className="mt-2 text-xs text-[#CBD5E1]/85 leading-relaxed">
               {hero.priceTransparencyNote}
             </p>
           </div>
 
-          {/* Primary & Secondary Action Buttons */}
+          {/* Primary & Secondary Conversion CTAs */}
           <div className="mt-5 sm:mt-7 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
             <button
               type="button"
-              onClick={() => onOpenEnquiry('Price Details', 'Hero Get Best Offer')}
-              className="inline-flex items-center justify-center gap-3 px-8 py-4 text-xs sm:text-sm font-bold tracking-[0.12em] uppercase text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF8F3]"
+              onClick={() => onOpenEnquiry('Cost Sheet', 'Hero Get Latest Cost Sheet')}
+              className="inline-flex items-center justify-center gap-3 px-7 sm:px-8 py-4 text-xs sm:text-sm font-bold tracking-[0.12em] uppercase text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF8F3]"
             >
               <span>{hero.primaryCta}</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 shrink-0" />
             </button>
 
             <button
               type="button"
-              onClick={() => onOpenEnquiry('Site Visit', 'Hero Book Site Visit')}
-              className="inline-flex items-center justify-center gap-3 px-8 py-4 text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase text-[#FAF8F3] border border-[#D9B66E]/75 bg-[#07172B]/70 hover:bg-[#0C213D] hover:border-[#D9B66E] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9B66E]"
+              onClick={() => onOpenEnquiry('Site Visit', 'Hero Book A Site Visit')}
+              className="inline-flex items-center justify-center gap-3 px-7 sm:px-8 py-4 text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase text-[#FAF8F3] border border-[#D9B66E]/75 bg-[#07172B]/70 hover:bg-[#0C213D] hover:border-[#D9B66E] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9B66E]"
             >
-              <Calendar className="w-4 h-4 text-[#D9B66E]" />
+              <Calendar className="w-4 h-4 text-[#D9B66E] shrink-0" />
               <span>{hero.secondaryCta}</span>
             </button>
           </div>
         </motion.div>
       </div>
 
-      {/* Full-Width Residence Key Specification & MahaRERA Trust Strip */}
-      <div className="relative z-10 border-t border-white/15 bg-[#07172B]/92 backdrop-blur-md">
+      {/* Full-Width Key Residence & Infrastructure Strip */}
+      <div className="relative z-10 border-t border-white/15 bg-[#07172B]/94 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
             <div className="py-4 sm:py-5 pr-4 lg:pr-8">
               <p className="text-[11px] tracking-[0.14em] uppercase text-[#CBD5E1]/75">
-                Project &amp; Micro-Location
+                Configuration
               </p>
-              <p className="mt-1 font-display text-lg sm:text-2xl text-[#FAF8F3] font-medium">
-                {projectTitleCase}
+              <p className="mt-1 font-display text-lg sm:text-2xl text-[#FAF8F3] font-medium tabular-nums">
+                2 BHK | 630 Sq. Ft.
               </p>
-              <p className="mt-0.5 text-xs text-[#CBD5E1]/80">{hero.microLocation}</p>
+              <p className="mt-0.5 text-xs text-[#CBD5E1]/80">Carpet Area · Kurla West</p>
             </div>
 
             <div className="py-4 sm:py-5 pl-4 lg:px-8">
-              <p className="text-[11px] tracking-[0.14em] uppercase text-[#CBD5E1]/75">
-                2 BHK Residence
+              <p className="text-[11px] tracking-[0.14em] uppercase text-[#D9B66E]">
+                Starting Price
               </p>
-              <p className="mt-1 font-display text-lg sm:text-2xl text-[#FAF8F3] font-medium tabular-nums">
-                630 sq. ft. Carpet
+              <p className="mt-1 font-price text-xl sm:text-2xl text-[#D9B66E] font-semibold">
+                {hero.price} Onwards
               </p>
-              <p className="mt-0.5 text-xs text-[#CBD5E1]/80">7 Towers · G+22 Storeys</p>
+              <p className="mt-0.5 text-xs text-[#E6C98A]/85">Subject to confirmation</p>
             </div>
 
             <div className="py-4 sm:py-5 pr-4 lg:px-8">
               <p className="text-[11px] tracking-[0.14em] uppercase text-[#D9B66E]">
-                Indicative Price
+                Major Parking USP
               </p>
-              <p className="mt-1 font-price text-xl sm:text-2xl text-[#D9B66E] font-semibold">
-                {hero.price}
+              <p className="mt-1 font-display text-lg sm:text-2xl text-[#FAF8F3] font-semibold tabular-nums">
+                700 Parking Spaces
               </p>
-              <p className="mt-0.5 text-xs text-[#E6C98A]/85">{hero.priceSubtext}</p>
+              <p className="mt-0.5 text-xs text-[#CBD5E1]/80">Across 600 Residential Flats</p>
             </div>
 
             <div className="py-4 sm:py-5 pl-4 lg:pl-8">
@@ -169,7 +182,7 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
               <p className="mt-1 font-display text-lg sm:text-2xl text-[#FAF8F3] font-medium tabular-nums">
                 {verifiedProjectRera}
               </p>
-              <p className="mt-0.5 text-xs text-[#CBD5E1]/80">Official RERA Registered</p>
+              <p className="mt-0.5 text-xs text-[#CBD5E1]/80">7 Towers · G+22 Storeys</p>
             </div>
           </div>
         </div>

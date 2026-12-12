@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { ArrowRight, Calendar, Check, FileText, Info, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Check, FileText, Info, LayoutTemplate, ShieldCheck } from 'lucide-react';
 import { PROJECT_DATA } from '../data/projectData';
 import { SafeImage } from './SafeImage';
 import { EnquiryType } from '../utils/validation';
@@ -19,7 +19,7 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          {/* Left Column: Exclusive 2 BHK Residence Price Transparency & Buyer Trust */}
+          {/* Left Column: 2 BHK Price & Floor Plan Conversion Section */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -29,7 +29,7 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
           >
             <div>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tracking-[0.16em] uppercase text-[#D9B66E] font-medium">
-                <span>Price Transparency</span>
+                <span>2 BHK Price &amp; Floor Plan</span>
                 <span aria-hidden="true" className="text-[#D9B66E]/50">
                   ·
                 </span>
@@ -49,19 +49,19 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
                     {offerHighlight.configuration}
                   </h2>
                   <p className="mt-2 text-sm sm:text-base tracking-[0.1em] uppercase text-[#CBD5E1] font-medium tabular-nums">
-                    {offerHighlight.carpetArea}
+                    {offerHighlight.carpetAreaLabel}
                   </p>
                 </div>
 
                 <div className="sm:text-right">
                   <p className="text-xs tracking-[0.16em] uppercase text-[#D9B66E] font-semibold">
-                    INDICATIVE OFFER
+                    STARTING PRICE
                   </p>
                   <p className="font-price text-3xl sm:text-4xl font-semibold text-[#D9B66E] mt-1">
                     {offerHighlight.price}
                   </p>
                   <p className="text-xs tracking-[0.16em] uppercase text-[#E6C98A] font-medium mt-1">
-                    {offerHighlight.priceQualifier}
+                    Onwards
                   </p>
                 </div>
               </div>
@@ -78,7 +78,7 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
                 {offerHighlight.summary}
               </p>
 
-              {/* Tabular Specification Matrix */}
+              {/* Tabular Configuration Matrix */}
               <dl className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 py-6 border-y border-white/10">
                 {offerHighlight.inclusions.map((row) => (
                   <div key={row.label} className="flex flex-col">
@@ -101,7 +101,7 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
                 ))}
               </ul>
 
-              {/* Buyer Trust & Independent Marketing Notice */}
+              {/* Buyer Trust & Separate MahaRERA Verification */}
               <div className="mt-7 pt-6 border-t border-white/10 flex items-start gap-3">
                 <ShieldCheck className="w-4 h-4 text-[#D9B66E] mt-0.5 shrink-0" />
                 <div className="text-xs text-[#CBD5E1]/85 leading-relaxed space-y-1">
@@ -113,46 +113,34 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
               </div>
             </div>
 
-            <div className="mt-8 pt-2 flex flex-col gap-3">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => onOpenEnquiry('Cost Sheet', 'Pricing Request Detailed Cost Sheet')}
-                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-4 text-xs sm:text-sm font-bold tracking-[0.06em] sm:tracking-[0.1em] uppercase text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] transition-colors duration-200 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF8F3]"
-                >
-                  <span>REQUEST DETAILED COST SHEET</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
-                </button>
+            {/* Required 3 Conversion CTAs: GET LATEST PRICE, REQUEST FLOOR PLAN, GET COST SHEET */}
+            <div className="mt-8 pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button
+                type="button"
+                onClick={() => onOpenEnquiry('Price Details', 'Pricing Get Latest Price')}
+                className="inline-flex items-center justify-center gap-2 px-4 py-4 text-xs font-bold tracking-[0.08em] uppercase text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] transition-colors duration-200 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF8F3]"
+              >
+                <span>GET LATEST PRICE</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </button>
 
-                <button
-                  type="button"
-                  onClick={() => onOpenEnquiry('Site Visit', 'Pricing Book Site Visit')}
-                  className="inline-flex items-center justify-center gap-2.5 px-4 sm:px-6 py-4 text-xs sm:text-sm font-semibold tracking-[0.08em] sm:tracking-[0.1em] uppercase text-[#FAF8F3] border border-[#D9B66E]/60 hover:border-[#D9B66E] hover:bg-[#0C213D] transition-colors duration-200 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9B66E]"
-                >
-                  <Calendar className="w-4 h-4 text-[#D9B66E] shrink-0" />
-                  <span>BOOK SITE VISIT</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => onOpenEnquiry('Floor Plan', 'Pricing Request Floor Plan')}
+                className="inline-flex items-center justify-center gap-2 px-4 py-4 text-xs font-semibold tracking-[0.08em] uppercase text-[#FAF8F3] bg-[#0C213D] border border-[#D9B66E]/55 hover:border-[#D9B66E] transition-colors duration-200 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9B66E]"
+              >
+                <LayoutTemplate className="w-4 h-4 text-[#D9B66E] shrink-0" />
+                <span>REQUEST FLOOR PLAN</span>
+              </button>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => onOpenEnquiry('Floor Plan', 'Pricing Request Floor Plan')}
-                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3.5 text-xs sm:text-sm font-semibold tracking-[0.08em] sm:tracking-[0.1em] uppercase text-[#FAF8F3] bg-[#0C213D] border border-white/15 hover:border-[#D9B66E] transition-colors whitespace-nowrap cursor-pointer"
-                >
-                  <FileText className="w-4 h-4 text-[#D9B66E] shrink-0" />
-                  <span>REQUEST FLOOR PLAN</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => onOpenEnquiry('Price Details', 'Pricing Get Best Offer')}
-                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3.5 text-xs sm:text-sm font-semibold tracking-[0.08em] sm:tracking-[0.1em] uppercase text-[#D9B66E] bg-[#0C213D] border border-[#D9B66E]/35 hover:border-[#D9B66E] transition-colors whitespace-nowrap cursor-pointer"
-                >
-                  <span>GET BEST OFFER</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => onOpenEnquiry('Cost Sheet', 'Pricing Get Cost Sheet')}
+                className="inline-flex items-center justify-center gap-2 px-4 py-4 text-xs font-semibold tracking-[0.08em] uppercase text-[#D9B66E] bg-[#0C213D] border border-white/20 hover:border-[#D9B66E] transition-colors duration-200 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9B66E]"
+              >
+                <FileText className="w-4 h-4 text-[#D9B66E] shrink-0" />
+                <span>GET COST SHEET</span>
+              </button>
             </div>
           </motion.div>
 
@@ -166,10 +154,10 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
           >
             <SafeImage
               src="/src/assets/images/master_suite_interior_1796828737175.jpg"
-              alt="2 BHK Residence interior architectural impression at Presidence One BKC NEX, Kurla West"
+              alt="2 BHK Residence bedroom interior impression at Presidence One BKC NEX, Kurla West"
               width={1200}
               height={896}
-              fallbackTitle="Exclusive 2 BHK Residence · 630 sq. ft."
+              fallbackTitle="2 BHK Residences · 630 Sq. Ft."
               className="w-full h-full object-cover"
             />
             <div
@@ -178,10 +166,10 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
             />
             <div className="absolute inset-x-0 bottom-0 p-7 sm:p-8">
               <p className="text-xs tracking-[0.16em] uppercase text-[#D9B66E]">
-                {hero.microLocation} · 630 sq. ft. Carpet Area
+                {hero.microLocation} · 630 Sq. Ft. Carpet Area
               </p>
               <p className="font-display text-2xl sm:text-3xl text-[#FAF8F3] mt-1.5 leading-snug">
-                Exclusive 2 BHK Residence — ₹1.63 Cr++ Negotiable Onwards.
+                2 BHK Residences — Starting ₹1.63 Cr++ Onwards.
               </p>
             </div>
           </motion.div>

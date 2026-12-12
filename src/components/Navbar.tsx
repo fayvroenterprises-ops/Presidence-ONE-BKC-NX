@@ -8,10 +8,11 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Overview', href: '#overview' },
+  { label: 'Parking', href: '#parking' },
+  { label: 'Highlights', href: '#overview' },
   { label: 'Amenities', href: '#amenities' },
   { label: 'Pricing', href: '#pricing' },
-  { label: 'Enquire', href: '#enquire' },
+  { label: 'Location', href: '#location' },
 ];
 
 export function Navbar({ onOpenEnquiry }: NavbarProps) {
@@ -40,7 +41,7 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
       className={`fixed top-0 left-0 right-0 xl:right-[320px] z-40 transition-colors duration-200 ${
         scrolled || mobileMenuOpen
           ? 'bg-[#07172B]/95 backdrop-blur-md border-b border-white/10'
-          : 'bg-gradient-to-b from-[#07172B]/80 to-transparent'
+          : 'bg-gradient-to-b from-[#07172B]/85 to-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-8">
@@ -55,7 +56,7 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
         {/* Zone 2: Clean Single-Line Text Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium tracking-wide text-[#FAF8F3]/85"
+          className="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium tracking-wide text-[#FAF8F3]/85"
         >
           {NAV_LINKS.map((link) => (
             <a
@@ -72,10 +73,10 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
-            onClick={() => onOpenEnquiry('Site Visit', 'Navbar Book Site Visit')}
+            onClick={() => onOpenEnquiry('Site Visit', 'Navbar Book A Site Visit')}
             className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs md:text-sm font-semibold tracking-wide text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF8F3]"
           >
-            BOOK SITE VISIT
+            BOOK A SITE VISIT
           </button>
 
           <button
@@ -112,21 +113,21 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  onOpenEnquiry('Price Details', 'Mobile Menu Get Best Offer');
+                  onOpenEnquiry('Cost Sheet', 'Mobile Menu Get Latest Cost Sheet');
                 }}
                 className="w-full py-3.5 px-4 text-sm font-semibold text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] transition-colors cursor-pointer"
               >
-                GET BEST OFFER
+                GET LATEST COST SHEET
               </button>
               <button
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  onOpenEnquiry('Site Visit', 'Mobile Menu Book Site Visit');
+                  onOpenEnquiry('Site Visit', 'Mobile Menu Book A Site Visit');
                 }}
                 className="w-full py-3.5 px-4 text-sm font-medium text-[#FAF8F3] border border-[#D9B66E]/60 hover:border-[#D9B66E] transition-colors cursor-pointer"
               >
-                BOOK SITE VISIT
+                BOOK A SITE VISIT
               </button>
             </div>
           </nav>

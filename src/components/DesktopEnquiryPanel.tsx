@@ -4,12 +4,14 @@ import {
   Calendar,
   CheckCircle2,
   Loader2,
+  Phone,
 } from 'lucide-react';
 import { PROJECT_DATA } from '../data/projectData';
 import {
   LeadSubmissionResult,
   submitLead,
 } from '../services/leadSubmission';
+import { trackPhoneClick } from '../utils/analytics';
 import {
   EnquiryType,
   validateFullName,
@@ -36,6 +38,8 @@ export function DesktopEnquiryPanel({
   }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [result, setResult] = useState<LeadSubmissionResult | null>(null);
+
+  const primaryPhone = PROJECT_DATA.footerConsultant.phones[0];
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -101,12 +105,12 @@ export function DesktopEnquiryPanel({
               ENQUIRE NOW
             </h2>
             <p className="mt-2 text-xs text-[#CBD5E1] tabular-nums">
-              2 BHK Residence · 630 Sq. Ft.
+              2 BHK Residences · 630 Sq. Ft.
             </p>
             <p className="mt-1 text-base font-price font-semibold text-[#D9B66E]">
               ₹1.63 Cr++{' '}
               <span className="text-[10px] font-sans tracking-[0.12em] uppercase font-semibold text-[#FAF8F3]">
-                Negotiable Onwards
+                Onwards
               </span>
             </p>
           </div>
@@ -118,11 +122,8 @@ export function DesktopEnquiryPanel({
                   <CheckCircle2 className="w-5 h-5 text-[#D9B66E]" />
                 </div>
                 <div>
-                  <p className="font-display text-2xl font-semibold text-[#FAF8F3]">
-                    Thank you!
-                  </p>
-                  <p className="mt-1 text-xs font-semibold text-[#D9B66E]">
-                    Our team will contact you shortly.
+                  <p className="font-display text-xl font-semibold text-[#FAF8F3]">
+                    Thank You! Our team will contact you shortly.
                   </p>
                   <p className="mt-1.5 text-xs text-[#CBD5E1] leading-relaxed">
                     Your enquiry has been received successfully.
@@ -214,7 +215,7 @@ export function DesktopEnquiryPanel({
                   htmlFor="dock-email"
                   className="block text-[11px] tracking-[0.12em] uppercase text-[#CBD5E1] font-medium mb-1.5"
                 >
-                  Email (Optional)
+                  Email Address (Optional)
                 </label>
                 <input
                   id="dock-email"
@@ -232,15 +233,15 @@ export function DesktopEnquiryPanel({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 text-xs font-bold tracking-[0.12em] uppercase text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] disabled:opacity-65 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-3 text-[11px] font-bold tracking-[0.08em] uppercase text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] disabled:opacity-65 disabled:cursor-not-allowed transition-colors cursor-pointer text-center"
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <Loader2 className="w-4 h-4 animate-spin shrink-0" />
                     <span>Submitting...</span>
                   </>
                 ) : (
-                  <span>Enquire Now</span>
+                  <span>GET PRICE &amp; AVAILABILITY DETAILS</span>
                 )}
               </button>
             </form>
@@ -254,22 +255,45 @@ export function DesktopEnquiryPanel({
             className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 text-xs font-semibold tracking-[0.1em] uppercase text-[#FAF8F3] border border-[#D9B66E]/50 hover:border-[#D9B66E] hover:bg-[#0C213D] transition-colors cursor-pointer"
           >
             <Calendar className="w-4 h-4 text-[#D9B66E]" />
-            <span>Book Site Visit</span>
+            <span>BOOK A SITE VISIT</span>
           </button>
           <p className="text-[11px] text-[#CBD5E1]/70 text-center">
-            Latest Pricing · Floor Plans · Project Info
+            2 BHK Cost Sheet · Floor Plan · Site Visit
           </p>
         </div>
       </aside>
 
-      {/* Compact Mobile & Tablet Trigger */}
-      <button
-        type="button"
-        onClick={() => onOpenEnquiry('Price Details', 'Mobile Compact Enquire Now')}
-        className="xl:hidden fixed bottom-5 right-5 z-40 inline-flex items-center justify-center h-12 px-5 text-xs font-bold tracking-[0.1em] uppercase text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] border border-[#07172B]/20 shadow-lg transition-colors cursor-pointer whitespace-nowrap"
+      {/* Compact Sticky Mobile Action Bar (Strictly Under 15% Mobile Viewport Cap) */}
+      <div
+        role="region"
+        aria-label="Mobile quick enquiry actions"
+        className="xl:hidden fixed bottom-0 inset-x-0 z-40 bg-[#07172B]/98 backdrop-blur-md border-t border-[#D9B66E]/40 grid grid-cols-3 divide-x divide-white/10"
       >
-        Enquire Now
-      </button>
+        <button
+          type="button"
+          onClick={() => onOpenEnquiry('Price Details', 'Mobile Sticky Get Best Price')}
+          className="h-13 px-2 flex items-center justify-center text-[11px] font-bold tracking-[0.06em] uppercase text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] transition-colors whitespace-nowrap cursor-pointer"
+        >
+          GET BEST PRICE
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onOpenEnquiry('Site Visit', 'Mobile Sticky Book Site Visit')}
+          className="h-13 px-2 flex items-center justify-center text-[11px] font-semibold tracking-[0.06em] uppercase text-[#FAF8F3] hover:bg-[#0C213D] transition-colors whitespace-nowrap cursor-pointer"
+        >
+          BOOK SITE VISIT
+        </button>
+
+        <a
+          href={`tel:+91${primaryPhone}`}
+          onClick={() => trackPhoneClick(primaryPhone, 'Mobile Sticky Call Now')}
+          className="h-13 px-2 flex items-center justify-center gap-1.5 text-[11px] font-semibold tracking-[0.06em] uppercase text-[#D9B66E] hover:bg-[#0C213D] transition-colors whitespace-nowrap"
+        >
+          <Phone className="w-3.5 h-3.5 shrink-0" />
+          <span>CALL NOW</span>
+        </a>
+      </div>
     </>
   );
 }

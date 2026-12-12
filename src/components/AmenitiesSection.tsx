@@ -13,11 +13,6 @@ export function AmenitiesSection({ onOpenEnquiry }: AmenitiesSectionProps) {
   const { amenitiesSection } = PROJECT_DATA;
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>('all');
 
-  const totalAmenitiesCount = amenitiesSection.categories.reduce(
-    (sum, cat) => sum + cat.items.length,
-    0
-  );
-
   const visibleCategories =
     selectedCategoryId === 'all'
       ? amenitiesSection.categories
@@ -29,11 +24,11 @@ export function AmenitiesSection({ onOpenEnquiry }: AmenitiesSectionProps) {
       className="py-20 md:py-28 bg-[#07172B] text-[#FAF8F3] border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Header & Interactive Category Filter */}
+        {/* Header & Interactive Zone Filter */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-white/10">
           <div className="max-w-2xl">
             <p className="text-xs tracking-[0.18em] uppercase text-[#D9B66E] font-semibold mb-4">
-              {amenitiesSection.kicker} · {totalAmenitiesCount} Curated Features
+              {amenitiesSection.kicker}
             </p>
             <h2
               className="font-display font-medium text-[#FAF8F3] leading-[1.1] text-balance"
@@ -48,7 +43,7 @@ export function AmenitiesSection({ onOpenEnquiry }: AmenitiesSectionProps) {
 
           <div
             role="tablist"
-            aria-label="Filter amenity categories"
+            aria-label="Filter lifestyle zones"
             className="flex flex-wrap items-center gap-1 p-1 bg-[#0C213D] border border-white/10 self-start lg:self-auto"
           >
             <button
@@ -83,7 +78,7 @@ export function AmenitiesSection({ onOpenEnquiry }: AmenitiesSectionProps) {
           </div>
         </div>
 
-        {/* Categorized Amenity Grid */}
+        {/* Categorized Brochure-Verified Amenity Cards */}
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {visibleCategories.map((category, idx) => (
             <motion.div
@@ -98,38 +93,38 @@ export function AmenitiesSection({ onOpenEnquiry }: AmenitiesSectionProps) {
                   : ''
               }`}
             >
-              {category.featuredImage && (
-                <div className="relative aspect-[16/9] overflow-hidden bg-[#07172B]">
-                  <SafeImage
-                    src={category.featuredImage.src}
-                    alt={category.featuredImage.alt}
-                    width={960}
-                    height={440}
-                    fallbackTitle={category.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#0C213D] via-transparent to-transparent"
-                  />
-                </div>
-              )}
+              <div className="relative aspect-[16/9] overflow-hidden bg-[#07172B]">
+                <SafeImage
+                  src={category.featuredImage.src}
+                  alt={category.featuredImage.alt}
+                  width={category.featuredImage.width}
+                  height={category.featuredImage.height}
+                  fallbackTitle={category.title}
+                  className="w-full h-full object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#0C213D] via-transparent to-transparent"
+                />
+              </div>
 
               <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                 <div>
                   <p className="text-[11px] tracking-[0.16em] uppercase text-[#D9B66E] font-semibold tabular-nums">
-                    0{amenitiesSection.categories.findIndex((c) => c.id === category.id) + 1}.{' '}
-                    {category.subtitle} · {category.items.length} Amenities
+                    {category.subtitle}
                   </p>
                   <h3 className="font-display text-2xl sm:text-[28px] text-[#FAF8F3] font-medium mt-1.5">
                     {category.title}
                   </h3>
+                  <p className="mt-2 text-sm text-[#CBD5E1]/85 leading-relaxed">
+                    {category.description}
+                  </p>
 
                   <ul
                     className={`mt-5 pt-5 border-t border-white/10 gap-y-2.5 gap-x-6 ${
                       selectedCategoryId === 'all' && category.id === 'entertainment-convenience'
                         ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
-                        : 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1'
+                        : 'grid grid-cols-1'
                     }`}
                   >
                     {category.items.map((item) => (
@@ -149,31 +144,31 @@ export function AmenitiesSection({ onOpenEnquiry }: AmenitiesSectionProps) {
         <div className="mt-12 p-6 sm:p-8 bg-[#0C213D] border border-[#D9B66E]/35 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
             <p className="text-xs tracking-[0.16em] uppercase text-[#D9B66E] font-semibold">
-              Experience Presidence One BKC NEX in Person
+              40+ Lifestyle Amenities Across 5 Zones
             </p>
             <p className="mt-1.5 font-display text-2xl sm:text-3xl text-[#FAF8F3]">
-              Request the 2 BHK Floor Plan or Schedule a Guided Site Visit
+              Request Complete Amenities Overview &amp; 2 BHK Cost Sheet
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <button
               type="button"
-              onClick={() => onOpenEnquiry('Floor Plan', 'Amenities Request Floor Plan')}
+              onClick={() => onOpenEnquiry('Cost Sheet', 'Amenities Get Latest Cost Sheet')}
               className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-xs sm:text-sm font-bold tracking-[0.1em] uppercase text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] transition-colors whitespace-nowrap cursor-pointer"
             >
-              <FileText className="w-4 h-4" />
-              <span>REQUEST FLOOR PLAN</span>
+              <FileText className="w-4 h-4 shrink-0" />
+              <span>GET LATEST COST SHEET</span>
             </button>
 
             <button
               type="button"
-              onClick={() => onOpenEnquiry('Site Visit', 'Amenities Book Site Visit')}
+              onClick={() => onOpenEnquiry('Site Visit', 'Amenities Book A Site Visit')}
               className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-xs sm:text-sm font-semibold tracking-[0.1em] uppercase text-[#FAF8F3] border border-[#D9B66E]/60 hover:border-[#D9B66E] hover:bg-[#07172B] transition-colors whitespace-nowrap cursor-pointer"
             >
-              <Calendar className="w-4 h-4 text-[#D9B66E]" />
-              <span>BOOK SITE VISIT</span>
-              <ArrowRight className="w-4 h-4 text-[#D9B66E]" />
+              <Calendar className="w-4 h-4 text-[#D9B66E] shrink-0" />
+              <span>BOOK A SITE VISIT</span>
+              <ArrowRight className="w-4 h-4 text-[#D9B66E] shrink-0" />
             </button>
           </div>
         </div>
