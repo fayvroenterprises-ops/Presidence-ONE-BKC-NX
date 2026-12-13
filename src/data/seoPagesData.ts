@@ -47,30 +47,30 @@ export const PAGE_GUIDE_LINKS: GuideLinkItem[] = [
   {
     slug: 'home',
     href: '/',
-    label: '2 BHK Flats in Kurla West — Home',
+    label: 'Presidence One BKC NEX — 2 BHK in Kurla West',
     description:
-      'Main residence showcase featuring 2 BHK (630 sq. ft.), ₹1.63 Cr++ starting price & 700 parking overview.',
+      'Main Presidence One BKC NEX showcase featuring 2 BHK (630 sq. ft.), ₹1.63 Cr++ price & 700 parking overview.',
   },
   {
     slug: 'kurla-west',
     href: '/2-bhk-flats-in-kurla-west/',
-    label: '2 BHK Property in Kurla West',
+    label: 'Presidence One Kurla West — 2 BHK Guide',
     description:
-      'Buyer guide to residential flats in Kurla West Mumbai with 630 sq. ft. carpet area, pricing & amenities.',
+      'Buyer guide to Presidence One Kurla West 2 BHK property (630 sq. ft.), pricing & 40+ lifestyle amenities.',
   },
   {
     slug: 'lbs-marg',
     href: '/2-bhk-flats-lbs-marg/',
-    label: '2 BHK Flats on LBS Marg',
+    label: 'Presidence One LBS Road — Flats Near BKC',
     description:
-      'Location guide for 2 BHK flats on LBS Marg and flats near BKC Mumbai toward rail & airport hubs.',
+      'Location guide for Presidence One BKC NEX on LBS Marg in Kurla West toward BKC, rail & airport hubs.',
   },
   {
     slug: 'project',
     href: '/presidence-one-bkc-nex/',
-    label: 'Presidence One BKC NEX',
+    label: 'Presidence One BKC NEX Price & Floor Plan',
     description:
-      'Complete project dossier covering 2 BHK floor plan enquiry, ₹1.63 Cr++ price breakdown & MahaRERA records.',
+      'Project dossier covering Presidence One BKC NEX price, 2 BHK floor plan, contact number & MahaRERA records.',
   },
 ];
 
@@ -252,29 +252,29 @@ export const SEO_PAGES: Record<Exclude<PageSlug, 'home'>, SeoPageConfig> = {
       { label: 'Lifestyle Features', value: '40+ Lifestyle Amenities across 5 Lifestyle Zones' },
       { label: 'Project MahaRERA No.', value: 'PM1180002600761' },
     ],
-    editorialSectionTitle: 'Presidence One 2 BHK Price, Floor Plan & RERA Transparency',
+    editorialSectionTitle: 'Presidence One BKC NEX Price, Floor Plan & Mumbai RERA Overview',
     editorialSectionIntro:
-      'Clear buyer information prepared to help you verify pricing structure, specifications, and official RERA registration details before booking.',
+      'Transparent buyer reference for Presidence One Mumbai (also searched as Presidence One BKC NX and Presidence One Kurla West) before booking.',
     editorialBlocks: [
       {
-        title: 'Understanding the ₹1.63 Cr++ Starting Price Structure',
+        title: 'Understanding Presidence One BKC NEX Price (₹1.63 Cr++ Onwards)',
         paragraphs: [
-          'The featured 2 BHK residence with 630 sq. ft. carpet area at Presidence One BKC NEX starts at ₹1.63 Cr++ onwards. In residential real estate pricing, the "++" indicator denotes that statutory taxes (such as GST), stamp duty, registration charges, floor-rise charges, and developer-stipulated charges are payable additionally.',
+          'The featured Presidence One BKC NEX 2 BHK residence with 630 sq. ft. carpet area starts at ₹1.63 Cr++ onwards. In residential real estate pricing, the "++" indicator denotes that statutory taxes (such as GST), stamp duty, registration charges, floor-rise charges, and developer-stipulated charges are payable additionally.',
           'No price listed on this website should be treated as an all-inclusive quotation unless verified on a formal unit cost sheet. Use the Get Latest Cost Sheet CTA to request unit-specific calculations.',
         ],
       },
       {
-        title: '630 Sq. Ft. Floor Plan & 5-Zone Amenity Planning',
+        title: 'Presidence One BKC NEX Floor Plan & 5-Zone Amenities',
         paragraphs: [
-          'Buyers reviewing the Presidence One floor plan for 2 BHK homes receive carpet-area layout details along with tower positioning across the 7 G+22 storey towers and 2.75-acre master plan.',
+          'Buyers reviewing the Presidence One BKC NEX floor plan for 2 BHK homes receive carpet-area layout details along with tower positioning across the 7 G+22 storey towers on LBS Road in Kurla West, Mumbai.',
           'Residents gain access to five distinct lifestyle zones covering water leisure, family greens, sports turf and padel court, gymnasium with steam and sauna rooms, plus an indoor screening theatre, games area, cafe lounge, creche, banquet, and library.',
         ],
       },
       {
-        title: 'Independent Marketing Website & MahaRERA Separation',
+        title: 'Independent Marketing Portal, Contact Number & MahaRERA Details',
         paragraphs: [
-          'Transparency matters when comparing project pages online. This portal is an independent property marketing and enquiry website operated by Property Consultant Sohel (MahaRERA Agent Registration A51900044329) and is not the official developer website.',
-          'Presidence One BKC NEX carries Project MahaRERA Registration PM1180002600761. All prices, floor availability, specifications, and parking allocation remain subject to official developer records and confirmation.',
+          'Transparency matters when searching online for Presidence One BKC NEX, Presidence One BKC NX, or Presidence One LBS Road. This portal is an independent property marketing and enquiry website operated by Property Consultant Sohel (MahaRERA Agent Registration A51900044329) and is not the official developer website.',
+          'Presidence One BKC NEX carries Project MahaRERA Registration PM1180002600761. Direct enquiry contact numbers (9773371874 / 9657746202) are listed in the footer for cost sheets, floor plans, and site visits.',
         ],
       },
     ],

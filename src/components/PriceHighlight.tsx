@@ -29,7 +29,7 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
           >
             <div>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tracking-[0.16em] uppercase text-[#D9B66E] font-medium">
-                <span>2 BHK Price &amp; Floor Plan</span>
+                <span>Presidence One BKC NEX 2 BHK Price &amp; Floor Plan</span>
                 <span aria-hidden="true" className="text-[#D9B66E]/50">
                   ·
                 </span>

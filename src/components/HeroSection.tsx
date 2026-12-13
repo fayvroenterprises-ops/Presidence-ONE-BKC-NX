@@ -64,9 +64,9 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-3xl"
         >
-          {/* Project Title & Micro-Location */}
-          <p className="text-xs sm:text-sm tracking-[0.2em] uppercase text-[#D9B66E] font-semibold">
-            {hero.projectLabel} · {hero.microLocation}
+          {/* Micro-Location & Verified MahaRERA */}
+          <p className="text-xs sm:text-sm tracking-[0.18em] uppercase text-[#D9B66E] font-semibold">
+            {hero.microLocation} · MahaRERA {verifiedProjectRera}
           </p>
 
           {/* Dominant SEO & Buyer Headline */}

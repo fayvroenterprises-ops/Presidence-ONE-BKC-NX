@@ -48,7 +48,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
 
             <div className="mt-4">
               <p className="text-[11px] tracking-[0.12em] uppercase text-[#CBD5E1]/70">
-                Contact:
+                Enquiry Contact Number:
               </p>
               <div className="mt-1 flex flex-col gap-1 text-xs sm:text-sm font-medium text-[#FAF8F3] tabular-nums">
                 {footerConsultant.phones.map((phone) => (

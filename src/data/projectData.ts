@@ -51,7 +51,7 @@ export const PROJECT_DATA = {
   },
   hero: {
     projectLabel: 'PRESIDENCE ONE BKC NEX',
-    headline: 'Premium 2 BHK Flats in Kurla West, Mumbai.',
+    headline: 'Presidence One BKC NEX — 2 BHK Flats in Kurla West, Mumbai.',
     microLocation: 'LBS Marg, Kurla West, Mumbai',
     configuration: '2 BHK Residences',
     carpetArea: '630 Sq. Ft. Carpet Area',
@@ -159,8 +159,8 @@ export const PROJECT_DATA = {
     },
   },
   amenitiesSection: {
-    kicker: '40+ Lifestyle Amenities · 5 Lifestyle Zones',
-    title: '40+ Lifestyle Amenities for 2 BHK Property in Kurla West.',
+    kicker: 'Presidence One BKC NEX Amenities · 5 Lifestyle Zones',
+    title: 'Presidence One BKC NEX Amenities — 40+ Lifestyle Spaces.',
     subtitle:
       'Organized across five distinct lifestyle zones—water and leisure, landscaped family greens, outdoor sports, fitness wellness, and indoor social lounges.',
     categories: [
@@ -297,8 +297,8 @@ export const PROJECT_DATA = {
     ],
   },
   locationSection: {
-    kicker: 'Location & Connectivity',
-    title: '2 BHK Flats on LBS Marg — Access Toward Flats Near BKC Mumbai.',
+    kicker: 'Presidence One BKC NEX Location & Connectivity',
+    title: 'Presidence One BKC NEX Location — 2 BHK Flats on LBS Marg Near BKC.',
     subtitle:
       'Positioned in Kurla West, Mumbai along Lal Bahadur Shastri Marg (LBS Marg), connecting residents to Bandra-Kurla Complex (BKC), major rail and transit corridors, the international airport, and key commercial destinations.',
     mapImage: {
@@ -336,7 +336,7 @@ export const PROJECT_DATA = {
   enquiry: {
     heading: 'GET PRICE & AVAILABILITY DETAILS',
     subheading:
-      'Submit your enquiry to receive the latest cost sheet, 630 sq. ft. floor plan, and site visit schedule for 2 BHK flats in Kurla West at Presidence One BKC NEX.',
+      'Enquire for the latest Presidence One BKC NEX price, 2 BHK (630 sq. ft.) floor plan, LBS Road location walkthrough, or scheduled site visit in Kurla West, Mumbai.',
     deskHours: 'Site Visits · 10:00 AM – 7:30 PM Daily',
   },
 };
