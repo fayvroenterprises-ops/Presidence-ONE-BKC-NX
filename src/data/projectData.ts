@@ -51,7 +51,7 @@ export const PROJECT_DATA = {
   },
   hero: {
     projectLabel: 'PRESIDENCE ONE BKC NEX',
-    headline: 'Premium 2 BHK Residences in Kurla West, Mumbai.',
+    headline: 'Premium 2 BHK Flats in Kurla West, Mumbai.',
     microLocation: 'LBS Marg, Kurla West, Mumbai',
     configuration: '2 BHK Residences',
     carpetArea: '630 Sq. Ft. Carpet Area',
@@ -69,11 +69,11 @@ export const PROJECT_DATA = {
     secondaryCta: 'BOOK A SITE VISIT',
     imageSrc: '/assets/brochure/elevation_sunset.jpg',
     imageAlt:
-      'Architectural elevation of Presidence One BKC NEX residential towers offering 2 BHK flats in Kurla West, Mumbai',
+      'Presidence One BKC NEX 7-tower G+22 storey architectural sunset elevation offering 2 BHK flats in Kurla West, Mumbai',
   },
   parkingHighlight: {
     kicker: 'Major Project Highlight',
-    headline: '700 Parking Spaces Across 600 Residential Flats.',
+    headline: '700 Parking Spaces Across 600 Residential Flats in Kurla West.',
     subtext:
       'Thoughtfully planned residential parking capacity engineered across the 2.75-acre, 7-tower development to address modern Mumbai car-ownership demands in Kurla West.',
     parkingCount: '700',
@@ -84,12 +84,12 @@ export const PROJECT_DATA = {
       'Parking allocation, slot type, and availability are subject to formal developer allotment terms and confirmation.',
     imageSrc: '/src/assets/images/luxury_podium_parking_1797066683026.jpg',
     imageAlt:
-      'Architectural podium parking infrastructure at Presidence One BKC NEX supporting 700 parking spaces in Kurla West',
+      'Podium parking infrastructure at Presidence One BKC NEX planned for 700 parking spaces across 600 residential flats in Kurla West Mumbai',
     ctaText: 'GET COST SHEET & PARKING DETAILS',
   },
   overview: {
     kicker: 'Project Highlights',
-    title: 'Presidence One BKC NEX — Scale Built for Elevated Living.',
+    title: 'Presidence One BKC NEX — Residential Flats in Kurla West Mumbai.',
     lead:
       'Spanning a 2.75-acre land parcel on LBS Marg, Kurla West, Presidence One BKC NEX brings together seven G+22 storeyed towers, 600 residential flats, 700 parking spaces, and 40+ curated lifestyle amenities across 5 dedicated zones.',
     highlights: [
@@ -148,19 +148,19 @@ export const PROJECT_DATA = {
     featuredImages: {
       elevation: {
         src: '/assets/brochure/elevation_sunset.jpg',
-        alt: 'Presidence One BKC NEX architectural elevation on LBS Marg, Kurla West',
+        alt: 'Presidence One BKC NEX residential flats in Kurla West Mumbai on Lal Bahadur Shastri Marg (LBS Marg)',
         caption: 'Presidence One BKC NEX · 7 Towers, G+22 Storeys',
       },
       arrival: {
         src: '/src/assets/images/grand_arrival_lobby_1796828737046.jpg',
-        alt: 'Grand double-height residential arrival lobby impression at Presidence One BKC NEX',
+        alt: 'Grand double-height residential arrival lobby at Presidence One BKC NEX 2 BHK property in Kurla West',
         caption: 'Grand Arrival Experience',
       },
     },
   },
   amenitiesSection: {
     kicker: '40+ Lifestyle Amenities · 5 Lifestyle Zones',
-    title: 'Curated Lifestyle Zones Supported Across the Community.',
+    title: '40+ Lifestyle Amenities for 2 BHK Property in Kurla West.',
     subtitle:
       'Organized across five distinct lifestyle zones—water and leisure, landscaped family greens, outdoor sports, fitness wellness, and indoor social lounges.',
     categories: [
@@ -179,7 +179,7 @@ export const PROJECT_DATA = {
         ],
         featuredImage: {
           src: '/assets/brochure/amenity_swimming_pool.jpg',
-          alt: 'Swimming pool lifestyle visual at Presidence One BKC NEX, Kurla West',
+          alt: 'Swimming pool and cabana lounge at Presidence One BKC NEX 2 BHK flats in Kurla West',
           caption: 'Swimming Pool & Cabana Lounge',
           width: 960,
           height: 440,
@@ -200,7 +200,7 @@ export const PROJECT_DATA = {
         ],
         featuredImage: {
           src: '/assets/brochure/amenity_kids_play_court.jpg',
-          alt: "Kids' play area and landscaped outdoor court at Presidence One BKC NEX",
+          alt: "Kids' play area and landscaped outdoor court at Presidence One BKC NEX residential flats in Kurla West Mumbai",
           caption: "Kids' Play Area & Landscaped Lawns",
           width: 960,
           height: 440,
@@ -220,7 +220,7 @@ export const PROJECT_DATA = {
         ],
         featuredImage: {
           src: '/assets/brochure/amenity_creche_play.jpg',
-          alt: 'Active recreation and children’s activity space at Presidence One BKC NEX',
+          alt: 'Active recreation and children’s activity space at Presidence One BKC NEX flats near BKC Mumbai',
           caption: 'Sports & Active Recreation',
           width: 960,
           height: 440,
@@ -241,7 +241,7 @@ export const PROJECT_DATA = {
         ],
         featuredImage: {
           src: '/assets/brochure/amenity_gymnasium.jpg',
-          alt: 'Modern gymnasium and indoor fitness area at Presidence One BKC NEX',
+          alt: 'Modern gymnasium and indoor fitness area at Presidence One BKC NEX 2 BHK property in Kurla West',
           caption: 'Gymnasium & Wellness Rooms',
           width: 960,
           height: 440,
@@ -263,7 +263,7 @@ export const PROJECT_DATA = {
         ],
         featuredImage: {
           src: '/assets/brochure/amenity_theatre.jpg',
-          alt: 'Resident screening theatre and indoor entertainment zone at Presidence One BKC NEX',
+          alt: 'Resident screening theatre and indoor entertainment lounge at Presidence One BKC NEX on LBS Marg',
           caption: 'Resident Theatre & Indoor Lounges',
           width: 960,
           height: 440,
@@ -298,12 +298,12 @@ export const PROJECT_DATA = {
   },
   locationSection: {
     kicker: 'Location & Connectivity',
-    title: 'Strategic LBS Marg Address in Kurla West with Direct Access Toward BKC.',
+    title: '2 BHK Flats on LBS Marg — Access Toward Flats Near BKC Mumbai.',
     subtitle:
       'Positioned in Kurla West, Mumbai along Lal Bahadur Shastri Marg (LBS Marg), connecting residents to Bandra-Kurla Complex (BKC), major rail and transit corridors, the international airport, and key commercial destinations.',
     mapImage: {
       src: '/assets/brochure/location_map.jpg',
-      alt: 'Presidence One BKC NEX official location map showing Kurla West, LBS Marg, BKC Connector, Jio World BKC, Kurla Railway Station, Phoenix Marketcity, and International Airport',
+      alt: 'Presidence One BKC NEX LBS Marg Kurla West location map showing connectivity toward BKC Connector, Jio World BKC, Kurla Railway Station, Phoenix Marketcity, and International Airport',
       caption: 'Presidence One BKC NEX · Kurla West & BKC Connectivity Map',
     },
     highlights: [
@@ -315,9 +315,9 @@ export const PROJECT_DATA = {
       },
       {
         category: 'Business District',
-        title: 'Connectivity Towards BKC & Jio World BKC',
+        title: 'Connectivity Toward Flats Near BKC Mumbai & Jio World BKC',
         description:
-          'Direct connectivity toward Bandra-Kurla Complex via the BKC Connector, serving professionals looking for 2 BHK flats near BKC.',
+          'Direct connectivity toward Bandra-Kurla Complex via the BKC Connector, serving professionals looking for 2 BHK flats near BKC Mumbai.',
       },
       {
         category: 'Rail & Metro Access',
@@ -336,7 +336,7 @@ export const PROJECT_DATA = {
   enquiry: {
     heading: 'GET PRICE & AVAILABILITY DETAILS',
     subheading:
-      'Submit your enquiry to receive the latest 2 BHK cost sheet, 630 sq. ft. floor plan, and site visit schedule for Presidence One BKC NEX, Kurla West.',
+      'Submit your enquiry to receive the latest cost sheet, 630 sq. ft. floor plan, and site visit schedule for 2 BHK flats in Kurla West at Presidence One BKC NEX.',
     deskHours: 'Site Visits · 10:00 AM – 7:30 PM Daily',
   },
 };

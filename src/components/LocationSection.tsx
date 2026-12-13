@@ -149,7 +149,7 @@ export function LocationSection({ onOpenEnquiry }: LocationSectionProps) {
             Buyer Research Guides
           </p>
           <h3 className="mt-1.5 font-display text-2xl sm:text-3xl font-medium text-[#07172B]">
-            Explore Detailed Kurla West, LBS Marg &amp; Project Guides
+            Explore 2 BHK Flats in Kurla West, LBS Marg &amp; Project Guides
           </h3>
 
           <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">

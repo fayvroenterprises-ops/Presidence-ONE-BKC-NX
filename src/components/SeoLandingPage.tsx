@@ -348,7 +348,7 @@ export function SeoLandingPage({ page, onOpenEnquiry }: SeoLandingPageProps) {
             Related Project &amp; Location Guides
           </p>
           <h2 className="mt-2 font-display text-2xl sm:text-3xl font-medium text-[#07172B]">
-            Explore More About Presidence One BKC NEX in Kurla West
+            Explore 2 BHK Flats in Kurla West, LBS Marg &amp; Project Guides
           </h2>
 
           <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">

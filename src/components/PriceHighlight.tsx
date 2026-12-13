@@ -44,9 +44,9 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
                 <div>
                   <h2
                     className="font-display font-semibold tracking-wide text-[#FAF8F3] leading-tight uppercase"
-                    style={{ fontSize: 'clamp(1.85rem, 3vw, 2.65rem)' }}
+                    style={{ fontSize: 'clamp(1.75rem, 2.8vw, 2.45rem)' }}
                   >
-                    {offerHighlight.configuration}
+                    2 BHK Flats in Kurla West
                   </h2>
                   <p className="mt-2 text-sm sm:text-base tracking-[0.1em] uppercase text-[#CBD5E1] font-medium tabular-nums">
                     {offerHighlight.carpetAreaLabel}
@@ -154,7 +154,7 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
           >
             <SafeImage
               src="/src/assets/images/master_suite_interior_1796828737175.jpg"
-              alt="2 BHK Residence bedroom interior impression at Presidence One BKC NEX, Kurla West"
+              alt="Master bedroom interior impression for 630 sq. ft. 2 BHK flats in Kurla West at Presidence One BKC NEX"
               width={1200}
               height={896}
               fallbackTitle="2 BHK Residences · 630 Sq. Ft."
