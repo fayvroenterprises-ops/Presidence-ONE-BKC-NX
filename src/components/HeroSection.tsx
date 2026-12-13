@@ -77,6 +77,11 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
             {hero.headline}
           </h1>
 
+          {/* Introductory Branded & Location Summary */}
+          <p className="mt-3 text-sm sm:text-base text-[#CBD5E1] leading-relaxed max-w-2xl">
+            {hero.intro}
+          </p>
+
           {/* Configuration & Carpet Area */}
           <p className="mt-3 sm:mt-4 text-sm sm:text-lg md:text-xl tracking-[0.08em] uppercase text-[#FAF8F3]/95 font-semibold tabular-nums">
             <span>{hero.configuration}</span>

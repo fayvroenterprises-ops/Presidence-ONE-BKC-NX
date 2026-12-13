@@ -52,6 +52,8 @@ export const PROJECT_DATA = {
   hero: {
     projectLabel: 'PRESIDENCE ONE BKC NEX',
     headline: 'Presidence One BKC NEX — 2 BHK Flats in Kurla West, Mumbai.',
+    intro:
+      'Located along LBS Marg Kurla, Presidence One BKC NEX offers thoughtfully planned 630 sq. ft. 2 BHK residences for buyers looking for flats near BKC Mumbai.',
     microLocation: 'LBS Marg, Kurla West, Mumbai',
     configuration: '2 BHK Residences',
     carpetArea: '630 Sq. Ft. Carpet Area',
@@ -91,7 +93,7 @@ export const PROJECT_DATA = {
     kicker: 'Project Highlights',
     title: 'Presidence One BKC NEX — Residential Flats in Kurla West Mumbai.',
     lead:
-      'Spanning a 2.75-acre land parcel on LBS Marg, Kurla West, Presidence One BKC NEX brings together seven G+22 storeyed towers, 600 residential flats, 700 parking spaces, and 40+ curated lifestyle amenities across 5 dedicated zones.',
+      'Spanning a 2.75-acre land parcel on LBS Marg Kurla, Presidence One BKC NEX brings together 2 BHK flats in Kurla West across seven G+22 storeyed towers, 600 residential flats, 700 parking spaces, and 40+ curated lifestyle amenities for residents seeking flats near BKC Mumbai.',
     highlights: [
       {
         id: 'parking-spaces',
