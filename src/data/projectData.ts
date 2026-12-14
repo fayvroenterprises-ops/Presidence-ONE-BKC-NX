@@ -53,7 +53,7 @@ export const PROJECT_DATA = {
     projectLabel: 'PRESIDENCE ONE BKC NEX',
     headline: 'Presidence One BKC NEX — 2 BHK Flats in Kurla West, Mumbai.',
     intro:
-      'Located along LBS Marg Kurla, Presidence One BKC NEX offers thoughtfully planned 630 sq. ft. 2 BHK residences for buyers looking for flats near BKC Mumbai.',
+      'Located along LBS Marg in Kurla West, Presidence One BKC NEX offers thoughtfully planned 630 sq. ft. 2 BHK residences for buyers seeking 2 BHK flats near BKC Mumbai.',
     microLocation: 'LBS Marg, Kurla West, Mumbai',
     configuration: '2 BHK Residences',
     carpetArea: '630 Sq. Ft. Carpet Area',
@@ -91,9 +91,9 @@ export const PROJECT_DATA = {
   },
   overview: {
     kicker: 'Project Highlights',
-    title: 'Presidence One BKC NEX — Residential Flats in Kurla West Mumbai.',
+    title: 'Presidence One Kurla West — Residential Flats in Mumbai.',
     lead:
-      'Spanning a 2.75-acre land parcel on LBS Marg Kurla, Presidence One BKC NEX brings together 2 BHK flats in Kurla West across seven G+22 storeyed towers, 600 residential flats, 700 parking spaces, and 40+ curated lifestyle amenities for residents seeking flats near BKC Mumbai.',
+      'Spanning a 2.75-acre land parcel along Presidence One LBS Road Kurla West (LBS Marg), Presidence One BKC NEX brings together seven G+22 storeyed towers, 600 residential flats, 700 parking spaces, and 40+ lifestyle amenities for residents seeking 2 BHK flats near BKC Mumbai.',
     highlights: [
       {
         id: 'parking-spaces',
@@ -299,27 +299,27 @@ export const PROJECT_DATA = {
     ],
   },
   locationSection: {
-    kicker: 'Presidence One BKC NEX Location & Connectivity',
-    title: 'Presidence One BKC NEX Location — 2 BHK Flats on LBS Marg Near BKC.',
+    kicker: 'Presidence One LBS Road Kurla West · Connectivity',
+    title: 'Presidence One BKC NEX Location — 2 BHK Flats Near BKC Mumbai.',
     subtitle:
-      'Positioned in Kurla West, Mumbai along Lal Bahadur Shastri Marg (LBS Marg), connecting residents to Bandra-Kurla Complex (BKC), major rail and transit corridors, the international airport, and key commercial destinations.',
+      'Positioned along Lal Bahadur Shastri Marg (LBS Road) in Kurla West, Mumbai, connecting residents to Bandra-Kurla Complex (BKC), major rail and transit corridors, the international airport, and key commercial destinations.',
     mapImage: {
       src: '/assets/brochure/location_map.jpg',
-      alt: 'Presidence One BKC NEX LBS Marg Kurla West location map showing connectivity toward BKC Connector, Jio World BKC, Kurla Railway Station, Phoenix Marketcity, and International Airport',
+      alt: 'Presidence One LBS Road Kurla West location map showing 2 BHK flats near BKC Mumbai, BKC Connector, Jio World BKC, Kurla Railway Station, Phoenix Marketcity, and International Airport',
       caption: 'Presidence One BKC NEX · Kurla West & BKC Connectivity Map',
     },
     highlights: [
       {
         category: 'Primary Corridor',
-        title: 'Lal Bahadur Shastri Marg (LBS Marg), Kurla West',
+        title: 'Lal Bahadur Shastri Marg (LBS Road), Kurla West',
         description:
           'Established Central Mumbai arterial frontage providing direct access across Kurla West and adjoining commercial corridors.',
       },
       {
         category: 'Business District',
-        title: 'Connectivity Toward Flats Near BKC Mumbai & Jio World BKC',
+        title: 'Direct Access Toward 2 BHK Flats Near BKC Mumbai Hub',
         description:
-          'Direct connectivity toward Bandra-Kurla Complex via the BKC Connector, serving professionals looking for 2 BHK flats near BKC Mumbai.',
+          'Direct connectivity toward Bandra-Kurla Complex and Jio World BKC via the BKC Connector for professionals working in BKC.',
       },
       {
         category: 'Rail & Metro Access',

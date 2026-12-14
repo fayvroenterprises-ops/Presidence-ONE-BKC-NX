@@ -101,9 +101,9 @@ export function DesktopEnquiryPanel({
             <p className="mt-0.5 text-[11px] text-[#CBD5E1]/85">
               {PROJECT_DATA.hero.microLocation}
             </p>
-            <h2 className="font-display text-3xl font-medium text-[#FAF8F3] mt-1.5 leading-tight">
+            <p className="font-display text-3xl font-medium text-[#FAF8F3] mt-1.5 leading-tight">
               ENQUIRE NOW
-            </h2>
+            </p>
             <p className="mt-2 text-xs text-[#CBD5E1] tabular-nums">
               2 BHK Residences · 630 Sq. Ft.
             </p>

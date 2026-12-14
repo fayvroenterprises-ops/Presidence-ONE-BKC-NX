@@ -177,7 +177,7 @@ export default function App() {
         />
       </main>
 
-      <Footer onOpenLegal={setLegalDocument} />
+      <Footer currentPage={currentPage} onOpenLegal={setLegalDocument} />
 
       <DesktopEnquiryPanel
         onOpenEnquiry={handleOpenEnquiry}

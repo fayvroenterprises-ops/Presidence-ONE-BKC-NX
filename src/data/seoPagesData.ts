@@ -47,23 +47,23 @@ export const PAGE_GUIDE_LINKS: GuideLinkItem[] = [
   {
     slug: 'home',
     href: '/',
-    label: 'Presidence One BKC NEX — 2 BHK in Kurla West',
+    label: 'Presidence One BKC NEX — Home',
     description:
       'Main Presidence One BKC NEX showcase featuring 2 BHK (630 sq. ft.), ₹1.63 Cr++ price & 700 parking overview.',
   },
   {
     slug: 'kurla-west',
     href: '/2-bhk-flats-in-kurla-west/',
-    label: 'Presidence One Kurla West — 2 BHK Guide',
+    label: 'Presidence One Kurla West — 2 BHK Flats',
     description:
-      'Buyer guide to Presidence One Kurla West 2 BHK property (630 sq. ft.), pricing & 40+ lifestyle amenities.',
+      'Buyer guide to Presidence One Kurla West 2 BHK flats (630 sq. ft.), pricing & 40+ lifestyle amenities.',
   },
   {
     slug: 'lbs-marg',
     href: '/2-bhk-flats-lbs-marg/',
-    label: 'Presidence One LBS Road — Flats Near BKC',
+    label: 'Presidence One LBS Road Kurla West',
     description:
-      'Location guide for Presidence One BKC NEX on LBS Marg in Kurla West toward BKC, rail & airport hubs.',
+      'Location guide for 2 BHK flats near BKC Mumbai along LBS Road in Kurla West toward rail & airport hubs.',
   },
   {
     slug: 'project',
@@ -77,14 +77,14 @@ export const PAGE_GUIDE_LINKS: GuideLinkItem[] = [
 export const SEO_PAGES: Record<Exclude<PageSlug, 'home'>, SeoPageConfig> = {
   'kurla-west': {
     slug: 'kurla-west',
-    breadcrumbLabel: '2 BHK Property in Kurla West',
-    kicker: 'Kurla West, Mumbai · 2 BHK Residence Buyer Guide',
-    h1: '2 BHK Property in Kurla West, Mumbai — 630 Sq. Ft. Residential Flats',
+    breadcrumbLabel: 'Presidence One Kurla West — 2 BHK Flats',
+    kicker: 'Presidence One Kurla West · 2 BHK Residence Buyer Guide',
+    h1: 'Presidence One Kurla West — 2 BHK Flats in Kurla West, Mumbai',
     lead:
-      'An independent property overview for homebuyers evaluating residential flats in Kurla West Mumbai at Presidence One BKC NEX along LBS Marg, featuring a 630 sq. ft. carpet area starting from ₹1.63 Cr++ onwards.',
+      'An independent property overview for homebuyers evaluating Presidence One Kurla West (Presidence One BKC NEX) along LBS Marg, featuring 630 sq. ft. 2 BHK flats starting from ₹1.63 Cr++ onwards.',
     heroImage: {
       src: '/assets/brochure/elevation_sunset.jpg',
-      alt: 'Presidence One BKC NEX residential flats in Kurla West Mumbai showing 7-tower G+22 storey elevation',
+      alt: 'Presidence One Kurla West residential elevation featuring 2 BHK flats near BKC Mumbai across 7 G+22 storey towers',
       caption: 'Presidence One BKC NEX · 7 Towers, G+22 Storeys in Kurla West',
       width: 1360,
       height: 1081,
@@ -154,14 +154,14 @@ export const SEO_PAGES: Record<Exclude<PageSlug, 'home'>, SeoPageConfig> = {
   },
   'lbs-marg': {
     slug: 'lbs-marg',
-    breadcrumbLabel: '2 BHK Flats on LBS Marg',
-    kicker: 'LBS Marg, Kurla West · Flats Near BKC Mumbai Overview',
-    h1: '2 BHK Flats on LBS Marg, Kurla West — Flats Near BKC Mumbai',
+    breadcrumbLabel: 'Presidence One LBS Road Kurla West',
+    kicker: 'Presidence One LBS Road Kurla West · Flats Near BKC Mumbai',
+    h1: 'Presidence One LBS Road Kurla West — 2 BHK Flats Near BKC Mumbai',
     lead:
-      'Discover residential living along Lal Bahadur Shastri Marg (LBS Marg) in Kurla West at Presidence One BKC NEX—combining Central Mumbai transit access for flats near BKC Mumbai with 630 sq. ft. 2 BHK residences starting ₹1.63 Cr++ onwards.',
+      'Discover residential living along Lal Bahadur Shastri Marg (LBS Marg) in Kurla West at Presidence One BKC NEX—combining Central Mumbai transit access for 2 BHK flats near BKC Mumbai with 630 sq. ft. residences starting ₹1.63 Cr++ onwards.',
     heroImage: {
       src: '/assets/brochure/location_map.jpg',
-      alt: 'Location map for 2 BHK flats on LBS Marg at Presidence One BKC NEX showing BKC Connector, Jio World BKC, Kurla Railway Station, Phoenix Marketcity, and International Airport',
+      alt: 'Presidence One LBS Road Kurla West location map showing 2 BHK flats near BKC Mumbai, BKC Connector, Jio World BKC, Kurla Railway Station, Phoenix Marketcity, and International Airport',
       caption: 'LBS Marg, Kurla West · BKC, Rail & Airport Connectivity Overview',
       width: 1400,
       height: 967,
@@ -229,12 +229,12 @@ export const SEO_PAGES: Record<Exclude<PageSlug, 'home'>, SeoPageConfig> = {
     slug: 'project',
     breadcrumbLabel: 'Presidence One BKC NEX',
     kicker: 'Presidence One BKC NEX · Complete Project Dossier',
-    h1: 'Presidence One BKC NEX — 2 BHK Flats in Kurla West, Price & Floor Plan',
+    h1: 'Presidence One BKC NEX — 2 BHK Price, Floor Plan & MahaRERA',
     lead:
-      'Comprehensive buyer dossier for 2 BHK flats in Kurla West, Mumbai at Presidence One BKC NEX: 630 sq. ft. residences starting ₹1.63 Cr++ onwards, 7 towers (G+22 storeys), 700 parking spaces across 600 flats, and Project MahaRERA PM1180002600761.',
+      'Comprehensive buyer dossier for Presidence One BKC NEX in Kurla West, Mumbai: 630 sq. ft. 2 BHK residences starting ₹1.63 Cr++ onwards, 7 towers (G+22 storeys), 700 parking spaces across 600 flats, and Project MahaRERA PM1180002600761.',
     heroImage: {
       src: '/assets/brochure/elevation_sunset.jpg',
-      alt: 'Presidence One BKC NEX elevation visual showcasing 2 BHK flats in Kurla West Mumbai along LBS Marg',
+      alt: 'Presidence One BKC NEX elevation in Kurla West Mumbai showcasing 2 BHK flats near BKC along LBS Road',
       caption: 'Presidence One BKC NEX · Official Project Elevation Render',
       width: 1360,
       height: 1081,

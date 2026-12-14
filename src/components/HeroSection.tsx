@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 import { ArrowRight, Calendar } from 'lucide-react';
 import { PROJECT_DATA } from '../data/projectData';
 import { SafeImage } from './SafeImage';
@@ -16,8 +15,8 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
       id="top"
       className="relative lg:min-h-screen flex flex-col justify-between bg-[#07172B] text-[#FAF8F3] overflow-hidden"
     >
-      {/* Desktop Full-Bleed Project Elevation Background */}
-      <div className="hidden lg:block absolute inset-0 z-0">
+      {/* Single Responsive Project Elevation Visual (Mobile Showcase + Desktop Full-Bleed) */}
+      <div className="relative w-full aspect-[16/9] sm:aspect-[16/8] mt-16 bg-[#07172B] overflow-hidden lg:mt-0 lg:aspect-auto lg:absolute lg:inset-0 lg:z-0">
         <SafeImage
           src={hero.imageSrc}
           alt={hero.imageAlt}
@@ -30,40 +29,21 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#07172B]/95 via-[#07172B]/80 to-[#07172B]/30"
+          className="lg:hidden absolute inset-0 bg-gradient-to-t from-[#07172B] via-[#07172B]/15 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#07172B] via-transparent to-[#07172B]/55"
-        />
-      </div>
-
-      {/* Mobile & Tablet Project Elevation Showcase */}
-      <div className="lg:hidden relative w-full aspect-[16/9] sm:aspect-[16/8] mt-16 bg-[#07172B] overflow-hidden">
-        <SafeImage
-          src={hero.imageSrc}
-          alt={hero.imageAlt}
-          loading="eager"
-          fetchPriority="high"
-          width={1360}
-          height={1081}
-          fallbackTitle={PROJECT_DATA.projectTitleCase}
-          className="w-full h-full object-cover object-center"
+          className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#07172B]/95 via-[#07172B]/80 to-[#07172B]/30"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#07172B] via-[#07172B]/15 to-transparent"
+          className="hidden lg:block absolute inset-0 bg-gradient-to-t from-[#07172B] via-transparent to-[#07172B]/55"
         />
       </div>
 
       {/* Main Above-the-Fold Offer Hero */}
       <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 pt-5 pb-8 lg:pt-28 lg:pb-12 flex-1 flex flex-col justify-center">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-3xl"
-        >
+        <div className="max-w-3xl">
           {/* Micro-Location & Verified MahaRERA */}
           <p className="text-xs sm:text-sm tracking-[0.18em] uppercase text-[#D9B66E] font-semibold">
             {hero.microLocation} · MahaRERA {verifiedProjectRera}
@@ -143,7 +123,7 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
               <span>{hero.secondaryCta}</span>
             </button>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Full-Width Key Residence & Infrastructure Strip */}

@@ -40,18 +40,23 @@ export function SafeImage({
     );
   }
 
+  const webpSrc = src.endsWith('.jpg') ? `${src.slice(0, -4)}.webp` : undefined;
+
   return (
-    <img
-      src={src}
-      alt={alt}
-      loading={loading}
-      decoding={decoding}
-      fetchPriority={fetchPriority}
-      width={width}
-      height={height}
-      referrerPolicy="no-referrer"
-      onError={() => setHasError(true)}
-      className={className}
-    />
+    <picture className="contents">
+      {webpSrc && <source srcSet={webpSrc} type="image/webp" />}
+      <img
+        src={src}
+        alt={alt}
+        loading={loading}
+        decoding={decoding}
+        fetchPriority={fetchPriority}
+        width={width}
+        height={height}
+        referrerPolicy="no-referrer"
+        onError={() => setHasError(true)}
+        className={className}
+      />
+    </picture>
   );
 }

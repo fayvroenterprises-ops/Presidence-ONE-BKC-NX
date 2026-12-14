@@ -44,9 +44,9 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
                 <div>
                   <h2
                     className="font-display font-semibold tracking-wide text-[#FAF8F3] leading-tight uppercase"
-                    style={{ fontSize: 'clamp(1.75rem, 2.8vw, 2.45rem)' }}
+                    style={{ fontSize: 'clamp(1.65rem, 2.6vw, 2.3rem)' }}
                   >
-                    2 BHK Flats in Kurla West
+                    Presidence One BKC NEX — 2 BHK Pricing
                   </h2>
                   <p className="mt-2 text-sm sm:text-base tracking-[0.1em] uppercase text-[#CBD5E1] font-medium tabular-nums">
                     {offerHighlight.carpetAreaLabel}
@@ -75,7 +75,14 @@ export function PriceHighlight({ onOpenEnquiry }: PriceHighlightProps) {
               </div>
 
               <p className="mt-6 text-base text-[#CBD5E1] leading-relaxed">
-                {offerHighlight.summary}
+                {offerHighlight.summary}{' '}
+                <a
+                  href="/presidence-one-bkc-nex/"
+                  className="text-[#D9B66E] underline underline-offset-4 hover:text-[#E6C98A]"
+                >
+                  View Presidence One BKC NEX Price &amp; Floor Plan dossier
+                </a>
+                .
               </p>
 
               {/* Tabular Configuration Matrix */}

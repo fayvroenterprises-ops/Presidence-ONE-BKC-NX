@@ -120,6 +120,22 @@ export function ProjectOverview({ onOpenEnquiry }: ProjectOverviewProps) {
               Project MahaRERA Registration:{' '}
               <span className="font-semibold text-[#07172B]">{verifiedProjectRera}</span>
             </p>
+            <p className="mt-2 text-xs text-[#3D4C5E]">
+              Guides:{' '}
+              <a
+                href="/2-bhk-flats-in-kurla-west/"
+                className="font-medium text-[#07172B] underline underline-offset-4 hover:text-[#B8934A]"
+              >
+                Presidence One Kurla West
+              </a>{' '}
+              ·{' '}
+              <a
+                href="/2-bhk-flats-lbs-marg/"
+                className="font-medium text-[#07172B] underline underline-offset-4 hover:text-[#B8934A]"
+              >
+                Presidence One LBS Road Kurla West
+              </a>
+            </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
               <button

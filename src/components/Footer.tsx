@@ -1,13 +1,14 @@
 import { PROJECT_DATA } from '../data/projectData';
-import { PAGE_GUIDE_LINKS } from '../data/seoPagesData';
+import { PAGE_GUIDE_LINKS, PageSlug } from '../data/seoPagesData';
 import { trackPhoneClick } from '../utils/analytics';
 import { LegalDocumentType } from './LegalModal';
 
 interface FooterProps {
+  currentPage?: PageSlug;
   onOpenLegal: (docType: Exclude<LegalDocumentType, null>) => void;
 }
 
-export function Footer({ onOpenLegal }: FooterProps) {
+export function Footer({ currentPage = 'home', onOpenLegal }: FooterProps) {
   const currentYear = new Date().getFullYear();
   const { footerConsultant, projectName, offerHighlight, verifiedProjectRera, hero } =
     PROJECT_DATA;
@@ -87,7 +88,10 @@ export function Footer({ onOpenLegal }: FooterProps) {
                 {guide.label}
               </a>
             ))}
-            <a href="/#enquire" className="text-[#D9B66E] hover:text-[#E6C98A] transition-colors">
+            <a
+              href={currentPage === 'home' ? '#enquire' : '/#enquire'}
+              className="text-[#D9B66E] hover:text-[#E6C98A] transition-colors"
+            >
               Enquiry Form
             </a>
           </nav>

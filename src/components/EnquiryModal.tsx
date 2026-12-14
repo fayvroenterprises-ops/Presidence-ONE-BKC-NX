@@ -137,15 +137,18 @@ export function EnquiryModal({
 
         {/* Left Column: Official Project Elevation Visual */}
         <div className="md:col-span-5 relative min-h-[180px] md:min-h-full bg-[#07172B] overflow-hidden flex flex-col justify-end">
-          <img
-            src={PROJECT_DATA.hero.imageSrc}
-            alt={PROJECT_DATA.hero.imageAlt}
-            loading="eager"
-            decoding="async"
-            width={1360}
-            height={1081}
-            className="absolute inset-0 w-full h-full object-cover object-center"
-          />
+          <picture className="contents">
+            <source srcSet="/assets/brochure/elevation_sunset.webp" type="image/webp" />
+            <img
+              src={PROJECT_DATA.hero.imageSrc}
+              alt="Presidence One BKC NEX Kurla West residential elevation enquiry preview"
+              loading="lazy"
+              decoding="async"
+              width={1360}
+              height={1081}
+              className="absolute inset-0 w-full h-full object-cover object-center"
+            />
+          </picture>
           <div className="absolute inset-0 bg-gradient-to-t from-[#07172B] via-[#07172B]/55 to-[#07172B]/20" />
 
           <div className="relative z-10 p-6 sm:p-7 text-[#FAF8F3]">
