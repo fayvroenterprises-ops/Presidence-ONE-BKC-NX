@@ -1,14 +1,24 @@
 {
   "name": "Presidence One BKC NEX",
-  "short_name": "Presidence One",
+  "short_name": "Presidence One BKC NX",
   "description": "2 BHK residences (630 sq. ft.) at LBS Marg, Kurla West, Mumbai. Starting ₹1.63 Cr++ onwards with 700 car parking spaces and 40+ amenities.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#07172B",
-  "theme_color": "#07172B",
+  "background_color": "#010F2A",
+  "theme_color": "#010F2A",
   "lang": "en-IN",
   "icons": [
+    {
+      "src": "/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
     {
       "src": "/favicon-48x48.png",
       "sizes": "48x48",
