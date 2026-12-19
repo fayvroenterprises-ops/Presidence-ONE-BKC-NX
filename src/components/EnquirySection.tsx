@@ -5,13 +5,16 @@ import {
   Clock,
   FileText,
   Loader2,
+  MessageCircle,
+  Phone,
   ShieldCheck,
 } from 'lucide-react';
-import { PROJECT_DATA } from '../data/projectData';
+import { buildWhatsAppUrl, PROJECT_DATA } from '../data/projectData';
 import {
   LeadSubmissionResult,
   submitLead,
 } from '../services/leadSubmission';
+import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics';
 import {
   ENQUIRY_TYPE_OPTIONS,
   EnquiryType,
@@ -29,7 +32,8 @@ export function EnquirySection({
   onOpenEnquiry,
   onLeadConfirmed,
 }: EnquirySectionProps) {
-  const { enquiry, offerHighlight, verifiedProjectRera } = PROJECT_DATA;
+  const { enquiry, offerHighlight, verifiedProjectRera, footerConsultant } = PROJECT_DATA;
+  const [primaryPhone, secondaryPhone] = footerConsultant.phones;
 
   const [fullName, setFullName] = useState('');
   const [mobile, setMobile] = useState('');
@@ -126,10 +130,41 @@ export function EnquirySection({
                     Project MahaRERA Registration
                   </p>
                   <p className="text-sm font-semibold text-[#07172B] mt-0.5 tabular-nums">
-                    {verifiedProjectRera}
+                    {verifiedProjectRera} · Possession: {PROJECT_DATA.possessionDate}
                   </p>
                 </div>
               </div>
+
+              <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <a
+                  href={`tel:+91${primaryPhone}`}
+                  onClick={() => trackPhoneClick(primaryPhone, 'Enquiry Section Call Now 1')}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-bold tracking-[0.08em] uppercase text-[#FAF8F3] bg-[#07172B] hover:bg-[#0C213D] transition-colors tabular-nums"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#D9B66E] shrink-0" />
+                  <span>Call {primaryPhone}</span>
+                </a>
+                <a
+                  href={buildWhatsAppUrl(primaryPhone)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick(primaryPhone, 'Enquiry Section WhatsApp')}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-bold tracking-[0.08em] uppercase text-[#07172B] bg-[#FAF8F3] border border-[#07172B]/25 hover:border-[#07172B] transition-colors"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 text-[#B8934A] shrink-0" />
+                  <span>WhatsApp Enquiry</span>
+                </a>
+              </div>
+              <p className="text-xs text-[#3D4C5E] tabular-nums">
+                Alternate Enquiry Line:{' '}
+                <a
+                  href={`tel:+91${secondaryPhone}`}
+                  onClick={() => trackPhoneClick(secondaryPhone, 'Enquiry Section Call Now 2')}
+                  className="font-semibold text-[#07172B] underline underline-offset-4 hover:text-[#B8934A]"
+                >
+                  +91 {secondaryPhone}
+                </a>
+              </p>
             </div>
 
             <div className="mt-8 bg-[#FFFFFF] border border-[#07172B]/10 p-6">

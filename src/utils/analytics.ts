@@ -100,3 +100,11 @@ export function trackPhoneClick(phone: string, source: string): void {
     project_name: 'Presidence One BKC NEX',
   });
 }
+
+export function trackWhatsAppClick(phone: string, source: string): void {
+  pushEvent('whatsapp_click', {
+    phone_number: phone,
+    click_source: source,
+    project_name: 'Presidence One BKC NEX',
+  });
+}

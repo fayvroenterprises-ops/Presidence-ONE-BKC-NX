@@ -162,9 +162,11 @@ export function EnquiryModal({
               Exclusive 2 BHK Residence · 630 Sq. Ft.
             </p>
             <div className="mt-4 pt-4 border-t border-white/15 flex flex-wrap gap-x-3 gap-y-1 text-[11px] tracking-wider uppercase text-[#FAF8F3]/90 tabular-nums">
-              <span>2.75 Acres</span>
+              <span>4.5 Acres</span>
               <span>·</span>
               <span>7 Towers</span>
+              <span>·</span>
+              <span>Possession Jan 2030</span>
               <span>·</span>
               <span>MahaRERA {PROJECT_DATA.verifiedProjectRera}</span>
             </div>

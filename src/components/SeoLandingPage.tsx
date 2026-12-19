@@ -7,10 +7,13 @@ import {
   ChevronRight,
   FileText,
   Info,
+  MessageCircle,
+  Phone,
   ShieldCheck,
 } from 'lucide-react';
-import { PROJECT_DATA } from '../data/projectData';
+import { buildWhatsAppUrl, PROJECT_DATA } from '../data/projectData';
 import { PAGE_GUIDE_LINKS, SEO_PAGES, PageSlug } from '../data/seoPagesData';
+import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics';
 import { SafeImage } from './SafeImage';
 import { EnquiryType } from '../utils/validation';
 
@@ -21,7 +24,12 @@ interface SeoLandingPageProps {
 
 export function SeoLandingPage({ page, onOpenEnquiry }: SeoLandingPageProps) {
   const config = SEO_PAGES[page];
-  const { verifiedProjectRera, footerConsultant, amenitiesSection } = PROJECT_DATA;
+  const { verifiedProjectRera, footerConsultant, amenitiesSection, possessionDate } = PROJECT_DATA;
+  const primaryPhone = footerConsultant.phones[0];
+  const whatsappUrl = buildWhatsAppUrl(
+    primaryPhone,
+    `Hi, I am interested in Presidence One BKC NEX (${config.breadcrumbLabel}). Please share 2 BHK price details, floor plan & availability.`
+  );
   const relatedGuides = PAGE_GUIDE_LINKS.filter((item) => item.slug !== page);
 
   return (
@@ -85,10 +93,10 @@ export function SeoLandingPage({ page, onOpenEnquiry }: SeoLandingPageProps) {
 
                 <div className="col-span-2 sm:col-span-1">
                   <p className="text-[11px] tracking-[0.14em] uppercase text-[#CBD5E1]/75">
-                    Parking &amp; Scale
+                    Possession &amp; Scale
                   </p>
                   <p className="mt-1 font-display text-xl text-[#FAF8F3] font-medium tabular-nums">
-                    700 Parking · 600 Flats
+                    {possessionDate} · 4.5 Acres
                   </p>
                 </div>
               </div>
@@ -96,11 +104,11 @@ export function SeoLandingPage({ page, onOpenEnquiry }: SeoLandingPageProps) {
               <div className="mt-6 flex flex-col sm:flex-row gap-3.5">
                 <button
                   type="button"
-                  onClick={() => onOpenEnquiry('Cost Sheet', `SEO Page (${page}) Cost Sheet`)}
+                  onClick={() => onOpenEnquiry('Price Details', `SEO Page (${page}) Get Price Details`)}
                   className="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-xs sm:text-sm font-bold tracking-[0.1em] uppercase text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <FileText className="w-4 h-4 shrink-0" />
-                  <span>GET LATEST COST SHEET</span>
+                  <span>GET PRICE DETAILS</span>
                 </button>
 
                 <button
@@ -111,6 +119,27 @@ export function SeoLandingPage({ page, onOpenEnquiry }: SeoLandingPageProps) {
                   <span>REQUEST 2 BHK FLOOR PLAN</span>
                   <ArrowRight className="w-4 h-4 text-[#D9B66E] shrink-0" />
                 </button>
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm">
+                <a
+                  href={`tel:+91${primaryPhone}`}
+                  onClick={() => trackPhoneClick(primaryPhone, `SEO Page (${page}) Call Now`)}
+                  className="inline-flex items-center gap-2 font-semibold text-[#FAF8F3] hover:text-[#D9B66E] transition-colors tabular-nums"
+                >
+                  <Phone className="w-4 h-4 text-[#D9B66E] shrink-0" />
+                  <span>Call Now: +91 {primaryPhone}</span>
+                </a>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick(primaryPhone, `SEO Page (${page}) WhatsApp`)}
+                  className="inline-flex items-center gap-2 font-semibold text-[#E6C98A] hover:text-[#FAF8F3] transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#D9B66E] shrink-0" />
+                  <span>WhatsApp Enquiry</span>
+                </a>
               </div>
             </motion.div>
 

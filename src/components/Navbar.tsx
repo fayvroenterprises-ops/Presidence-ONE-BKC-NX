@@ -10,11 +10,12 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Parking', hash: '#parking' },
-  { label: 'Highlights', hash: '#overview' },
-  { label: 'Amenities', hash: '#amenities' },
-  { label: 'Pricing', hash: '#pricing' },
-  { label: 'Location', hash: '#location' },
+  { label: 'Home', href: '/', hash: '#top' },
+  { label: 'Project Overview', href: '/#overview', hash: '#overview' },
+  { label: 'Floor Plans', href: '/presidence-one-bkc-nex/' },
+  { label: 'Amenities', href: '/#amenities', hash: '#amenities' },
+  { label: 'Location & Connectivity', href: '/2-bhk-flats-lbs-marg/' },
+  { label: 'Contact Us', href: '/#enquire', hash: '#enquire' },
 ];
 
 export function Navbar({ currentPage = 'home', onOpenEnquiry }: NavbarProps) {
@@ -32,18 +33,19 @@ export function Navbar({ currentPage = 'home', onOpenEnquiry }: NavbarProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const resolveHref = (hash: string) => (isHome ? hash : `/${hash}`);
+  const resolveHref = (link: (typeof NAV_LINKS)[number]) =>
+    isHome && link.hash ? link.hash : link.href;
 
-  const handleMobileNavClick = (hash: string) => {
+  const handleMobileNavClick = (link: (typeof NAV_LINKS)[number]) => {
     setMobileMenuOpen(false);
-    if (isHome) {
-      const target = document.querySelector(hash);
+    if (isHome && link.hash) {
+      const target = document.querySelector(link.hash);
       if (target) {
         target.scrollIntoView({ behavior: 'smooth' });
         return;
       }
     }
-    window.location.href = `/${hash}`;
+    window.location.href = link.href;
   };
 
   return (
@@ -54,24 +56,24 @@ export function Navbar({ currentPage = 'home', onOpenEnquiry }: NavbarProps) {
           : 'bg-gradient-to-b from-[#07172B]/85 to-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 md:h-20 flex items-center justify-between gap-4">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href={isHome ? '#top' : '/'}
-          className="font-display text-2xl md:text-[26px] font-semibold tracking-wide text-[#FAF8F3] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D9B66E]"
+          className="font-display text-xl lg:text-2xl font-semibold tracking-wide text-[#FAF8F3] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D9B66E]"
         >
           {PROJECT_DATA.brandShort}
         </a>
 
-        {/* Zone 2: Clean Single-Line Text Navigation */}
+        {/* Zone 2: Clean Single-Line Crawlable Sitelinks Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium tracking-wide text-[#FAF8F3]/85"
+          className="hidden lg:flex items-center gap-3.5 2xl:gap-6 text-[12px] 2xl:text-[13px] font-medium tracking-wide text-[#FAF8F3]/85"
         >
           {NAV_LINKS.map((link) => (
             <a
-              key={link.hash}
-              href={resolveHref(link.hash)}
+              key={link.label}
+              href={resolveHref(link)}
               className="relative py-1 hover:text-[#D9B66E] transition-colors duration-200 whitespace-nowrap shrink-0 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-px after:bg-[#D9B66E] hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D9B66E]"
             >
               {link.label}
@@ -79,12 +81,12 @@ export function Navbar({ currentPage = 'home', onOpenEnquiry }: NavbarProps) {
           ))}
         </nav>
 
-        {/* Zone 3: Single Primary Action + Mobile Menu Trigger */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Single Primary Action + Mobile/Tablet Menu Trigger */}
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => onOpenEnquiry('Site Visit', 'Navbar Book A Site Visit')}
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs md:text-sm font-semibold tracking-wide text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF8F3]"
+            className="hidden sm:inline-flex items-center justify-center px-3.5 2xl:px-5 py-2.5 text-[11px] 2xl:text-xs font-semibold tracking-wide text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF8F3]"
           >
             BOOK A SITE VISIT
           </button>
@@ -94,25 +96,25 @@ export function Navbar({ currentPage = 'home', onOpenEnquiry }: NavbarProps) {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileMenuOpen}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 text-[#FAF8F3] hover:text-[#D9B66E] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D9B66E]"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 text-[#FAF8F3] hover:text-[#D9B66E] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D9B66E]"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile & Tablet Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#07172B] border-t border-white/10 px-6 py-6">
+        <div className="lg:hidden bg-[#07172B] border-t border-white/10 px-6 py-6">
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-4">
             {NAV_LINKS.map((link) => (
               <a
-                key={link.hash}
-                href={resolveHref(link.hash)}
+                key={link.label}
+                href={resolveHref(link)}
                 onClick={(e) => {
-                  if (isHome) {
+                  if (isHome && link.hash) {
                     e.preventDefault();
-                    handleMobileNavClick(link.hash);
+                    handleMobileNavClick(link);
                   } else {
                     setMobileMenuOpen(false);
                   }
@@ -127,11 +129,11 @@ export function Navbar({ currentPage = 'home', onOpenEnquiry }: NavbarProps) {
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  onOpenEnquiry('Cost Sheet', 'Mobile Menu Get Latest Cost Sheet');
+                  onOpenEnquiry('Price Details', 'Mobile Menu Get Price Details');
                 }}
                 className="w-full py-3.5 px-4 text-sm font-semibold text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] transition-colors cursor-pointer"
               >
-                GET LATEST COST SHEET
+                GET PRICE DETAILS
               </button>
               <button
                 type="button"

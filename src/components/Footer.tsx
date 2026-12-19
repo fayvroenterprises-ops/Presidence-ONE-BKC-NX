@@ -1,6 +1,6 @@
-import { PROJECT_DATA } from '../data/projectData';
+import { buildWhatsAppUrl, PROJECT_DATA } from '../data/projectData';
 import { PAGE_GUIDE_LINKS, PageSlug } from '../data/seoPagesData';
-import { trackPhoneClick } from '../utils/analytics';
+import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics';
 import { LegalDocumentType } from './LegalModal';
 
 interface FooterProps {
@@ -51,16 +51,29 @@ export function Footer({ currentPage = 'home', onOpenLegal }: FooterProps) {
               <p className="text-[11px] tracking-[0.12em] uppercase text-[#CBD5E1]/70">
                 Enquiry Contact Number:
               </p>
-              <div className="mt-1 flex flex-col gap-1 text-xs sm:text-sm font-medium text-[#FAF8F3] tabular-nums">
+              <div className="mt-1.5 flex flex-col gap-2 text-xs sm:text-sm font-medium text-[#FAF8F3] tabular-nums">
                 {footerConsultant.phones.map((phone) => (
-                  <a
-                    key={phone}
-                    href={`tel:+91${phone}`}
-                    onClick={() => trackPhoneClick(phone, 'Footer Consultant Phone')}
-                    className="w-fit hover:text-[#D9B66E] transition-colors"
-                  >
-                    {phone}
-                  </a>
+                  <div key={phone} className="flex items-center gap-3">
+                    <a
+                      href={`tel:+91${phone}`}
+                      onClick={() => trackPhoneClick(phone, 'Footer Consultant Phone')}
+                      className="hover:text-[#D9B66E] transition-colors"
+                    >
+                      +91 {phone}
+                    </a>
+                    <span aria-hidden="true" className="text-white/20">
+                      |
+                    </span>
+                    <a
+                      href={buildWhatsAppUrl(phone)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackWhatsAppClick(phone, 'Footer WhatsApp Enquiry')}
+                      className="text-xs font-semibold text-[#D9B66E] hover:text-[#FAF8F3] transition-colors"
+                    >
+                      WhatsApp
+                    </a>
+                  </div>
                 ))}
               </div>
             </div>

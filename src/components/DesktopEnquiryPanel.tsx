@@ -4,14 +4,15 @@ import {
   Calendar,
   CheckCircle2,
   Loader2,
+  MessageCircle,
   Phone,
 } from 'lucide-react';
-import { PROJECT_DATA } from '../data/projectData';
+import { buildWhatsAppUrl, PROJECT_DATA } from '../data/projectData';
 import {
   LeadSubmissionResult,
   submitLead,
 } from '../services/leadSubmission';
-import { trackPhoneClick } from '../utils/analytics';
+import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics';
 import {
   EnquiryType,
   validateFullName,
@@ -40,6 +41,10 @@ export function DesktopEnquiryPanel({
   const [result, setResult] = useState<LeadSubmissionResult | null>(null);
 
   const primaryPhone = PROJECT_DATA.footerConsultant.phones[0];
+  const whatsappUrl = buildWhatsAppUrl(
+    primaryPhone,
+    'Hi, I am interested in Presidence One BKC NEX (2 BHK, 630 sq. ft.) at LBS Marg, Kurla West. Please share price details & site visit slots.'
+  );
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -248,7 +253,7 @@ export function DesktopEnquiryPanel({
           )}
         </div>
 
-        <div className="pt-5 mt-6 border-t border-white/10 space-y-3">
+        <div className="pt-5 mt-6 border-t border-white/10 space-y-2.5">
           <button
             type="button"
             onClick={() => onOpenEnquiry('Site Visit', 'Right Panel Book Site Visit')}
@@ -257,42 +262,76 @@ export function DesktopEnquiryPanel({
             <Calendar className="w-4 h-4 text-[#D9B66E]" />
             <span>BOOK A SITE VISIT</span>
           </button>
+
+          <div className="grid grid-cols-2 gap-2">
+            <a
+              href={`tel:+91${primaryPhone}`}
+              onClick={() => trackPhoneClick(primaryPhone, 'Right Panel Call Now')}
+              className="inline-flex items-center justify-center gap-1.5 py-2.5 px-2 text-[11px] font-semibold tracking-[0.06em] uppercase text-[#FAF8F3] bg-[#0C213D] border border-white/15 hover:border-[#D9B66E] hover:text-[#D9B66E] transition-colors whitespace-nowrap"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#D9B66E] shrink-0" />
+              <span>Call Now</span>
+            </a>
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick(primaryPhone, 'Right Panel WhatsApp')}
+              className="inline-flex items-center justify-center gap-1.5 py-2.5 px-2 text-[11px] font-semibold tracking-[0.06em] uppercase text-[#E6C98A] bg-[#0C213D] border border-[#D9B66E]/35 hover:border-[#D9B66E] hover:text-[#FAF8F3] transition-colors whitespace-nowrap"
+            >
+              <MessageCircle className="w-3.5 h-3.5 text-[#D9B66E] shrink-0" />
+              <span>WhatsApp</span>
+            </a>
+          </div>
+
           <p className="text-[11px] text-[#CBD5E1]/70 text-center">
             2 BHK Cost Sheet · Floor Plan · Site Visit
           </p>
         </div>
       </aside>
 
-      {/* Compact Sticky Mobile Action Bar (Strictly Under 15% Mobile Viewport Cap) */}
+      {/* Compact Sticky Mobile Action Bar with Call Now & WhatsApp */}
       <div
         role="region"
-        aria-label="Mobile quick enquiry actions"
-        className="xl:hidden fixed bottom-0 inset-x-0 z-40 bg-[#07172B]/98 backdrop-blur-md border-t border-[#D9B66E]/40 grid grid-cols-3 divide-x divide-white/10"
+        aria-label="Mobile quick contact actions"
+        className="xl:hidden fixed bottom-0 inset-x-0 z-40 bg-[#07172B]/98 backdrop-blur-md border-t border-[#D9B66E]/45 grid grid-cols-4 divide-x divide-white/10"
       >
-        <button
-          type="button"
-          onClick={() => onOpenEnquiry('Price Details', 'Mobile Sticky Get Best Price')}
-          className="h-13 px-2 flex items-center justify-center text-[11px] font-bold tracking-[0.06em] uppercase text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] transition-colors whitespace-nowrap cursor-pointer"
+        <a
+          href={`tel:+91${primaryPhone}`}
+          onClick={() => trackPhoneClick(primaryPhone, 'Mobile Sticky Call Now')}
+          className="h-13 px-1.5 flex items-center justify-center gap-1 text-[11px] font-bold tracking-[0.04em] uppercase text-[#FAF8F3] hover:bg-[#0C213D] transition-colors whitespace-nowrap"
         >
-          GET BEST PRICE
-        </button>
+          <Phone className="w-3.5 h-3.5 text-[#D9B66E] shrink-0" />
+          <span>Call</span>
+        </a>
+
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackWhatsAppClick(primaryPhone, 'Mobile Sticky WhatsApp')}
+          className="h-13 px-1.5 flex items-center justify-center gap-1 text-[11px] font-bold tracking-[0.04em] uppercase text-[#E6C98A] hover:bg-[#0C213D] transition-colors whitespace-nowrap"
+        >
+          <MessageCircle className="w-3.5 h-3.5 text-[#D9B66E] shrink-0" />
+          <span>WhatsApp</span>
+        </a>
 
         <button
           type="button"
           onClick={() => onOpenEnquiry('Site Visit', 'Mobile Sticky Book Site Visit')}
-          className="h-13 px-2 flex items-center justify-center text-[11px] font-semibold tracking-[0.06em] uppercase text-[#FAF8F3] hover:bg-[#0C213D] transition-colors whitespace-nowrap cursor-pointer"
+          className="h-13 px-1.5 flex items-center justify-center text-[11px] font-semibold tracking-[0.04em] uppercase text-[#FAF8F3] hover:bg-[#0C213D] transition-colors whitespace-nowrap cursor-pointer"
         >
-          BOOK SITE VISIT
+          Site Visit
         </button>
 
-        <a
-          href={`tel:+91${primaryPhone}`}
-          onClick={() => trackPhoneClick(primaryPhone, 'Mobile Sticky Call Now')}
-          className="h-13 px-2 flex items-center justify-center gap-1.5 text-[11px] font-semibold tracking-[0.06em] uppercase text-[#D9B66E] hover:bg-[#0C213D] transition-colors whitespace-nowrap"
+        <button
+          type="button"
+          onClick={() => onOpenEnquiry('Price Details', 'Mobile Sticky Get Price Details')}
+          className="h-13 px-1.5 flex items-center justify-center text-[11px] font-bold tracking-[0.04em] uppercase text-[#07172B] bg-[#D9B66E] hover:bg-[#E6C98A] transition-colors whitespace-nowrap cursor-pointer"
         >
-          <Phone className="w-3.5 h-3.5 shrink-0" />
-          <span>CALL NOW</span>
-        </a>
+          Price
+        </button>
       </div>
     </>
   );

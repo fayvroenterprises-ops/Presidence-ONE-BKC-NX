@@ -1,5 +1,6 @@
-import { ArrowRight, Calendar } from 'lucide-react';
-import { PROJECT_DATA } from '../data/projectData';
+import { ArrowRight, Calendar, MessageCircle, Phone } from 'lucide-react';
+import { buildWhatsAppUrl, PROJECT_DATA } from '../data/projectData';
+import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics';
 import { SafeImage } from './SafeImage';
 import { EnquiryType } from '../utils/validation';
 
@@ -8,7 +9,12 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
-  const { hero, verifiedProjectRera } = PROJECT_DATA;
+  const { hero, verifiedProjectRera, footerConsultant } = PROJECT_DATA;
+  const primaryPhone = footerConsultant.phones[0];
+  const whatsappUrl = buildWhatsAppUrl(
+    primaryPhone,
+    'Hi, I am interested in Presidence One BKC NEX (2 BHK, 630 sq. ft.) at LBS Marg, Kurla West. Please share price details & availability.'
+  );
 
   return (
     <section
@@ -122,6 +128,29 @@ export function HeroSection({ onOpenEnquiry }: HeroSectionProps) {
               <Calendar className="w-4 h-4 text-[#D9B66E] shrink-0" />
               <span>{hero.secondaryCta}</span>
             </button>
+          </div>
+
+          {/* Direct Call & WhatsApp Enquiry Links */}
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm">
+            <a
+              href={`tel:+91${primaryPhone}`}
+              onClick={() => trackPhoneClick(primaryPhone, 'Hero Call Now')}
+              className="inline-flex items-center gap-2 font-semibold text-[#FAF8F3] hover:text-[#D9B66E] transition-colors tabular-nums"
+            >
+              <Phone className="w-4 h-4 text-[#D9B66E] shrink-0" />
+              <span>Call Now: +91 {primaryPhone}</span>
+            </a>
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick(primaryPhone, 'Hero WhatsApp Enquiry')}
+              className="inline-flex items-center gap-2 font-semibold text-[#E6C98A] hover:text-[#FAF8F3] transition-colors"
+            >
+              <MessageCircle className="w-4 h-4 text-[#D9B66E] shrink-0" />
+              <span>WhatsApp Enquiry</span>
+            </a>
           </div>
         </div>
       </div>

@@ -35,11 +35,22 @@ export interface LocationHighlight {
  * Project MahaRERA Registration (PM1180002600761) is strictly separated
  * from the Property Consultant's MahaRERA Agent Registration (A51900044329) in the footer.
  */
+export function buildWhatsAppUrl(
+  phone: string,
+  message = 'Hi, I am interested in Presidence One BKC NEX (2 BHK, 630 sq. ft.) at LBS Marg, Kurla West. Please share price details, floor plan & availability.'
+): string {
+  const digits = phone.replace(/\D/g, '');
+  const intlNumber = digits.startsWith('91') ? digits : `91${digits}`;
+  return `https://wa.me/${intlNumber}?text=${encodeURIComponent(message)}`;
+}
+
 export const PROJECT_DATA = {
   brandShort: 'Presidence One',
   projectName: 'PRESIDENCE ONE BKC NEX',
   projectTitleCase: 'Presidence One BKC NEX',
   verifiedProjectRera: 'PM1180002600761',
+  possessionDate: 'January 2030',
+  landArea: '4.5 Acres',
   footerConsultant: {
     name: 'SOHEL',
     role: 'PROPERTY CONSULTANT',
@@ -47,68 +58,67 @@ export const PROJECT_DATA = {
     reraLabel: 'Agent MahaRERA Registration',
     reraNumber: 'A51900044329',
     disclaimer:
-      'This is an independent property marketing and enquiry website and is not the official developer website. Project details, prices, availability, specifications, and parking allocation are subject to confirmation with the developer and official records.',
+      'This is an independent property marketing and enquiry website and is not the official developer website. Project details, prices, availability, specifications, possession timeline, and parking allocation are subject to confirmation with the developer and official records.',
   },
   hero: {
     projectLabel: 'PRESIDENCE ONE BKC NEX',
     headline: 'Presidence One BKC NEX — 2 BHK Flats in Kurla West, Mumbai.',
     intro:
-      'Located along LBS Marg in Kurla West, Presidence One BKC NEX offers thoughtfully planned 630 sq. ft. 2 BHK residences for buyers seeking 2 BHK flats near BKC Mumbai.',
+      'Located on LBS Marg in Kurla West, Presidence One BKC NEX offers premium 2 BHK residences (630 sq. ft.) among the most connected flats near BKC Mumbai and 2 BHK flats on LBS Marg.',
     microLocation: 'LBS Marg, Kurla West, Mumbai',
-    configuration: '2 BHK Residences',
+    configuration: 'Premium 2 BHK Residences',
     carpetArea: '630 Sq. Ft. Carpet Area',
     price: '₹1.63 Cr++',
     pricePrefix: 'Starting',
     priceSubtext: 'Onwards',
     priceTransparencyNote:
-      'Final pricing, taxes, availability, specifications & parking allocation subject to confirmation',
+      'Final pricing, taxes, availability, specifications, possession & parking allocation subject to confirmation',
     keyMetricsLine: [
       '7 Towers | G+22 Storeys',
-      '40+ Lifestyle Amenities',
-      '2.75-Acre Land Parcel',
+      '4.5 Acres · 40+ Amenities',
+      'Possession: January 2030',
     ] as const,
-    primaryCta: 'GET LATEST COST SHEET',
+    primaryCta: 'GET PRICE DETAILS',
     secondaryCta: 'BOOK A SITE VISIT',
     imageSrc: '/assets/brochure/elevation_sunset.jpg',
     imageAlt:
-      'Presidence One BKC NEX 7-tower G+22 storey architectural sunset elevation offering 2 BHK flats in Kurla West, Mumbai',
+      'Presidence One BKC NEX 7-tower G+22 storey architectural elevation offering 2 BHK flats in Kurla West on LBS Marg near BKC Mumbai',
   },
   parkingHighlight: {
     kicker: 'Major Project Highlight',
-    headline: '700 Parking Spaces Across 600 Residential Flats in Kurla West.',
+    headline: '700 Car Parking Spaces Across 600 Residential Flats in Kurla West.',
     subtext:
-      'Thoughtfully planned residential parking capacity engineered across the 2.75-acre, 7-tower development to address modern Mumbai car-ownership demands in Kurla West.',
+      'Thoughtfully planned residential car parking capacity engineered across the 4.5-acre, 7-tower development to address modern Mumbai car-ownership demands in Kurla West.',
     parkingCount: '700',
-    parkingLabel: 'PARKING SPACES',
+    parkingLabel: 'CAR PARKING SPACES',
     flatsCount: '600',
     flatsLabel: 'RESIDENTIAL FLATS',
     disclaimer:
       'Parking allocation, slot type, and availability are subject to formal developer allotment terms and confirmation.',
     imageSrc: '/src/assets/images/luxury_podium_parking_1797066683026.jpg',
     imageAlt:
-      'Podium parking infrastructure at Presidence One BKC NEX planned for 700 parking spaces across 600 residential flats in Kurla West Mumbai',
-    ctaText: 'GET COST SHEET & PARKING DETAILS',
+      'Podium car parking infrastructure at Presidence One BKC NEX planned for 700 car parking spaces across 600 residential flats in Kurla West Mumbai',
+    ctaText: 'GET PRICE & PARKING DETAILS',
   },
   overview: {
-    kicker: 'Project Highlights',
-    title: 'Presidence One Kurla West — Residential Flats in Mumbai.',
+    kicker: 'Project Overview',
+    title: 'Project Overview — Residential Projects in Kurla West.',
     lead:
-      'Spanning a 2.75-acre land parcel along Presidence One LBS Road Kurla West (LBS Marg), Presidence One BKC NEX brings together seven G+22 storeyed towers, 600 residential flats, 700 parking spaces, and 40+ lifestyle amenities for residents seeking 2 BHK flats near BKC Mumbai.',
+      'Spanning a 4.5-acre land parcel for buyers comparing 2 BHK flats on LBS Marg, Presidence One BKC NEX brings together 7 towers (G+22 storeys), 40+ lifestyle amenities, 700 car parking spaces, and January 2030 possession near BKC Mumbai.',
     highlights: [
       {
         id: 'parking-spaces',
         targetNumber: 700,
         displayValue: '700',
-        label: '700 Parking Spaces',
+        label: '700 Car Parking Spaces',
         sublabel: 'Planned residential parking infrastructure',
         featured: true,
       },
       {
-        id: 'residential-flats',
-        targetNumber: 600,
-        displayValue: '600',
-        label: '600 Residential Flats',
-        sublabel: 'Well-planned urban homes',
+        id: 'possession',
+        displayValue: 'Jan 2030',
+        label: 'Possession: January 2030',
+        sublabel: 'Indicative timeline, subject to confirmation',
         featured: true,
       },
       {
@@ -126,9 +136,9 @@ export const PROJECT_DATA = {
       },
       {
         id: 'land-parcel',
-        displayValue: '2.75',
+        displayValue: '4.5',
         suffix: ' Acres',
-        label: '2.75-Acre Land Parcel',
+        label: '4.5-Acre Land Parcel',
         sublabel: 'Expansive residential layout',
       },
       {
@@ -283,14 +293,14 @@ export const PROJECT_DATA = {
     indicativeDisclaimer:
       'Final pricing, applicable taxes, floor rise, stamp duty, registration, availability, specifications, and parking allocation are subject to formal developer confirmation.',
     summary:
-      'Thoughtfully proportioned 2 BHK residences featuring 630 sq. ft. carpet area across a 2.75-acre gated residential development in Kurla West, Mumbai.',
+      'Premium 2 BHK residences featuring 630 sq. ft. carpet area across a 4.5-acre gated residential development in Kurla West, Mumbai, with possession scheduled for January 2030.',
     inclusions: [
-      { label: 'Configuration', value: '2 BHK' },
+      { label: 'Configuration', value: 'Premium 2 BHK' },
       { label: 'Carpet Area', value: '630 Sq. Ft.' },
       { label: 'Starting Price', value: '₹1.63 Cr++ Onwards' },
       { label: 'Micro-Location', value: 'LBS Marg, Kurla West, Mumbai' },
-      { label: 'Development Scale', value: '7 Towers · G+22 Storeys · 600 Flats' },
-      { label: 'Parking Highlight', value: '700 Parking Spaces (Subject to Confirmation)' },
+      { label: 'Development Scale', value: '4.5 Acres · 7 Towers · G+22 Storeys' },
+      { label: 'Parking & Possession', value: '700 Car Parking · January 2030' },
     ],
     benefits: [
       'Request the unit-wise cost sheet with complete pricing & tax breakup',
@@ -299,8 +309,8 @@ export const PROJECT_DATA = {
     ],
   },
   locationSection: {
-    kicker: 'Presidence One LBS Road Kurla West · Connectivity',
-    title: 'Presidence One BKC NEX Location — 2 BHK Flats Near BKC Mumbai.',
+    kicker: 'Location & Connectivity · LBS Marg, Kurla West',
+    title: 'Location & Connectivity — Flats Near BKC Mumbai.',
     subtitle:
       'Positioned along Lal Bahadur Shastri Marg (LBS Road) in Kurla West, Mumbai, connecting residents to Bandra-Kurla Complex (BKC), major rail and transit corridors, the international airport, and key commercial destinations.',
     mapImage: {
