@@ -134,6 +134,13 @@ export function ProjectOverview({ onOpenEnquiry }: ProjectOverviewProps) {
                 className="font-medium text-[#07172B] underline underline-offset-4 hover:text-[#B8934A]"
               >
                 Presidence One LBS Road Kurla West
+              </a>{' '}
+              ·{' '}
+              <a
+                href="/presidence-one-bkc-nex/"
+                className="font-medium text-[#07172B] underline underline-offset-4 hover:text-[#B8934A]"
+              >
+                Price &amp; Floor Plan
               </a>
             </p>
 

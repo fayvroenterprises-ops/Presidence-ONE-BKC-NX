@@ -96,6 +96,7 @@ export function Footer({ currentPage = 'home', onOpenLegal }: FooterProps) {
               <a
                 key={guide.slug}
                 href={guide.href}
+                aria-current={currentPage === guide.slug ? 'page' : undefined}
                 className="text-[#CBD5E1] hover:text-[#D9B66E] transition-colors"
               >
                 {guide.label}

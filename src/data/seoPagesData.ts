@@ -81,7 +81,7 @@ export const SEO_PAGES: Record<Exclude<PageSlug, 'home'>, SeoPageConfig> = {
     kicker: '2 BHK Flats in Kurla West · Presidence One BKC NEX',
     h1: '2 BHK Flats in Kurla West — Presidence One BKC NEX',
     lead:
-      'An independent buyer guide for homebuyers comparing 2 BHK flats in Kurla West and residential projects in Kurla West. Explore Presidence One BKC NEX on LBS Marg featuring 630 sq. ft. premium 2 BHK residences from ₹1.63 Cr++ onwards with January 2030 possession.',
+      'An independent buyer guide for homebuyers comparing 2 BHK flats in Kurla West and residential projects in Kurla West. Explore Presidence One Kurla (Presidence One BKC NEX) on LBS Marg featuring 630 sq. ft. premium 2 BHK residences from ₹1.63 Cr++ onwards with January 2030 possession.',
     heroImage: {
       src: '/assets/brochure/elevation_sunset.jpg',
       alt: 'Presidence One BKC NEX elevation showcasing 2 BHK flats in Kurla West across 7 G+22 storey towers on 4.5 acres',
@@ -108,7 +108,7 @@ export const SEO_PAGES: Record<Exclude<PageSlug, 'home'>, SeoPageConfig> = {
       {
         title: 'Efficient 630 Sq. Ft. 2 BHK Planning',
         paragraphs: [
-          'For homebuyers comparing 2 BHK flats in Kurla West, carpet area transparency is critical before booking a site visit. At Presidence One BKC NEX, the featured premium 2 BHK configuration offers 630 sq. ft. of carpet area within a planned 4.5-acre gated community.',
+          'For homebuyers comparing 2 BHK flats in Kurla West, carpet area clarity matters before booking a site visit. At Presidence One Kurla (Presidence One BKC NEX), the featured premium 2 BHK configuration offers 630 sq. ft. of carpet area within a planned 4.5-acre gated community.',
           'Starting at ₹1.63 Cr++ onwards with possession scheduled for January 2030, prospective buyers can request the latest unit availability, floor rise schedule, applicable taxes, and complete cost sheet prior to making a purchase decision.',
         ],
       },
@@ -221,9 +221,9 @@ export const SEO_PAGES: Record<Exclude<PageSlug, 'home'>, SeoPageConfig> = {
           'Use the Book a Site Visit button or submit the enquiry form on this page with your name and 10-digit +91 mobile number. Site visits are coordinated daily between 10:00 AM and 7:30 PM.',
       },
       {
-        question: 'What is the starting price for 2 BHK flats on LBS Road at this project?',
+        question: 'What is the starting price for 2 BHK flats on LBS Marg at this project?',
         answer:
-          'The 2 BHK residences (630 sq. ft. carpet area) start from ₹1.63 Cr++ onwards. Applicable taxes, floor rise, availability, specifications, and parking allocation are subject to confirmation.',
+          'The 2 BHK residences (630 sq. ft. carpet area) start from ₹1.63 Cr++ onwards with possession scheduled for January 2030. Applicable taxes, floor rise, availability, specifications, and parking allocation are subject to confirmation.',
       },
     ],
   },
@@ -233,7 +233,7 @@ export const SEO_PAGES: Record<Exclude<PageSlug, 'home'>, SeoPageConfig> = {
     kicker: 'Presidence One BKC NEX · Complete Project Dossier',
     h1: 'Presidence One BKC NEX — Price, 2 BHK Floor Plans & Possession',
     lead:
-      'Complete buyer dossier for Presidence One BKC NEX on LBS Marg, Kurla West, Mumbai: 630 sq. ft. premium 2 BHK residences starting ₹1.63 Cr++ onwards, 4.5 acres, 7 towers (G+22 storeys), 700 car parking spaces, January 2030 possession, and MahaRERA PM1180002600761.',
+      'Complete buyer dossier for Presidence One BKC NEX (also searched as Presidence One BKC NX and Presidence One Kurla) on LBS Marg, Kurla West, Mumbai: 630 sq. ft. premium 2 BHK residences starting ₹1.63 Cr++ onwards, 4.5 acres, 7 towers (G+22 storeys), 700 car parking spaces, January 2030 possession, and MahaRERA PM1180002600761.',
     heroImage: {
       src: '/assets/brochure/elevation_sunset.jpg',
       alt: 'Presidence One BKC NEX elevation in Kurla West Mumbai showcasing premium 2 BHK flats on LBS Marg near BKC',
@@ -298,7 +298,7 @@ export const SEO_PAGES: Record<Exclude<PageSlug, 'home'>, SeoPageConfig> = {
       {
         question: 'How do I receive the Presidence One 2 BHK floor plan and cost sheet?',
         answer:
-          'Click Request Floor Plan or Get Latest Cost Sheet anywhere on this page and submit your Full Name and 10-digit +91 Mobile Number. Our team will reach out directly by phone without any automated WhatsApp redirects.',
+          'Click Request 2 BHK Floor Plan or Get Price Details anywhere on this page and submit your Full Name and 10-digit +91 Mobile Number. Our team will reach out directly by phone without any automated WhatsApp redirects.',
       },
     ],
   },

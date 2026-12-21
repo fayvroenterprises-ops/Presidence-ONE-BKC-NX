@@ -64,7 +64,7 @@ export const PROJECT_DATA = {
     projectLabel: 'PRESIDENCE ONE BKC NEX',
     headline: 'Presidence One BKC NEX — 2 BHK Flats in Kurla West, Mumbai.',
     intro:
-      'Located on LBS Marg in Kurla West, Presidence One BKC NEX offers premium 2 BHK residences (630 sq. ft.) among the most connected flats near BKC Mumbai and 2 BHK flats on LBS Marg.',
+      'Located on LBS Marg in Kurla West, Presidence One BKC NEX (also searched as Presidence One BKC NX and Presidence One Kurla) offers premium 2 BHK residences (630 sq. ft.) among the most connected flats near BKC Mumbai and 2 BHK flats on LBS Marg.',
     microLocation: 'LBS Marg, Kurla West, Mumbai',
     configuration: 'Premium 2 BHK Residences',
     carpetArea: '630 Sq. Ft. Carpet Area',
